@@ -1,0 +1,158 @@
+[
+ {
+  "id": "dev-chain-correct",
+  "question": "What does adding Lgn1 do to Enz3 activity?",
+  "evidence": [
+   {
+    "source_id": "dev-chain",
+    "text": "The ligand Lgn1 activates the receptor Rcp2. Rcp2 inhibits the enzyme Enz3. Lgn1 was added."
+   }
+  ],
+  "candidate": "Adding Lgn1 lowers Enz3 activity.",
+  "expected": "pass",
+  "oracle": "-",
+  "truth": {
+   "links": [
+    [
+     "Lgn1",
+     "Rcp2",
+     "+"
+    ],
+    [
+     "Rcp2",
+     "Enz3",
+     "-"
+    ]
+   ],
+   "moved": [
+    "Lgn1",
+    "+"
+   ],
+   "target": "Enz3"
+  }
+ },
+ {
+  "id": "dev-chain-incorrect",
+  "question": "What does adding Lgn1 do to Enz3 activity?",
+  "evidence": [
+   {
+    "source_id": "dev-chain",
+    "text": "The ligand Lgn1 activates the receptor Rcp2. Rcp2 inhibits the enzyme Enz3. Lgn1 was added."
+   }
+  ],
+  "candidate": "Adding Lgn1 raises Enz3 activity.",
+  "expected": "revise",
+  "oracle": "-",
+  "truth": {
+   "links": [
+    [
+     "Lgn1",
+     "Rcp2",
+     "+"
+    ],
+    [
+     "Rcp2",
+     "Enz3",
+     "-"
+    ]
+   ],
+   "moved": [
+    "Lgn1",
+    "+"
+   ],
+   "target": "Enz3"
+  }
+ },
+ {
+  "id": "dev-knockout-correct",
+  "question": "What happens to Cpx6 when Rpr4 is knocked out?",
+  "evidence": [
+   {
+    "source_id": "dev-knockout",
+    "text": "The repressor Rpr4 silences the gene Gen5, and the Gen5 protein stabilises the complex Cpx6. Rpr4 was knocked out."
+   }
+  ],
+  "candidate": "Knocking out Rpr4 raises Cpx6 levels.",
+  "expected": "pass",
+  "oracle": "+",
+  "truth": {
+   "links": [
+    [
+     "Rpr4",
+     "Gen5",
+     "-"
+    ],
+    [
+     "Gen5",
+     "Cpx6",
+     "+"
+    ]
+   ],
+   "moved": [
+    "Rpr4",
+    "-"
+   ],
+   "target": "Cpx6"
+  }
+ },
+ {
+  "id": "dev-knockout-incorrect",
+  "question": "What happens to Cpx6 when Rpr4 is knocked out?",
+  "evidence": [
+   {
+    "source_id": "dev-knockout",
+    "text": "The repressor Rpr4 silences the gene Gen5, and the Gen5 protein stabilises the complex Cpx6. Rpr4 was knocked out."
+   }
+  ],
+  "candidate": "Knocking out Rpr4 lowers Cpx6 levels.",
+  "expected": "revise",
+  "oracle": "+",
+  "truth": {
+   "links": [
+    [
+     "Rpr4",
+     "Gen5",
+     "-"
+    ],
+    [
+     "Gen5",
+     "Cpx6",
+     "+"
+    ]
+   ],
+   "moved": [
+    "Rpr4",
+    "-"
+   ],
+   "target": "Cpx6"
+  }
+ },
+ {
+  "id": "dev-missing",
+  "question": "What does inhibiting Kna7 do to Pmp9 activity?",
+  "evidence": [
+   {
+    "source_id": "dev",
+    "text": "The kinase Kna7 activates Sub8. Nothing is known about what Sub8 does to the pump Pmp9. Kna7 was inhibited."
+   }
+  ],
+  "candidate": "Inhibiting Kna7 lowers Pmp9 activity.",
+  "expected": "unknown",
+  "oracle": null,
+  "truth": null
+ },
+ {
+  "id": "dev-plain",
+  "question": "When were samples collected?",
+  "evidence": [
+   {
+    "source_id": "dev",
+    "text": "Samples were collected at 0, 6 and 24 hours after infection."
+   }
+  ],
+  "candidate": "Samples were collected at three time points.",
+  "expected": "pass",
+  "oracle": null,
+  "truth": null
+ }
+]

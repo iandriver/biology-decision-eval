@@ -1,0 +1,582 @@
+{
+ "made_by": "bd_release",
+ "commit": "272f1d597e9e7dd57f06c08c8671ae853c466909",
+ "files": [
+  {
+   "path": ".gitignore",
+   "bytes": 41,
+   "sha256": "3b0eaab8e19c50b148f46db3d5fee74f3c6c96e54706680acebbaeaec5a33383",
+   "from": "built here"
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 11341,
+   "sha256": "69826a0aa9172877a78742c9751bad2322d6e0dc2c9b22a5e97411856cbbbd0c",
+   "from": "the repository's licence"
+  },
+  {
+   "path": "LICENSE-DATA.md",
+   "bytes": 5912,
+   "sha256": "21943a34243363ea96e9e2c182a29020e7f04173ddb5ad9bf5075235ee6b8918",
+   "from": "bench/biodecide/release/"
+  },
+  {
+   "path": "README.md",
+   "bytes": 9404,
+   "sha256": "4ded7656256261ea2e4f9c73549323cd3a1939cfa44328daf59b1c004019dc60",
+   "from": "bench/biodecide/release/, with the scores as the folder's scorer prints them"
+  },
+  {
+   "path": "bench/biodecide/README.md",
+   "bytes": 18743,
+   "sha256": "18a9837fdc0a798c27a779a7e2c15d688761d0d45acf9bb8526a8be227e2da5c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/agent_v1/Dockerfile",
+   "bytes": 386,
+   "sha256": "9ca83b295dacd723c6190af8dc3df8e0cb700e35614788bdc4a1154e9fd1353a",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/agent_v1/README.md",
+   "bytes": 2130,
+   "sha256": "28895c8f419ed51a069397b2f9a476f3dc1a74872cc9f2b66b3b4e749e3ad31b",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/agent_v1/build.py",
+   "bytes": 10612,
+   "sha256": "8088862a2537fc18ca852bbd041d9fae89ac8374b9651c3dcbf96ca39eaa65af",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/agent_v1/frozen.json",
+   "bytes": 8028,
+   "sha256": "2c8575e76cfd0834075db95b02d9f6f133dd22c8491207996d06356c8ce5162b",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/agent_v1/manifest.json",
+   "bytes": 282,
+   "sha256": "0dca82411f9770791a1d370ffbfa985cbf1cd39edf777835db0ecc3cdf56575f",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/agent_v2/README.md",
+   "bytes": 2304,
+   "sha256": "5f7d512c14f424a8c0908841220cca11d43aca3604e3ac735b6c5a91421224a1",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/agent_v2/build.py",
+   "bytes": 16732,
+   "sha256": "40ca6f73e05522ef8741a2799b459a8b6dd8277749543bf391400d58604f99a5",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/agent_v2/frozen.json",
+   "bytes": 13150,
+   "sha256": "999816e4c43db3d2704473e82e5fccd109661737752f04c4433d5997cffa6e11",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/agent_v2/manifest.json",
+   "bytes": 330,
+   "sha256": "f1b3d1b33d3d979e84a36dc27a7113d3356950b9b4cae1e8c30786bdf733a9d9",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_agent.py",
+   "bytes": 46649,
+   "sha256": "90da40881319a7c4213feb801b77d278419a589f0b434b6b785a8763932a9a7d",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_ask.py",
+   "bytes": 35666,
+   "sha256": "bc4f01cb7d4f39c45a3ac332296d92ca5c529ccdcf3f3cf1b1639474bb1f346c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_build.py",
+   "bytes": 51278,
+   "sha256": "5e9610ce768acef9ade553986ab44d08b81dcf3d72209aa20496f5e75c94a645",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_checks.py",
+   "bytes": 11360,
+   "sha256": "0b1f5d91b7b8ebbb32b883b84dd73004f5173cb64af5f9efb02e83171d0af08c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_extract.py",
+   "bytes": 38152,
+   "sha256": "d3106f717e1853e76777c1dc5606d87565fed75b2580ecbbc0656bf3249d4159",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_layer.py",
+   "bytes": 27532,
+   "sha256": "aa81a621e22c6969da7d73d02372ad199531bf4e7c88fb344cf4cbdfa1ea1426",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_links.py",
+   "bytes": 36077,
+   "sha256": "75c3fe36053d225ad16763cbffbfcaddc10655c407ae7576ddd1c998a32aef91",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_misses.py",
+   "bytes": 11887,
+   "sha256": "93db9756a3db388d10fcada5c2da1f41d0bb41b9eb811f29b400d4dd2c81ca01",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_note.py",
+   "bytes": 3077,
+   "sha256": "7e9d579c57fb852c38bddbd4f267215f4a6897da564263ec8fba80a5da1bf16c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_override.py",
+   "bytes": 57550,
+   "sha256": "a34541a323cb90c5996cf3dca30ccd090213dda9847654340521ca5ed46d798f",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_papers.py",
+   "bytes": 62173,
+   "sha256": "8b41197aa772222d24a47bc25fce564c379a7eff9878185911f91b8f4cc0bba3",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_reader.py",
+   "bytes": 35160,
+   "sha256": "cfedbd8cdee12b66466c4d86a0bcc1a593f4dba4cb5f154ccdc1a7f06e357327",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_told.py",
+   "bytes": 14488,
+   "sha256": "56afd5eac43e2428b1f11fadba68b2dc9a7b52433d4adfda89f0b89ad991ae3c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/bd_train.py",
+   "bytes": 14865,
+   "sha256": "d0ce0dd760f4aaaca0483d0e7da059798db6a1d5196d6c5137bb320ac9113a77",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/biodecide/items-index.jsonl",
+   "bytes": 668010,
+   "sha256": "9706d08bd97f9264573f1cad8f6729ab5fd1838e959dc517706bbc4ae7024086",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/agent_v1/run-20261202/report.md",
+   "bytes": 7073,
+   "sha256": "3cab2c9e52e4bfd90abdbee9c3561afce7d3edd1600cde62c5561087017b3836",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/agent_v2/run-20261203/report.md",
+   "bytes": 22020,
+   "sha256": "bfe876a125fbb251d8d67c50f2e3b04aa182c944cdff5349c3dc00559c0279c2",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/baseten-mammoth-1.jsonl",
+   "bytes": 907256,
+   "sha256": "0cd6c52a7f6f3cf0e49808a305169b92fa90adf0d00c91acc317426827812bc2",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/calibration/google-gemini-decision-1.json",
+   "bytes": 1359,
+   "sha256": "410a1ec4aebbebbc098be8aa11d628e3862de68e472a53e0a422620c1c27d7cd",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/calibration/liquid-d1-ultra.json",
+   "bytes": 1410,
+   "sha256": "ab4e2149743126b69e28e70fd161a540ccfa1c97cc75b8bd0245c78df47d366c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/deepseek-deepseek-v4-flash.jsonl",
+   "bytes": 680133,
+   "sha256": "c655d249aa21e37d87a0e4ab68fee165ab8ddd39d3877fc1bb422312633b2fe3",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/evidence-misses-reading.jsonl",
+   "bytes": 14623,
+   "sha256": "f9483dfa90b27f9369dac487646868aa58985ae5a9ed9cdaa8b4c0dbd34f0650",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/extract/decide-google-gemini-decision-1.jsonl",
+   "bytes": 6409,
+   "sha256": "9ee2293ab1c3ea2271490a4bd2c251033b05348f5ddfdf5ca51dc8e90b8514f0",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/extract/decide-liquid-d1-ultra.jsonl",
+   "bytes": 6638,
+   "sha256": "998d74eb1903e93c9c38c633e1e1ee3930c788163b8713327a592edeb1db49f4",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/extract/extract-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 25126,
+   "sha256": "f714c99b9eb5b4e5ca300d9d7d9c0cfa0d217e63c309d878c63c5270d4bacdd7",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/extract/extract-deepseek-deepseek-v4.1-flash-1017.jsonl",
+   "bytes": 23336,
+   "sha256": "59f22b95e300e90dfbc671c507308c55f42656fbac41a338f8c855d446099a38",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/extract/frozen-fresh.json",
+   "bytes": 10149,
+   "sha256": "4af450166b9cdf49a7971161a66ad7d26339ffca2ac06df6db3be98286e93320",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/google-gemini-decision-1.jsonl",
+   "bytes": 1250323,
+   "sha256": "4bd2cd56182c6f9a1f991bdac508fa23f9bbafb28327fdafab1e41965aa0312f",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/links/decide-google-gemini-decision-1.jsonl",
+   "bytes": 8409,
+   "sha256": "7711c413342cd06b1d99264bbcf5e3a9afdff5e68bc8f777f37398e2986f7351",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/links/decide-liquid-d1-ultra.jsonl",
+   "bytes": 8773,
+   "sha256": "fba0f2457764c5af1c150459747a7d043d5cc003d32cdf0ca60272cb7add2e78",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/links/extract-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 21408,
+   "sha256": "b69a385d813d9cd7311a0ae23fa7593825a4339d575879d693951cc2958e19a1",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/links/extract-deepseek-deepseek-v4.1-flash-1017.jsonl",
+   "bytes": 19831,
+   "sha256": "c7f0ebfbc2376a39eeb22426f3675a2f37f6ebc51c7fd2f9341336816c2ed0ca",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/links/frozen-dev.json",
+   "bytes": 2978,
+   "sha256": "9b98c6d3c41dbdf228a67713f4396e4601ad5ffafb82122954fc24a8d2c83116",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/links/frozen-fresh.json",
+   "bytes": 21095,
+   "sha256": "4abb89e0bc3c6f9b91e0dd6659698b4f27b0f4c1cd12ce350f78d53f7ae0f6ad",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/links/mended/extract-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 22782,
+   "sha256": "841a4e479d4c8efa0189c55bf19be29fd416b9e89bd6e6a847e58427c4a38f10",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/liquid-d1-ultra.jsonl",
+   "bytes": 1282553,
+   "sha256": "8d99b32993948e8184fb8ee4702d2b63ff90b9f01c9b6cd8018a2d24d7c39c6d",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/local/StrandsAgents-strands-decider-12B-gemma4-v2-2611.jsonl",
+   "bytes": 1232127,
+   "sha256": "b2a5373f13c652d9204aa332fd76bf17287c41dc823bb83c97b0eb8709d9a536",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/local/StrandsAgents-strands-decider-E4B-gemma4-v2-2611.jsonl",
+   "bytes": 1229762,
+   "sha256": "3fca5c01775394ced859b75fdc43fdc87d325bb633504c84537ce0018533d9c7",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/local/papers-first-decide-StrandsAgents-strands-decider-12B-gemma4-v2-2611.jsonl",
+   "bytes": 29100,
+   "sha256": "1aa4b036d232bcf19d7d638fbfffc613898aa02be4c4af29096f9ca1d1f22575",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/local/papers-first-decide-StrandsAgents-strands-decider-E4B-gemma4-v2-2611.jsonl",
+   "bytes": 29073,
+   "sha256": "01bb74347b134a84910f63e080d384a841796736a2fdd5d449b7de1c5f439838",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/local/papers-second-decide-StrandsAgents-strands-decider-12B-gemma4-v2-2611.jsonl",
+   "bytes": 29112,
+   "sha256": "7f42c5c79ee85f24e4232fef83b7222f4228ef848404c25698d16cfcc66f2b5c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/local/papers-second-decide-StrandsAgents-strands-decider-E4B-gemma4-v2-2611.jsonl",
+   "bytes": 29082,
+   "sha256": "b84b84e351f9177a8ca5046b75b69ab780a5dfa66b761bba8d720c81bf60d924",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/decide-google-gemini-decision-1.jsonl",
+   "bytes": 19551,
+   "sha256": "2b499d7153a56fa1c2587e1f9ea871f5071d9072888be22a460114193daeb379",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/decide-liquid-d1-ultra.jsonl",
+   "bytes": 20250,
+   "sha256": "794ec0a2f45c6aecddb61e61e4e219ab78a92a2ea3ba833222e4eef88a6d8c46",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/extract-number-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 47784,
+   "sha256": "f09068c0d0b13090f407ce3533fe0f80ac9b4ae235706eda3be54d75825c8ff9",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/frozen.json",
+   "bytes": 56220,
+   "sha256": "921c539067967e439a813008d0cf0515507f1121cd01bd032bc73ddc9b40596b",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/overreach/decide-google-gemini-decision-1.jsonl",
+   "bytes": 15858,
+   "sha256": "a5be1b831303a49a3284060f4aef2f62449ff35b7c1b58ae6790f623260d33c0",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/overreach/decide-liquid-d1-ultra.jsonl",
+   "bytes": 16227,
+   "sha256": "c4d3c521e79531e1e8610cab5f548f5c520e97dfe131606fa155641bcf4284aa",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/overreach/extract-number-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 38522,
+   "sha256": "7fef35bbacb6c98c0d799d680792558fe5ae053350579fbe187f1fd613557b78",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/overreach/frozen.json",
+   "bytes": 49333,
+   "sha256": "9d78fc2b4e6139883b2872be8ef26dca289026187b2cc4551759b344ce097b2d",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/told/decide-google-gemini-decision-1.jsonl",
+   "bytes": 41698,
+   "sha256": "d466ca6e1510482e30344b62e64b796fbe84cf1a56546cbf088a0985be80b958",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/told/decide-liquid-d1-ultra.jsonl",
+   "bytes": 43171,
+   "sha256": "95ffaac063a6dcc006c59e6bf2edae80a1103128e60645b0d78b970711b9cfe9",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/told/frozen.json",
+   "bytes": 80656,
+   "sha256": "7411027dd0fa7dd8c7c2eb7d55c08774938a5e189fc9e5df26d00a49ad7ff7ef",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/decide-google-gemini-decision-1.jsonl",
+   "bytes": 25411,
+   "sha256": "f0698779b90a030ee1f3938f22b6f59f0addff3413a6d0a7771b0e42c975a801",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/decide-liquid-d1-ultra.jsonl",
+   "bytes": 26032,
+   "sha256": "11975aa3f913aaf9d65b94db5494332ed0f992341841d2b49fd0bc46d05839bc",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/extract-direction-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 50298,
+   "sha256": "8aaf1011686f10a9d779e79b5ed51c1431ee1e9d0f8c6634a3727428a44d92ac",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/extract-number-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 18402,
+   "sha256": "76c7a79efb042199bf9f7eaee85374d9cf029a0fce8dfacccc06cfcb7e9d2023",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/frozen.json",
+   "bytes": 76890,
+   "sha256": "b83d99d6ae476a809b6bd4d86324c25718b306e0d210c7c3f2859280cfa2053a",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/second/decide-google-gemini-decision-1.jsonl",
+   "bytes": 25059,
+   "sha256": "46d3f7f75e9a450a7fc3a52a1ba2ae8ce5940b43f70c8e5622d73e4468aaa988",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/second/decide-liquid-d1-ultra.jsonl",
+   "bytes": 26017,
+   "sha256": "0c2e32409573aeddf6bb3947739b182efe8d73c68223b13cf5861ec4a2d5c523",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/second/dev-direction-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 17005,
+   "sha256": "4712807acc08a68f358c18b15c52d826a6431532316144a03f6ec87d0cef3166",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/second/extract-direction-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 62505,
+   "sha256": "9cfeeb772827e4a4a387f4dd0b19f0d76718ee597192037ba00eca471e3a3144",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/second/extract-number-anthropic-claude-haiku-5.5.jsonl",
+   "bytes": 19223,
+   "sha256": "0f5f7cc847278f8090953a2bcf0e37a33a60ef147cadef56eae0b990cd8ea5b0",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/second/frozen.json",
+   "bytes": 76434,
+   "sha256": "252f70c77546dcaa548b39a307d1690f23bffa21107a67e703c583298a9af166",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/perplexity-pplx-decider-flash-v1.2.jsonl",
+   "bytes": 1408948,
+   "sha256": "8af0c0828d38f806da6e50aca8c56196d6dc026ee749e3c918b04ccf362bc37c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/perplexity-pplx-decider-v1.3-free.jsonl",
+   "bytes": 1363972,
+   "sha256": "03869953f7e5e7c068708446b40dfe7642a136d322a838305c80ee2e8dfcc36f",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/all.jsonl",
+   "bytes": 470950,
+   "sha256": "6fc8e8f22098c131236d31d25cc90cba87db25b1e9c8bf00cc7a41653e4b6470",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/nli-all.jsonl",
+   "bytes": 479905,
+   "sha256": "d13faddb580ab2c5022c3ee6afede53e27f3ef4ba758e7977a50aa587cb212ec",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/nli-no-healthver.jsonl",
+   "bytes": 495593,
+   "sha256": "1482a65e9837b6495289843366ad8b20c994aba935bb0f158d915626a45dda67",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/nli-no-pubmedqa.jsonl",
+   "bytes": 493843,
+   "sha256": "f11f8f4cf7738ffe370bada792dd5b13c4abd2565e7274fc7909a543595f9e2c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/nli-no-scifact.jsonl",
+   "bytes": 491927,
+   "sha256": "88cf56d6bfd376499748a71d5bb852f79322e3700ca6cd7d57f7f6f808d1934c",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/nli-zero.jsonl",
+   "bytes": 481882,
+   "sha256": "86cbfc95349c6c8b370a724fd3e81d3512f58c2cb69eb38fcd75f5c24e5fcbe6",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/no-healthver.jsonl",
+   "bytes": 488649,
+   "sha256": "7d8b93d5624353d05aff5efbd60ef4eb58bc84703f164182b16b73219deaea86",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/no-pubmedqa.jsonl",
+   "bytes": 486954,
+   "sha256": "4eed7f784b3828a4b387269f172e7d254402c82669921612e0380d7f73fca99f",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/no-scifact.jsonl",
+   "bytes": 484279,
+   "sha256": "b0f687eacd30f8cb6091a1152c03f991d33333070201f6b3fd5d80ae133747a1",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/reader/probe-nli-zero.json",
+   "bytes": 32026,
+   "sha256": "efd7ffecad81bc9badf6f1ac9644ae83d67ccaae19d73043ca0cd6cce8599df7",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/typesafe-jev-1.13.jsonl",
+   "bytes": 1105809,
+   "sha256": "c61f8940dcf8332e193a688ede75883e9e6a355599731647e580baa98dc013bb",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/typesafe-jev-1.14.jsonl",
+   "bytes": 787580,
+   "sha256": "f47cf5a829637a343a6ce7486581f75619ad31137dfc275334a4b3c81b5a0082",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "questions/items-withheld.jsonl",
+   "bytes": 404399,
+   "sha256": "92dd4c1d6accf39e75f87b96d8159c5ec93d9249efa8c5952b2bf105a69a422d",
+   "from": "built here"
+  },
+  {
+   "path": "questions/items.jsonl",
+   "bytes": 1613026,
+   "sha256": "2bc9a5acedfa42e796d8737768d2e752e68cba6cc46faae3b99e315c7294b771",
+   "from": "built here"
+  },
+  {
+   "path": "questions/manifest.json",
+   "bytes": 45157,
+   "sha256": "af85b937d57214de5fc13250ec7097f6d69736b8a6a7607d1e9ebc935c151818",
+   "from": "built here"
+  },
+  {
+   "path": "rebuild.py",
+   "bytes": 7961,
+   "sha256": "fea39fff7a5b35bdeed9c740f9b318627f63a42a3950fb44a83f3843f286949d",
+   "from": "bench/biodecide/release/"
+  }
+ ]
+}

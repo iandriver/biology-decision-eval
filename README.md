@@ -1,0 +1,136 @@
+# A biology decision eval
+
+2,404 questions of the kind a biologist's agent has to decide on, each with an answer that did not come from a
+model, and the answers ten models gave to them in November and December 2026.
+
+A decision model takes a state and a typed question (yes or no, or one of a list) and returns a probability for
+every answer, with no generated text. This eval asks what the existing ones can already decide in biology. It is an
+eval only: nothing here is a training set, and no source is split for training.
+
+## The questions
+
+| family | the decision | source | where the label comes from | questions |
+|---|---|---|---|---|
+| evidence | Does this text support, contradict or not address this claim? | SciFact, PubMedQA, HealthVer | annotators | 502 |
+| context | Is this study about humans, mice, rats, knockout mice? | PubMed abstracts, 2014 to 2019 | the MeSH terms NLM's indexers gave the paper | 320 |
+| prior | What does perturbing X do? No evidence in the state. | core essential genes, ChEMBL drug mechanisms, TRRUST | screens; curators | 440 |
+| validity | Is this analysis valid for this design? | generated: confounded sample sheets, pseudoreplication, leakage | computed, or the generator's rule | 260 |
+| numeric | Is this stated number right for these values? | generated | computed | 162 |
+| same | Are these two names one gene? Which paper bears on this claim? | NCBI Gene synonyms; SciFact | the synonym table; annotators | 360 |
+| holdup | Was this trial stopped early? Was this paper later retracted? | ClinicalTrials.gov; PubMed | what happened afterwards | 360 |
+
+`questions/items.jsonl` holds 1,564 of them whole. One line is one question:
+
+    {"id": "numeric-0000", "family": "numeric", "source": "numeric", "type": "noul",
+     "state": "Values: 2, 20, 11, 35\nStatement: The mean of these values is 17.",
+     "instructions": "Is the number in the statement correct for the values given?",
+     "criteria": {"true": "The stated number is correct", "false": "The stated number is wrong"},
+     "label": "true", "label_source": "computed", "probe": "numeric", "meta": {"kind": "mean", "true": "17", "said": "17"}}
+
+`type` is `noul` for a yes-or-no question, with a `criteria` for each answer, or `choice`, with `options` keyed
+a, b, c and `names` saying what each key stands for. `label` is the right answer. `label_source` says where it came
+from: `human` annotation, `derived` by a fixed rule, `computed`, or a later `outcome`. `meta` holds the record the
+question was built from: a PMID, a trial number, a claim, a gene.
+
+### The 840 that come without their text
+
+`questions/items-withheld.jsonl` holds the other 840. Of these, 640 ask about a PubMed abstract (PubMedQA 160, the
+context family 320, retraction 160), and an abstract belongs to its publisher or its authors. The other 200 ask
+about a ClinicalTrials.gov record, and ClinicalTrials.gov asks anyone who passes its records on to keep them
+current, which a dated file cannot do. So neither is copied here. Each of these lines has the question's id, its
+label, its PMID or trial number, an empty `state` (and for PubMedQA an empty `instructions`, which is the paper's own
+question), and under `withheld` the sha256 of each piece left out.
+
+    python3 -I rebuild.py
+
+fetches PubMedQA's own file from its repository, 428 records from PubMed (some papers are asked about twice) and
+200 from ClinicalTrials.gov, puts each piece back, and compares it with its hash. It writes the full set to
+`bench/.work/biodecide/items.jsonl`, where the scripts look for it. When every hash matches, that file is byte for
+byte the set the recorded answers were given on, and the script says so.
+
+On 2026-12-04 every one of the 840 matched. Records get revised: an erratum or a retraction notice on a paper, an
+edited summary on a trial. A question whose text no longer matches is named and left out, or kept as it now reads
+with `--keep-changed`. `rebuild.py --help` says how to use files you already have. It sends no key and names nobody.
+
+## The answers
+
+`bench/results/biodecide/<model>.jsonl` holds one line for each question a model was asked: the question's id, the
+probability it gave every answer, its pick, the cost and the time. No line holds any of a question's text. The
+models: Liquid d1-ultra, Gemini Decision 1, Baseten Mammoth-1, Perplexity's pplx-decider v1.3 and flash v1.2,
+Typesafe Jev 1.13 and 1.14, and a chat model (DeepSeek V4 Flash) for comparison. `local/` holds the two open-weight
+Strands Decider models (12B and E4B).
+
+Correct, percent, by family, with the number of questions in the header:
+
+| model | evidence (502) | context (320) | prior (440) | validity (260) | numeric (162) | same (360) | holdup (360) | all | asked | cost |
+|---|---|---|---|---|---|---|---|---|---|---|
+| always the commonest label | 35 | 50 | 50 | 50 | 52 | 39 | 50 | 45 | - | - |
+| `liquid-d1-ultra` | 77 | 86 | 91 | 90 | 99 | 69 | 59 | 80 | 2404 | $0.037 |
+| `google-gemini-decision-1` | 77 | 87 | 92 | 89 | 93 | 72 | 54 | 79 | 2404 | $0.109 |
+| `baseten-mammoth-1` | 79 | 89 | 86 | 91 | 97 | 71 | 52 | 79 | 2404 | $0.076 |
+| `perplexity-pplx-decider-v1.3-free` | 77 | 88 | 86 | 92 | 98 | 68 | 51 | 78 | 2404 | $0.000 |
+| `typesafe-jev-1.14` | 74 | 87 | 90 | 75 | 94 | 66 | 51 | 75 | 2404 | $0.054 |
+| `typesafe-jev-1.13` | 74 | 86 | 88 | 78 | 93 | 66 | 50 | 75 | 2404 | $0.079 |
+| `deepseek-deepseek-v4-flash` | 72 | 88 | 86 | 63 | 69 | 59 | 59 | 72 | 2404 | $0.057 |
+| `perplexity-pplx-decider-flash-v1.2` | 77 | 83 | 74 | 75 | 82 | 60 | 50 | 71 | 2404 | $0.011 |
+| `StrandsAgents-strands-decider-12B-gemma4-v2-2611` | 77 | 86 | 83 | 85 | 98 | 64 | 49 | 76 | 2404 | $0.000 |
+| `StrandsAgents-strands-decider-E4B-gemma4-v2-2611` | 72 | 85 | 73 | 81 | 81 | 64 | 50 | 71 | 2404 | $0.000 |
+
+    python3 bench/biodecide/bd_ask.py report
+
+prints that table for the eight hosted models, with calibration, the probes and a breakdown by source. It needs
+nothing fetched: it reads `bench/biodecide/items-index.jsonl`, which lists every question without its text. Add
+`--results bench/results/biodecide/local` for the two open ones.
+
+`bench/biodecide/README.md` describes every script: the builder, the runner, the checks a program can make in
+front of a model, and two small demonstrations of that arrangement inside an agent's loop.
+
+## Asking a model yourself
+
+After `rebuild.py`, with an OpenRouter key in a file named `.env` in this folder (`OPENROUTER_API_KEY=...`):
+
+    python3 bench/biodecide/bd_ask.py roster
+    python3 bench/biodecide/bd_ask.py run --model liquid/d1-ultra --budget-usd 0.12 --out my-run.jsonl
+
+One pass is about 580,000 input tokens. `--budget-usd` stops the run before it spends more than you say. Without
+`--out` a run adds to the recorded file of that model, so give one.
+
+## What is not in this folder
+
+This is an export from a larger, private repository. Left behind:
+
+- The long write-up of the results (`RESULTS.md`, which `bench/biodecide/README.md` links to) and the reading
+  written before each agent run. They are a working log and are not ready to be read by others.
+- The checkpoint runner. Commands that put a decision model behind it need it and will not run from here: `decide`
+  in `bd_links.py`, `bd_papers.py`, `bd_override.py` and `bd_told.py`, and all of `bd_agent.py`. What they recorded
+  is here.
+- `bd_local.py` and `bd_cloud.py`, which ran the open-weight models on one laptop and on a rented GPU, and
+  `bd_bench.py`, which graded the private repository's own jobs. `bench/biodecide/README.md` still mentions them
+  and some folders that go with them (`pilot_v1/`, `hard_v1/`, `cloud/`).
+- The transcripts of the agent demonstrations. Their task sets (`agent_v1/`, `agent_v2/`) and each run's report are
+  here.
+- The raw downloads. `python3 -I bench/biodecide/bd_build.py fetch` gets them again, but the PubMed, ChEMBL and
+  ClinicalTrials.gov samples are drawn when fetched, so a fresh fetch builds a different sample of the same kind.
+  For the recorded sample, use `rebuild.py`.
+
+## What this does not show
+
+- Labels are not truth. A paper not marked retracted may be unsound. A trial ends early for money as often as for
+  futility. MeSH terms record what an indexer saw. TRRUST and ChEMBL record what curators read.
+- The essential-gene questions are easy: ribosomal proteins against olfactory receptors. They anchor the scale.
+- The validity and numeric families are templates. A model that learns the templates has not learned statistics.
+- Prior questions test memory. A hosted model may have seen any of these sources in training, the benchmarks most
+  of all, so a high score there is recall as much as reading. Once this folder is public, that holds for all of it.
+- Text only: no images, no tables of real data, no sequences. One question a request.
+- Every source was read on 2026-11-13. The trial and retraction labels say what had happened by then.
+
+## How it was made
+
+The scripts and most of the prose were written with AI coding assistants under the author's direction; the licences
+here grant whatever rights the author holds.
+
+## Terms
+
+The code is under the Apache License 2.0 (`LICENSE`). The questions, the answers and the write-ups are under
+CC BY-SA 4.0, and each source keeps its own terms: `LICENSE-DATA.md` lists them, with what was taken from each and
+what was changed. `MANIFEST.json` lists every file here with its size and sha256.

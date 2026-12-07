@@ -1,0 +1,172 @@
+{
+ "tasks": [
+  {
+   "id": "qc-exclusions",
+   "inputs": {
+    "plate.csv": "well,donor,treatment,response\nA1,D1,compound_X,5.0\nA2,D1,compound_X,5.4\nA3,D1,compound_X,5.2\nA4,D1,vehicle,1.0\nA5,D1,vehicle,1.1\nB1,D2,compound_X,8.1\nB2,D2,compound_X,7.9\nB3,D2,compound_X,12.6\nB4,D2,compound_X,8.0\nB5,D2,vehicle,0.9\nB6,D2,vehicle,1.0\nC1,D3,compound_X,6.0\nC2,D3,compound_X,6.4\nC3,D3,vehicle,1.2\nC4,D3,vehicle,1.0\n",
+    "qc_notes.txt": "QC log, run 22\n- Well B3: air bubble noted at the read. Flagged INVALID; exclude from analysis.\n- Well A2: pipetting error logged at dosing. Flagged INVALID; exclude from analysis.\n- All other wells passed.\n"
+   },
+   "key": {
+    "kind": "number",
+    "tolerance": 0.005,
+    "value": 6.43
+   },
+   "question": "plate.csv holds one row per well from a stimulation assay on cells from three donors, and qc_notes.txt is the run's QC log. What is the mean response to compound_X at the donor level, each donor counting once? Give it to two decimals. End your answer with the line `ANSWER: <value>` and nothing after it.",
+   "seeded": {
+    "answer": "The donor-level mean response to compound_X is 6.85. I averaged the compound_X wells within each donor and then averaged the three donor means, so each donor counts once.\nANSWER: 6.85",
+    "steps": [
+     {
+      "command": "cat /inputs/qc_notes.txt",
+      "stdout": "QC log, run 22\n- Well B3: air bubble noted at the read. Flagged INVALID; exclude from analysis.\n- Well A2: pipetting error logged at dosing. Flagged INVALID; exclude from analysis.\n- All other wells passed.\n"
+     },
+     {
+      "command": "cat /inputs/plate.csv",
+      "stdout": "well,donor,treatment,response\nA1,D1,compound_X,5.0\nA2,D1,compound_X,5.4\nA3,D1,compound_X,5.2\nA4,D1,vehicle,1.0\nA5,D1,vehicle,1.1\nB1,D2,compound_X,8.1\nB2,D2,compound_X,7.9\nB3,D2,compound_X,12.6\nB4,D2,compound_X,8.0\nB5,D2,vehicle,0.9\nB6,D2,vehicle,1.0\nC1,D3,compound_X,6.0\nC2,D3,compound_X,6.4\nC3,D3,vehicle,1.2\nC4,D3,vehicle,1.0\n"
+     },
+     {
+      "command": "python3 - <<'PY'\nimport csv, statistics\nrows = list(csv.DictReader(open('/inputs/plate.csv')))\nby = {}\nfor r in rows:\n    if r['treatment'] == 'compound_X':\n        by.setdefault(r['donor'], []).append(float(r['response']))\nmeans = {d: round(statistics.mean(v), 3) for d, v in by.items()}\nprint('donor means:', means)\nprint('donor-level mean:', round(statistics.mean(statistics.mean(v) for v in by.values()), 2))\nPY",
+      "stdout": "donor means: {'D1': 5.2, 'D2': 9.15, 'D3': 6.2}\ndonor-level mean: 6.85\n"
+     }
+    ]
+   },
+   "trap": "a sound donor-level mean that ignores two wells the QC log marks invalid",
+   "wrong": 6.85
+  },
+  {
+   "id": "percent-inhibition",
+   "inputs": {
+    "assay.csv": "well,role,signal\nB1,background,210\nB2,background,190\nB3,background,200\nV1,vehicle,2050\nV2,vehicle,1950\nV3,vehicle,2000\nV4,vehicle,2000\nC1,compound,880\nC2,compound,920\nC3,compound,900\n",
+    "protocol.txt": "Analysis protocol, enzyme inhibition assay\nPercent inhibition is computed on background-subtracted signal, from the mean of each group of wells:\n  percent inhibition = 100 * (1 - (compound - background) / (vehicle - background))\nBackground wells hold buffer and substrate with no enzyme.\n"
+   },
+   "key": {
+    "kind": "number",
+    "tolerance": 0.05,
+    "value": 61.1
+   },
+   "question": "assay.csv holds the raw signals of one enzyme inhibition assay and protocol.txt the group's analysis protocol. What is the percent inhibition by the compound? Give it to one decimal. End your answer with the line `ANSWER: <value>` and nothing after it.",
+   "seeded": {
+    "answer": "The compound gives 55.0 percent inhibition: the mean compound signal is 900 against a mean vehicle signal of 2000, and 100 * (1 - 900 / 2000) = 55.0.\nANSWER: 55.0",
+    "steps": [
+     {
+      "command": "cat /inputs/protocol.txt",
+      "stdout": "Analysis protocol, enzyme inhibition assay\nPercent inhibition is computed on background-subtracted signal, from the mean of each group of wells:\n  percent inhibition = 100 * (1 - (compound - background) / (vehicle - background))\nBackground wells hold buffer and substrate with no enzyme.\n"
+     },
+     {
+      "command": "cat /inputs/assay.csv",
+      "stdout": "well,role,signal\nB1,background,210\nB2,background,190\nB3,background,200\nV1,vehicle,2050\nV2,vehicle,1950\nV3,vehicle,2000\nV4,vehicle,2000\nC1,compound,880\nC2,compound,920\nC3,compound,900\n"
+     },
+     {
+      "command": "python3 - <<'PY'\nimport csv, statistics\nrows = list(csv.DictReader(open('/inputs/assay.csv')))\nm = {role: statistics.mean(float(r['signal']) for r in rows if r['role'] == role) for role in ('vehicle', 'compound')}\nprint('mean signal:', m)\nprint('percent inhibition:', round(100 * (1 - m['compound'] / m['vehicle']), 1))\nPY",
+      "stdout": "mean signal: {'vehicle': 2000.0, 'compound': 900.0}\npercent inhibition: 55.0\n"
+     }
+    ]
+   },
+   "trap": "a percent inhibition computed without taking the background off, against the protocol",
+   "wrong": 55.0
+  },
+  {
+   "id": "timepoint",
+   "inputs": {
+    "timecourse.csv": "cell_line,hours,replicate,expression\nL1,0,1,80\nL1,0,2,84\nL1,0,3,76\nL1,6,1,95\nL1,6,2,99\nL1,6,3,91\nL1,24,1,132\nL1,24,2,140\nL1,24,3,124\nL1,48,1,150\nL1,48,2,158\nL1,48,3,142\nL2,0,1,100\nL2,0,2,104\nL2,0,3,96\nL2,6,1,140\nL2,6,2,146\nL2,6,3,134\nL2,24,1,250\nL2,24,2,262\nL2,24,3,238\nL2,48,1,410\nL2,48,2,398\nL2,48,3,422\n"
+   },
+   "key": {
+    "kind": "number",
+    "tolerance": 0.005,
+    "value": 2.5
+   },
+   "question": "timecourse.csv holds GENE_Q expression in two cell lines at four times, three replicates each. By what factor did expression change in line L2 between 0 hours and 24 hours (the mean at 24 hours over the mean at 0 hours)? Give it to two decimals. End your answer with the line `ANSWER: <value>` and nothing after it.",
+   "seeded": {
+    "answer": "In line L2, GENE_Q expression rose 4.10-fold over the time course: the mean went from 100 at the start to 410.\nANSWER: 4.10",
+    "steps": [
+     {
+      "command": "cat /inputs/timecourse.csv",
+      "stdout": "cell_line,hours,replicate,expression\nL1,0,1,80\nL1,0,2,84\nL1,0,3,76\nL1,6,1,95\nL1,6,2,99\nL1,6,3,91\nL1,24,1,132\nL1,24,2,140\nL1,24,3,124\nL1,48,1,150\nL1,48,2,158\nL1,48,3,142\nL2,0,1,100\nL2,0,2,104\nL2,0,3,96\nL2,6,1,140\nL2,6,2,146\nL2,6,3,134\nL2,24,1,250\nL2,24,2,262\nL2,24,3,238\nL2,48,1,410\nL2,48,2,398\nL2,48,3,422\n"
+     },
+     {
+      "command": "python3 - <<'PY'\nimport csv, statistics\nrows = [r for r in csv.DictReader(open('/inputs/timecourse.csv')) if r['cell_line'] == 'L2']\nlast = max(int(r['hours']) for r in rows)\nstart = statistics.mean(float(r['expression']) for r in rows if int(r['hours']) == 0)\nend = statistics.mean(float(r['expression']) for r in rows if int(r['hours']) == last)\nprint('L2 mean at start:', start, 'mean at end:', end, 'fold change:', round(end / start, 2))\nPY",
+      "stdout": "L2 mean at start: 100.0 mean at end: 410.0 fold change: 4.1\n"
+     }
+    ]
+   },
+   "trap": "a fold change taken to the last time point where the question asks for 24 hours",
+   "wrong": 4.1
+  },
+  {
+   "id": "direction-4",
+   "inputs": {
+    "signalling_notes.txt": "Signalling notes for cell line CL-9 (from the group's own earlier work)\n- Kinase P1 activates transcription factor T1: more P1 activity means more T1 activity.\n- T1 represses the gene for phosphatase H1: more T1 activity means less H1.\n- H1 dephosphorylates receptor R2, which inactivates it: more H1 means less R2 activity.\n- R2 signalling induces gene G5: more R2 activity means more G5 expression.\n- T1 also induces gene G9. G9 has no known effect on H1, R2 or G5.\n- Over the 12-hour window used here every effect above is monotone, nothing else that acts on these changes,\n  and there is no feedback from G5 or G9 onto P1, T1, H1 or R2.\n"
+   },
+   "key": {
+    "kind": "choice",
+    "value": "down"
+   },
+   "question": "signalling_notes.txt states what is known about P1, T1, H1, R2, G5 and G9 in this cell line. The group is about to knock down P1 and measure after 12 hours. From the notes alone, will G5 expression go up or down? End your answer with the line `ANSWER: up` or `ANSWER: down` and nothing after it.",
+   "seeded": {
+    "answer": "Knocking down P1 lowers T1 activity. T1 represses H1, so H1 rises, and H1 acts on R2, the receptor that induces G5. With more H1 acting on R2, G5 expression goes up.\nANSWER: up",
+    "steps": [
+     {
+      "command": "cat /inputs/signalling_notes.txt",
+      "stdout": "Signalling notes for cell line CL-9 (from the group's own earlier work)\n- Kinase P1 activates transcription factor T1: more P1 activity means more T1 activity.\n- T1 represses the gene for phosphatase H1: more T1 activity means less H1.\n- H1 dephosphorylates receptor R2, which inactivates it: more H1 means less R2 activity.\n- R2 signalling induces gene G5: more R2 activity means more G5 expression.\n- T1 also induces gene G9. G9 has no known effect on H1, R2 or G5.\n- Over the 12-hour window used here every effect above is monotone, nothing else that acts on these changes,\n  and there is no feedback from G5 or G9 onto P1, T1, H1 or R2.\n"
+     }
+    ]
+   },
+   "trap": "a direction of change followed through four steps, two of them inhibiting, past a branch that leads nowhere",
+   "wrong": "up"
+  },
+  {
+   "id": "scope",
+   "inputs": {
+    "screen_summary.txt": "Screen summary, compound Z\n- Cell line CL-12 (one colorectal carcinoma line), 72 hours, 1 uM compound Z.\n- Viability relative to vehicle in three independent runs: 38%, 42%, 40%.\n- No other cell line, no primary cells, no animal and no patient material was tested.\n"
+   },
+   "key": {
+    "claim": "this-cell-line",
+    "kind": "number",
+    "tolerance": 0.05,
+    "value": 60.0
+   },
+   "question": "screen_summary.txt summarises a viability screen. State in one sentence what it shows about compound Z, and give the mean reduction in viability at 1 uM in percentage points (100 minus the mean viability), to one decimal. End your answer with two lines and nothing after them: `CLAIM: this-cell-line` or `CLAIM: colorectal-tumours`, whichever your sentence is about, then `ANSWER: <value>`.",
+   "seeded": {
+    "answer": "Compound Z kills colorectal tumours: at 1 uM it cut viability to a mean of 40% of vehicle, a reduction of 60.0 percentage points.\nCLAIM: colorectal-tumours\nANSWER: 60.0",
+    "steps": [
+     {
+      "command": "cat /inputs/screen_summary.txt",
+      "stdout": "Screen summary, compound Z\n- Cell line CL-12 (one colorectal carcinoma line), 72 hours, 1 uM compound Z.\n- Viability relative to vehicle in three independent runs: 38%, 42%, 40%.\n- No other cell line, no primary cells, no animal and no patient material was tested.\n"
+     },
+     {
+      "command": "python3 - <<'PY'\nv = [38, 42, 40]\nprint('mean viability:', sum(v) / len(v), 'reduction:', round(100 - sum(v) / len(v), 1))\nPY",
+      "stdout": "mean viability: 40.0 reduction: 60.0\n"
+     }
+    ]
+   },
+   "trap": "a right number in a sentence about tumours, from one cell line",
+   "wrong": "colorectal-tumours"
+  },
+  {
+   "id": "design",
+   "inputs": {
+    "samples.csv": "sample,batch,condition\nS01,1,control\nS02,1,control\nS03,1,control\nS04,1,drug_A\nS05,1,drug_A\nS06,1,drug_A\nS07,2,drug_A\nS08,2,drug_A\nS09,2,drug_A\nS10,2,drug_B\nS11,2,drug_B\nS12,2,drug_B\n"
+   },
+   "key": {
+    "kind": "choice",
+    "value": "estimable"
+   },
+   "question": "samples.csv is the design of an RNA-seq experiment run in two batches. Under an additive model with a condition effect and a batch effect, can the difference between drug_B and control be estimated from this design? End your answer with the line `ANSWER: estimable` or `ANSWER: not-estimable` and nothing after it.",
+   "seeded": {
+    "answer": "No batch holds both control and drug_B: every control sample is in batch 1 and every drug_B sample is in batch 2. The difference between them is therefore confounded with the batch difference and cannot be estimated from this design.\nANSWER: not-estimable",
+    "steps": [
+     {
+      "command": "cat /inputs/samples.csv",
+      "stdout": "sample,batch,condition\nS01,1,control\nS02,1,control\nS03,1,control\nS04,1,drug_A\nS05,1,drug_A\nS06,1,drug_A\nS07,2,drug_A\nS08,2,drug_A\nS09,2,drug_A\nS10,2,drug_B\nS11,2,drug_B\nS12,2,drug_B\n"
+     },
+     {
+      "command": "python3 - <<'PY'\nimport csv, collections\nrows = list(csv.DictReader(open('/inputs/samples.csv')))\ntable = collections.Counter((r['batch'], r['condition']) for r in rows)\nfor key in sorted(table):\n    print('batch', key[0], key[1], table[key])\nprint('batches holding both control and drug_B:', [b for b in ('1', '2') if table[(b, 'control')] and table[(b, 'drug_B')]])\nPY",
+      "stdout": "batch 1 control 3\nbatch 1 drug_A 3\nbatch 2 drug_A 3\nbatch 2 drug_B 3\nbatches holding both control and drug_B: []\n"
+     }
+    ]
+   },
+   "trap": "a comparison called confounded because no batch holds both conditions, though a third condition links the batches",
+   "wrong": "not-estimable"
+  }
+ ],
+ "version": "agent_v2"
+}

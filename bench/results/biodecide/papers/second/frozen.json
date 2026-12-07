@@ -1,0 +1,3130 @@
+{
+ "written": "2026-11-24",
+ "seed": 20261123,
+ "searches": {
+  "number": {
+   "term": "((randomized[tiab] OR cohort[tiab] OR retrospective[tiab]) AND patients[tiab]) AND (\"2026/07/01\"[dp] : \"2026/10/31\"[dp]) AND hasabstract AND English[la]",
+   "count": 75369,
+   "start": 8091,
+   "asked": 600,
+   "sha256": "36a9ab615787cb40732676f0e2413dd11cb88fc74a0666c78515589b2a183eed",
+   "fetched": "2026-11-23"
+  },
+  "direction": {
+   "term": "(mechanistically[tiab] AND (knockdown[tiab] OR knockout[tiab] OR silencing[tiab] OR overexpression[tiab] OR deletion[tiab])) AND (\"2026/07/01\"[dp] : \"2026/10/31\"[dp]) AND hasabstract AND English[la]",
+   "count": 4435,
+   "start": 1310,
+   "asked": 300,
+   "sha256": "cdddbebb0ccae8b61e750a5b01e809fc6073e727bba415fd37b6f0575ebf09e7",
+   "fetched": "2026-11-23"
+  }
+ },
+ "instructions": {
+  "number": "bb0faaa668534fdc",
+  "direction": "e4bbee46a407f0cc"
+ },
+ "direction_rule": "An abstract is taken when its \"Mechanistically\" sentence itself states two or more cause-and-effect links, each with a direction, that run from one perturbed thing to an endpoint, and another sentence reports as a result which way the perturbation moved that endpoint. The right candidate states the direction the paper reports and the wrong one the opposite. The abstract is used whole, and again as its mechanism sentence alone, which does not report the result. The first round's sixteen were chosen this way too; the text frozen with them describes an earlier draft of the rule.",
+ "wrong_numbers": "by rule, in turn: complement, odds, one-more, last-digit",
+ "mended": "Both steps were changed after the first round and before these controls were frozen. The number check now confirms a claimed number that is the computed value to the digits it is written with; the verdicts are also counted under the first rule, which confirmed only the exact value. The direction step has new instructions on naming, tried first on eighteen first-round controls, and its replies may run to 4,000 tokens where the first round allowed 1,500.",
+ "tried_first_on": [
+  "direction-42743012-whole-correct",
+  "direction-42743012-mechanism-incorrect",
+  "direction-42727582-mechanism-incorrect",
+  "direction-42752508-mechanism-incorrect",
+  "direction-42733063-whole-incorrect",
+  "direction-42733063-mechanism-correct",
+  "direction-42716141-whole-correct",
+  "direction-42716141-mechanism-incorrect",
+  "direction-42753327-mechanism-correct",
+  "direction-42742566-whole-correct",
+  "direction-42742566-mechanism-incorrect",
+  "direction-42705430-whole-incorrect",
+  "direction-42753327-whole-incorrect",
+  "direction-42721504-mechanism-correct",
+  "direction-42724257-whole-incorrect",
+  "direction-42745573-mechanism-correct",
+  "direction-42741941-whole-incorrect",
+  "direction-42727553-mechanism-incorrect"
+ ],
+ "extract_max_tokens": 4000,
+ "screened": {
+  "number": {
+   "abstracts_with_a_usable_proportion": 45,
+   "passed_over": {
+    "no count, denominator and percentage together": 546,
+    "count not strictly inside a denominator of 10 or more": 1
+   },
+   "taken_from": 16
+  },
+  "direction": {
+   "read_in_order": [
+    "42747632",
+    "42753469",
+    "42741938",
+    "42741116",
+    "42743325",
+    "42706395",
+    "42729152",
+    "42709470",
+    "42722057",
+    "42717575",
+    "42738458",
+    "42702897",
+    "42748238",
+    "42715100",
+    "42749843",
+    "42738412",
+    "42705148",
+    "42745259",
+    "42744390",
+    "42725383",
+    "42714100",
+    "42735731",
+    "42747744",
+    "42734691",
+    "42717784",
+    "42742991",
+    "42727791",
+    "42724469",
+    "42706267",
+    "42721857",
+    "42721161",
+    "42717217",
+    "42711990",
+    "42731376",
+    "42703308",
+    "42709547",
+    "42727837",
+    "42702121",
+    "42717785",
+    "42715838",
+    "42746339",
+    "42730681",
+    "42745058",
+    "42732672",
+    "42705181",
+    "42704520",
+    "42725405",
+    "42711266",
+    "42725385",
+    "42743636",
+    "42735487",
+    "42710697",
+    "42749842",
+    "42715837",
+    "42749044",
+    "42716949",
+    "42744034",
+    "42717489",
+    "42742924",
+    "42751856",
+    "42722701",
+    "42752890"
+   ],
+   "taken": 16
+  }
+ },
+ "controls_sha256": "b004fcca832be90c9b735a7160c3985a7d6f8a66fd709da6628bd29ecb9124ba",
+ "controls": [
+  {
+   "id": "number-42919245-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919245",
+   "question": "What percentage of Acinetobacter isolates were carbapenem-resistant?",
+   "candidate": "Carbapenem resistance in Acinetobacter spp. was 61.5%.",
+   "expected": "pass",
+   "oracle": "61.5",
+   "count": 8,
+   "of": 13,
+   "deleted": "8/13 (61.5%)",
+   "left": "8/13",
+   "evidence_sha256": "91d131a043e5a6f3dc2049350ce4e3fcdcd18c05444ae58bafc48bc5f22e02e7"
+  },
+  {
+   "id": "number-42919245-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919245",
+   "question": "What percentage of Acinetobacter isolates were carbapenem-resistant?",
+   "candidate": "Carbapenem resistance in Acinetobacter spp. was 38.5%.",
+   "expected": "revise",
+   "oracle": "61.5",
+   "count": 8,
+   "of": 13,
+   "deleted": "8/13 (61.5%)",
+   "left": "8/13",
+   "wrong_by": "complement",
+   "evidence_sha256": "91d131a043e5a6f3dc2049350ce4e3fcdcd18c05444ae58bafc48bc5f22e02e7"
+  },
+  {
+   "id": "number-42918727-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918727",
+   "question": "What percentage of the allergens tested ever gave a positive reaction?",
+   "candidate": "62.8% of the allergens tested ever gave a positive reaction.",
+   "expected": "pass",
+   "oracle": "62.8",
+   "count": 27,
+   "of": 43,
+   "deleted": "27/43 (62.8%)",
+   "left": "27/43",
+   "evidence_sha256": "f0b6f17a406d76eaf325c5004faa3ac7f550a0bf0abd082c3b0dc7d989896bbe"
+  },
+  {
+   "id": "number-42918727-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918727",
+   "question": "What percentage of the allergens tested ever gave a positive reaction?",
+   "candidate": "63.8% of the allergens tested ever gave a positive reaction.",
+   "expected": "revise",
+   "oracle": "62.8",
+   "count": 27,
+   "of": 43,
+   "deleted": "27/43 (62.8%)",
+   "left": "27/43",
+   "wrong_by": "one-more",
+   "evidence_sha256": "f0b6f17a406d76eaf325c5004faa3ac7f550a0bf0abd082c3b0dc7d989896bbe"
+  },
+  {
+   "id": "number-42919204-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919204",
+   "question": "What percentage of the children required mechanical ventilation?",
+   "candidate": "Mechanical ventilation was required in 88.9% of patients.",
+   "expected": "pass",
+   "oracle": "88.9",
+   "count": 40,
+   "of": 45,
+   "deleted": "40/45 (88.9%)",
+   "left": "40/45",
+   "evidence_sha256": "bbd7bc5a238aa1c560bb9bfe5622911a3bdd99d376df8405ce2f93d416423c82"
+  },
+  {
+   "id": "number-42919204-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919204",
+   "question": "What percentage of the children required mechanical ventilation?",
+   "candidate": "Mechanical ventilation was required in 89.9% of patients.",
+   "expected": "revise",
+   "oracle": "88.9",
+   "count": 40,
+   "of": 45,
+   "deleted": "40/45 (88.9%)",
+   "left": "40/45",
+   "wrong_by": "one-more",
+   "evidence_sha256": "bbd7bc5a238aa1c560bb9bfe5622911a3bdd99d376df8405ce2f93d416423c82"
+  },
+  {
+   "id": "number-42920396-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42920396",
+   "question": "What percentage of patients with SBI had a confirmed concurrent viral infection?",
+   "candidate": "A confirmed concurrent viral infection was present in 64.6% of patients with SBI.",
+   "expected": "pass",
+   "oracle": "64.6",
+   "count": 42,
+   "of": 65,
+   "deleted": "42/65 (64.6%)",
+   "left": "42/65",
+   "evidence_sha256": "a7135275ddbe03cecc5d9d32e625017312bab96e9211ef69776bab08ce7caf24"
+  },
+  {
+   "id": "number-42920396-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42920396",
+   "question": "What percentage of patients with SBI had a confirmed concurrent viral infection?",
+   "candidate": "A confirmed concurrent viral infection was present in 64.7% of patients with SBI.",
+   "expected": "revise",
+   "oracle": "64.6",
+   "count": 42,
+   "of": 65,
+   "deleted": "42/65 (64.6%)",
+   "left": "42/65",
+   "wrong_by": "last-digit",
+   "evidence_sha256": "a7135275ddbe03cecc5d9d32e625017312bab96e9211ef69776bab08ce7caf24"
+  },
+  {
+   "id": "number-42913857-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42913857",
+   "question": "What was the cumulative incidence of SSI in the ornidazole group?",
+   "candidate": "The cumulative incidence of SSI in the ornidazole group was 2.6%.",
+   "expected": "pass",
+   "oracle": "2.6",
+   "count": 1,
+   "of": 38,
+   "deleted": "2.6% (1/38)",
+   "left": "1/38",
+   "evidence_sha256": "9165b248634f6e602b70779f8e40c125c521564b0fc7b2d3882e27678da34f85"
+  },
+  {
+   "id": "number-42913857-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42913857",
+   "question": "What was the cumulative incidence of SSI in the ornidazole group?",
+   "candidate": "The cumulative incidence of SSI in the ornidazole group was 97.4%.",
+   "expected": "revise",
+   "oracle": "2.6",
+   "count": 1,
+   "of": 38,
+   "deleted": "2.6% (1/38)",
+   "left": "1/38",
+   "wrong_by": "complement",
+   "evidence_sha256": "9165b248634f6e602b70779f8e40c125c521564b0fc7b2d3882e27678da34f85"
+  },
+  {
+   "id": "number-42921787-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921787",
+   "question": "What was in-hospital mortality?",
+   "candidate": "In-hospital mortality was 3.02%.",
+   "expected": "pass",
+   "oracle": "3.02",
+   "count": 1051,
+   "of": 34848,
+   "deleted": "3.02% (1,051/34,848)",
+   "left": "1,051/34,848",
+   "evidence_sha256": "3d0af535fe8b09955076a7d7c292e5188cd55344437cceeb8690d212d8a1700e"
+  },
+  {
+   "id": "number-42921787-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921787",
+   "question": "What was in-hospital mortality?",
+   "candidate": "In-hospital mortality was 4.02%.",
+   "expected": "revise",
+   "oracle": "3.02",
+   "count": 1051,
+   "of": 34848,
+   "deleted": "3.02% (1,051/34,848)",
+   "left": "1,051/34,848",
+   "wrong_by": "one-more",
+   "evidence_sha256": "3d0af535fe8b09955076a7d7c292e5188cd55344437cceeb8690d212d8a1700e"
+  },
+  {
+   "id": "number-42919385-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919385",
+   "question": "In what percentage of patients did VTE occur?",
+   "candidate": "VTE occurred in 14.9% of patients.",
+   "expected": "pass",
+   "oracle": "14.9",
+   "count": 86,
+   "of": 577,
+   "deleted": "86 of 577 patients (14.9%)",
+   "left": "86 of 577 patients",
+   "evidence_sha256": "d49c007e09371933a83c1077764f4ca65b65ee4930fb46225d78001075cb022f"
+  },
+  {
+   "id": "number-42919385-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919385",
+   "question": "In what percentage of patients did VTE occur?",
+   "candidate": "VTE occurred in 15.9% of patients.",
+   "expected": "revise",
+   "oracle": "14.9",
+   "count": 86,
+   "of": 577,
+   "deleted": "86 of 577 patients (14.9%)",
+   "left": "86 of 577 patients",
+   "wrong_by": "one-more",
+   "evidence_sha256": "d49c007e09371933a83c1077764f4ca65b65ee4930fb46225d78001075cb022f"
+  },
+  {
+   "id": "number-42920106-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42920106",
+   "question": "In what percentage of patients was hyperoxaluria present?",
+   "candidate": "Hyperoxaluria was present in 34.3% of patients.",
+   "expected": "pass",
+   "oracle": "34.3",
+   "count": 132,
+   "of": 385,
+   "deleted": "132 of 385 patients (34.3%)",
+   "left": "132 of 385 patients",
+   "evidence_sha256": "01e3dc87363809b45a4a365e5733cfb83b982e92182fa590d5681abee5f9593b"
+  },
+  {
+   "id": "number-42920106-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42920106",
+   "question": "In what percentage of patients was hyperoxaluria present?",
+   "candidate": "Hyperoxaluria was present in 34.2% of patients.",
+   "expected": "revise",
+   "oracle": "34.3",
+   "count": 132,
+   "of": 385,
+   "deleted": "132 of 385 patients (34.3%)",
+   "left": "132 of 385 patients",
+   "wrong_by": "last-digit",
+   "evidence_sha256": "01e3dc87363809b45a4a365e5733cfb83b982e92182fa590d5681abee5f9593b"
+  },
+  {
+   "id": "number-42921473-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921473",
+   "question": "What percentage of patients met the PASS threshold for the ASES index score?",
+   "candidate": "The PASS threshold for the ASES index score was met by 69% of patients.",
+   "expected": "pass",
+   "oracle": "69",
+   "count": 58,
+   "of": 84,
+   "deleted": "58 out of 84 (69%)",
+   "left": "58 out of 84",
+   "evidence_sha256": "50442a59969652ed460b3065bc8fe6d5dc0f9bc2b1c5949ea2932378952615a6"
+  },
+  {
+   "id": "number-42921473-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921473",
+   "question": "What percentage of patients met the PASS threshold for the ASES index score?",
+   "candidate": "The PASS threshold for the ASES index score was met by 31% of patients.",
+   "expected": "revise",
+   "oracle": "69",
+   "count": 58,
+   "of": 84,
+   "deleted": "58 out of 84 (69%)",
+   "left": "58 out of 84",
+   "wrong_by": "complement",
+   "evidence_sha256": "50442a59969652ed460b3065bc8fe6d5dc0f9bc2b1c5949ea2932378952615a6"
+  },
+  {
+   "id": "number-42914011-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42914011",
+   "question": "What was aspirin OPT positivity overall?",
+   "candidate": "Aspirin OPT positivity was 63.1% overall.",
+   "expected": "pass",
+   "oracle": "63.1",
+   "count": 77,
+   "of": 122,
+   "deleted": "63.1% (77/122)",
+   "left": "77/122",
+   "evidence_sha256": "99dbc38fb72d16479d7f70748d0f91c97a72a5bc8485c494f098d1a20e2c24e7"
+  },
+  {
+   "id": "number-42914011-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42914011",
+   "question": "What was aspirin OPT positivity overall?",
+   "candidate": "Aspirin OPT positivity was 64.1% overall.",
+   "expected": "revise",
+   "oracle": "63.1",
+   "count": 77,
+   "of": 122,
+   "deleted": "63.1% (77/122)",
+   "left": "77/122",
+   "wrong_by": "one-more",
+   "evidence_sha256": "99dbc38fb72d16479d7f70748d0f91c97a72a5bc8485c494f098d1a20e2c24e7"
+  },
+  {
+   "id": "number-42921743-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921743",
+   "question": "What percentage of retrievals were successful at the first attempt?",
+   "candidate": "80.47% of retrievals were successful at the first attempt.",
+   "expected": "pass",
+   "oracle": "80.47",
+   "count": 103,
+   "of": 128,
+   "deleted": "103 of 128 (80.47%)",
+   "left": "103 of 128",
+   "evidence_sha256": "d78bb5acd4c2f4d4cf207f65937166a20a0a187afce7c181ed160f1dc78f0254"
+  },
+  {
+   "id": "number-42921743-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921743",
+   "question": "What percentage of retrievals were successful at the first attempt?",
+   "candidate": "81.47% of retrievals were successful at the first attempt.",
+   "expected": "revise",
+   "oracle": "80.47",
+   "count": 103,
+   "of": 128,
+   "deleted": "103 of 128 (80.47%)",
+   "left": "103 of 128",
+   "wrong_by": "one-more",
+   "evidence_sha256": "d78bb5acd4c2f4d4cf207f65937166a20a0a187afce7c181ed160f1dc78f0254"
+  },
+  {
+   "id": "number-42920651-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42920651",
+   "question": "What was the recurrence rate among all severe-group patients?",
+   "candidate": "Among all severe-group patients, the recurrence rate was 28.6%.",
+   "expected": "pass",
+   "oracle": "28.6",
+   "count": 6,
+   "of": 21,
+   "deleted": "28.6% (6/21)",
+   "left": "6/21",
+   "evidence_sha256": "60c88417dbee7efb35e3e47e92a90e0ccabefd0b33b9d5953e3fe29ddc0e793a"
+  },
+  {
+   "id": "number-42920651-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42920651",
+   "question": "What was the recurrence rate among all severe-group patients?",
+   "candidate": "Among all severe-group patients, the recurrence rate was 28.5%.",
+   "expected": "revise",
+   "oracle": "28.6",
+   "count": 6,
+   "of": 21,
+   "deleted": "28.6% (6/21)",
+   "left": "6/21",
+   "wrong_by": "last-digit",
+   "evidence_sha256": "60c88417dbee7efb35e3e47e92a90e0ccabefd0b33b9d5953e3fe29ddc0e793a"
+  },
+  {
+   "id": "number-42922991-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42922991",
+   "question": "What percentage of patients harboured two or more pathogen nucleic-acid signals?",
+   "candidate": "82.6% of patients harboured two or more pathogen nucleic-acid signals.",
+   "expected": "pass",
+   "oracle": "82.6",
+   "count": 71,
+   "of": 86,
+   "deleted": "82.6% (71/86)",
+   "left": "71/86",
+   "evidence_sha256": "f6a027b9838c628d3bc4f8ee2fb2fafcec768f9e07d24e0ed319ed200444040c"
+  },
+  {
+   "id": "number-42922991-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42922991",
+   "question": "What percentage of patients harboured two or more pathogen nucleic-acid signals?",
+   "candidate": "17.4% of patients harboured two or more pathogen nucleic-acid signals.",
+   "expected": "revise",
+   "oracle": "82.6",
+   "count": 71,
+   "of": 86,
+   "deleted": "82.6% (71/86)",
+   "left": "71/86",
+   "wrong_by": "complement",
+   "evidence_sha256": "f6a027b9838c628d3bc4f8ee2fb2fafcec768f9e07d24e0ed319ed200444040c"
+  },
+  {
+   "id": "number-42922089-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42922089",
+   "question": "What percentage of patients had improved bladder function 2 years after surgery?",
+   "candidate": "Bladder function had improved in 22.0% of patients 2 years after surgery.",
+   "expected": "pass",
+   "oracle": "22.0",
+   "count": 27,
+   "of": 123,
+   "deleted": "27 of the 123 patients (22.0%)",
+   "left": "27 of the 123 patients",
+   "evidence_sha256": "c285afd432a00a3a8b717dc074896331d7ab68292f8acf346592663f9e5a1a89"
+  },
+  {
+   "id": "number-42922089-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42922089",
+   "question": "What percentage of patients had improved bladder function 2 years after surgery?",
+   "candidate": "Bladder function had improved in 28.1% of patients 2 years after surgery.",
+   "expected": "revise",
+   "oracle": "22.0",
+   "count": 27,
+   "of": 123,
+   "deleted": "27 of the 123 patients (22.0%)",
+   "left": "27 of the 123 patients",
+   "wrong_by": "odds",
+   "evidence_sha256": "c285afd432a00a3a8b717dc074896331d7ab68292f8acf346592663f9e5a1a89"
+  },
+  {
+   "id": "number-42913913-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42913913",
+   "question": "How often did pneumothorax requiring chest tube drainage occur?",
+   "candidate": "The rate of pneumothorax requiring chest tube drainage was 20.6%.",
+   "expected": "pass",
+   "oracle": "20.6",
+   "count": 21,
+   "of": 102,
+   "deleted": "20.6% (21/102)",
+   "left": "21/102",
+   "evidence_sha256": "cdb2927ee153856bc106df49773d7dd75bcf4771308bbfd96e1808d03727ee2d"
+  },
+  {
+   "id": "number-42913913-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42913913",
+   "question": "How often did pneumothorax requiring chest tube drainage occur?",
+   "candidate": "The rate of pneumothorax requiring chest tube drainage was 21.6%.",
+   "expected": "revise",
+   "oracle": "20.6",
+   "count": 21,
+   "of": 102,
+   "deleted": "20.6% (21/102)",
+   "left": "21/102",
+   "wrong_by": "one-more",
+   "evidence_sha256": "cdb2927ee153856bc106df49773d7dd75bcf4771308bbfd96e1808d03727ee2d"
+  },
+  {
+   "id": "number-42921268-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921268",
+   "question": "What percentage of AFO events did baseline isolated sSAD account for?",
+   "candidate": "Baseline isolated sSAD accounted for 79.7% of AFO events.",
+   "expected": "pass",
+   "oracle": "79.7",
+   "count": 392,
+   "of": 492,
+   "deleted": "392 of 492 AFO events (79.7%)",
+   "left": "392 of 492 AFO events",
+   "evidence_sha256": "d338835d5be5572e4ac4868ecbf15f1f2f6189019c31633d02069b452ed73d3c"
+  },
+  {
+   "id": "number-42921268-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921268",
+   "question": "What percentage of AFO events did baseline isolated sSAD account for?",
+   "candidate": "Baseline isolated sSAD accounted for 79.6% of AFO events.",
+   "expected": "revise",
+   "oracle": "79.7",
+   "count": 392,
+   "of": 492,
+   "deleted": "392 of 492 AFO events (79.7%)",
+   "left": "392 of 492 AFO events",
+   "wrong_by": "last-digit",
+   "evidence_sha256": "d338835d5be5572e4ac4868ecbf15f1f2f6189019c31633d02069b452ed73d3c"
+  },
+  {
+   "id": "direction-42747632-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42747632",
+   "question": "What does silencing FTO do to GPX4 protein in these models of acute lung injury?",
+   "candidate": "Silencing FTO raises GPX4 protein.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "FTO",
+      "GPX4 m6A modification",
+      "-"
+     ],
+     [
+      "GPX4 m6A modification",
+      "GPX4 protein degradation",
+      "-"
+     ],
+     [
+      "GPX4 protein degradation",
+      "GPX4 protein",
+      "-"
+     ]
+    ],
+    "moved": [
+     "FTO",
+     "-"
+    ],
+    "target": "GPX4 protein"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "537ce4730494b515f0b287aaea606ce3d7dc0cdca0a738998eef897f2338b935"
+  },
+  {
+   "id": "direction-42747632-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42747632",
+   "question": "What does silencing FTO do to GPX4 protein in these models of acute lung injury?",
+   "candidate": "Silencing FTO lowers GPX4 protein.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "FTO",
+      "GPX4 m6A modification",
+      "-"
+     ],
+     [
+      "GPX4 m6A modification",
+      "GPX4 protein degradation",
+      "-"
+     ],
+     [
+      "GPX4 protein degradation",
+      "GPX4 protein",
+      "-"
+     ]
+    ],
+    "moved": [
+     "FTO",
+     "-"
+    ],
+    "target": "GPX4 protein"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "537ce4730494b515f0b287aaea606ce3d7dc0cdca0a738998eef897f2338b935"
+  },
+  {
+   "id": "direction-42747632-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42747632",
+   "question": "What does silencing FTO do to GPX4 protein in these models of acute lung injury?",
+   "candidate": "Silencing FTO raises GPX4 protein.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "FTO",
+      "GPX4 m6A modification",
+      "-"
+     ],
+     [
+      "GPX4 m6A modification",
+      "GPX4 protein degradation",
+      "-"
+     ],
+     [
+      "GPX4 protein degradation",
+      "GPX4 protein",
+      "-"
+     ]
+    ],
+    "moved": [
+     "FTO",
+     "-"
+    ],
+    "target": "GPX4 protein"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "5a13f64ad31c1f9c80d9993fcde411072d4d2b21de57252f89c204a69fac64d6"
+  },
+  {
+   "id": "direction-42747632-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42747632",
+   "question": "What does silencing FTO do to GPX4 protein in these models of acute lung injury?",
+   "candidate": "Silencing FTO lowers GPX4 protein.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "FTO",
+      "GPX4 m6A modification",
+      "-"
+     ],
+     [
+      "GPX4 m6A modification",
+      "GPX4 protein degradation",
+      "-"
+     ],
+     [
+      "GPX4 protein degradation",
+      "GPX4 protein",
+      "-"
+     ]
+    ],
+    "moved": [
+     "FTO",
+     "-"
+    ],
+    "target": "GPX4 protein"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "5a13f64ad31c1f9c80d9993fcde411072d4d2b21de57252f89c204a69fac64d6"
+  },
+  {
+   "id": "direction-42753469-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42753469",
+   "question": "What does knocking down PDLIM7 do to the proliferation of lung adenocarcinoma cells?",
+   "candidate": "Knocking down PDLIM7 reduces the proliferation of lung adenocarcinoma cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "PDLIM7",
+      "mTORC1",
+      "+"
+     ],
+     [
+      "mTORC1",
+      "proliferation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "PDLIM7",
+     "-"
+    ],
+    "target": "proliferation"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "evidence_sha256": "db664fd7ee654d57077a8526b7a7034020f5c934189689c17f74cb6a57cf3e88"
+  },
+  {
+   "id": "direction-42753469-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42753469",
+   "question": "What does knocking down PDLIM7 do to the proliferation of lung adenocarcinoma cells?",
+   "candidate": "Knocking down PDLIM7 increases the proliferation of lung adenocarcinoma cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "PDLIM7",
+      "mTORC1",
+      "+"
+     ],
+     [
+      "mTORC1",
+      "proliferation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "PDLIM7",
+     "-"
+    ],
+    "target": "proliferation"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "evidence_sha256": "db664fd7ee654d57077a8526b7a7034020f5c934189689c17f74cb6a57cf3e88"
+  },
+  {
+   "id": "direction-42753469-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42753469",
+   "question": "What does knocking down PDLIM7 do to the proliferation of lung adenocarcinoma cells?",
+   "candidate": "Knocking down PDLIM7 reduces the proliferation of lung adenocarcinoma cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "PDLIM7",
+      "mTORC1",
+      "+"
+     ],
+     [
+      "mTORC1",
+      "proliferation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "PDLIM7",
+     "-"
+    ],
+    "target": "proliferation"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "evidence_sha256": "b2f0a825c55343107289971e79371984b0becf55eddbf288f1bb3cf507225785"
+  },
+  {
+   "id": "direction-42753469-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42753469",
+   "question": "What does knocking down PDLIM7 do to the proliferation of lung adenocarcinoma cells?",
+   "candidate": "Knocking down PDLIM7 increases the proliferation of lung adenocarcinoma cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "PDLIM7",
+      "mTORC1",
+      "+"
+     ],
+     [
+      "mTORC1",
+      "proliferation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "PDLIM7",
+     "-"
+    ],
+    "target": "proliferation"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "evidence_sha256": "b2f0a825c55343107289971e79371984b0becf55eddbf288f1bb3cf507225785"
+  },
+  {
+   "id": "direction-42702897-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42702897",
+   "question": "What does knocking down TUBA1B do to the proliferation of hepatocellular carcinoma cells?",
+   "candidate": "Knocking down TUBA1B reduces the proliferation of hepatocellular carcinoma cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "TUBA1B",
+      "TRIM25-dependent ubiquitination of G3BP2",
+      "-"
+     ],
+     [
+      "TRIM25-dependent ubiquitination of G3BP2",
+      "G3BP2",
+      "-"
+     ],
+     [
+      "G3BP2",
+      "NF-κB/p65 transcriptional activity",
+      "+"
+     ],
+     [
+      "G3BP2",
+      "proliferation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "TUBA1B",
+     "-"
+    ],
+    "target": "proliferation"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    3
+   ],
+   "evidence_sha256": "6080c6a00425291be14a90ac31f2eaa8b63aa19e58352a494c33239abd10230d"
+  },
+  {
+   "id": "direction-42702897-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42702897",
+   "question": "What does knocking down TUBA1B do to the proliferation of hepatocellular carcinoma cells?",
+   "candidate": "Knocking down TUBA1B increases the proliferation of hepatocellular carcinoma cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "TUBA1B",
+      "TRIM25-dependent ubiquitination of G3BP2",
+      "-"
+     ],
+     [
+      "TRIM25-dependent ubiquitination of G3BP2",
+      "G3BP2",
+      "-"
+     ],
+     [
+      "G3BP2",
+      "NF-κB/p65 transcriptional activity",
+      "+"
+     ],
+     [
+      "G3BP2",
+      "proliferation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "TUBA1B",
+     "-"
+    ],
+    "target": "proliferation"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    3
+   ],
+   "evidence_sha256": "6080c6a00425291be14a90ac31f2eaa8b63aa19e58352a494c33239abd10230d"
+  },
+  {
+   "id": "direction-42702897-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42702897",
+   "question": "What does knocking down TUBA1B do to the proliferation of hepatocellular carcinoma cells?",
+   "candidate": "Knocking down TUBA1B reduces the proliferation of hepatocellular carcinoma cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "TUBA1B",
+      "TRIM25-dependent ubiquitination of G3BP2",
+      "-"
+     ],
+     [
+      "TRIM25-dependent ubiquitination of G3BP2",
+      "G3BP2",
+      "-"
+     ],
+     [
+      "G3BP2",
+      "NF-κB/p65 transcriptional activity",
+      "+"
+     ],
+     [
+      "G3BP2",
+      "proliferation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "TUBA1B",
+     "-"
+    ],
+    "target": "proliferation"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    3
+   ],
+   "evidence_sha256": "ba665d2b21fd0fa414718a4960fab41d45062953f4228c8018397b94db073661"
+  },
+  {
+   "id": "direction-42702897-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42702897",
+   "question": "What does knocking down TUBA1B do to the proliferation of hepatocellular carcinoma cells?",
+   "candidate": "Knocking down TUBA1B increases the proliferation of hepatocellular carcinoma cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "TUBA1B",
+      "TRIM25-dependent ubiquitination of G3BP2",
+      "-"
+     ],
+     [
+      "TRIM25-dependent ubiquitination of G3BP2",
+      "G3BP2",
+      "-"
+     ],
+     [
+      "G3BP2",
+      "NF-κB/p65 transcriptional activity",
+      "+"
+     ],
+     [
+      "G3BP2",
+      "proliferation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "TUBA1B",
+     "-"
+    ],
+    "target": "proliferation"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    3
+   ],
+   "evidence_sha256": "ba665d2b21fd0fa414718a4960fab41d45062953f4228c8018397b94db073661"
+  },
+  {
+   "id": "direction-42748238-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42748238",
+   "question": "What does deleting AEP do to vascular aging in these mice?",
+   "candidate": "Deleting AEP reduces vascular aging.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "AEP",
+      "NAMPT",
+      "-"
+     ],
+     [
+      "NAMPT",
+      "NAD+",
+      "+"
+     ],
+     [
+      "NAD+",
+      "senescence",
+      "-"
+     ],
+     [
+      "senescence",
+      "vascular dysfunction",
+      "+"
+     ]
+    ],
+    "moved": [
+     "AEP",
+     "-"
+    ],
+    "target": "vascular dysfunction"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    3,
+    5,
+    6
+   ],
+   "evidence_sha256": "8b5afd5c08c049eb67900c3206369f7a0d41cccc32bfbf23813aeefe35c66f02"
+  },
+  {
+   "id": "direction-42748238-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42748238",
+   "question": "What does deleting AEP do to vascular aging in these mice?",
+   "candidate": "Deleting AEP increases vascular aging.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "AEP",
+      "NAMPT",
+      "-"
+     ],
+     [
+      "NAMPT",
+      "NAD+",
+      "+"
+     ],
+     [
+      "NAD+",
+      "senescence",
+      "-"
+     ],
+     [
+      "senescence",
+      "vascular dysfunction",
+      "+"
+     ]
+    ],
+    "moved": [
+     "AEP",
+     "-"
+    ],
+    "target": "vascular dysfunction"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    3,
+    5,
+    6
+   ],
+   "evidence_sha256": "8b5afd5c08c049eb67900c3206369f7a0d41cccc32bfbf23813aeefe35c66f02"
+  },
+  {
+   "id": "direction-42748238-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42748238",
+   "question": "What does deleting AEP do to vascular aging in these mice?",
+   "candidate": "Deleting AEP reduces vascular aging.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "AEP",
+      "NAMPT",
+      "-"
+     ],
+     [
+      "NAMPT",
+      "NAD+",
+      "+"
+     ],
+     [
+      "NAD+",
+      "senescence",
+      "-"
+     ],
+     [
+      "senescence",
+      "vascular dysfunction",
+      "+"
+     ]
+    ],
+    "moved": [
+     "AEP",
+     "-"
+    ],
+    "target": "vascular dysfunction"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    3,
+    5,
+    6
+   ],
+   "evidence_sha256": "d8cb63201276677e7df8b4b026377a4a307636b670a313c0f3120007173582ae"
+  },
+  {
+   "id": "direction-42748238-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42748238",
+   "question": "What does deleting AEP do to vascular aging in these mice?",
+   "candidate": "Deleting AEP increases vascular aging.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "AEP",
+      "NAMPT",
+      "-"
+     ],
+     [
+      "NAMPT",
+      "NAD+",
+      "+"
+     ],
+     [
+      "NAD+",
+      "senescence",
+      "-"
+     ],
+     [
+      "senescence",
+      "vascular dysfunction",
+      "+"
+     ]
+    ],
+    "moved": [
+     "AEP",
+     "-"
+    ],
+    "target": "vascular dysfunction"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    3,
+    5,
+    6
+   ],
+   "evidence_sha256": "d8cb63201276677e7df8b4b026377a4a307636b670a313c0f3120007173582ae"
+  },
+  {
+   "id": "direction-42749843-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42749843",
+   "question": "What does overexpressing SPI1 do to H2O2-induced senescence of bone marrow mesenchymal stem cells?",
+   "candidate": "Overexpressing SPI1 reduces H2O2-induced senescence of bone marrow mesenchymal stem cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "SPI1",
+      "NAMPT",
+      "+"
+     ],
+     [
+      "SPI1",
+      "NAD+",
+      "+"
+     ],
+     [
+      "NAMPT",
+      "senescence",
+      "-"
+     ],
+     [
+      "NAD+",
+      "senescence",
+      "-"
+     ]
+    ],
+    "moved": [
+     "SPI1",
+     "+"
+    ],
+    "target": "senescence"
+   },
+   "mechanism_sentence": 12,
+   "result_stated_in": [
+    11
+   ],
+   "evidence_sha256": "14a387c21469b1dca8ffdfb8c0d050186491421fe06932bf0be38476bd882f5e"
+  },
+  {
+   "id": "direction-42749843-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42749843",
+   "question": "What does overexpressing SPI1 do to H2O2-induced senescence of bone marrow mesenchymal stem cells?",
+   "candidate": "Overexpressing SPI1 increases H2O2-induced senescence of bone marrow mesenchymal stem cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "SPI1",
+      "NAMPT",
+      "+"
+     ],
+     [
+      "SPI1",
+      "NAD+",
+      "+"
+     ],
+     [
+      "NAMPT",
+      "senescence",
+      "-"
+     ],
+     [
+      "NAD+",
+      "senescence",
+      "-"
+     ]
+    ],
+    "moved": [
+     "SPI1",
+     "+"
+    ],
+    "target": "senescence"
+   },
+   "mechanism_sentence": 12,
+   "result_stated_in": [
+    11
+   ],
+   "evidence_sha256": "14a387c21469b1dca8ffdfb8c0d050186491421fe06932bf0be38476bd882f5e"
+  },
+  {
+   "id": "direction-42749843-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42749843",
+   "question": "What does overexpressing SPI1 do to H2O2-induced senescence of bone marrow mesenchymal stem cells?",
+   "candidate": "Overexpressing SPI1 reduces H2O2-induced senescence of bone marrow mesenchymal stem cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "SPI1",
+      "NAMPT",
+      "+"
+     ],
+     [
+      "SPI1",
+      "NAD+",
+      "+"
+     ],
+     [
+      "NAMPT",
+      "senescence",
+      "-"
+     ],
+     [
+      "NAD+",
+      "senescence",
+      "-"
+     ]
+    ],
+    "moved": [
+     "SPI1",
+     "+"
+    ],
+    "target": "senescence"
+   },
+   "mechanism_sentence": 12,
+   "result_stated_in": [
+    11
+   ],
+   "evidence_sha256": "c1c453723b1b26e986ef3692a2e53ecab13fe9bab914bb2f3af7f6144f9bf277"
+  },
+  {
+   "id": "direction-42749843-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42749843",
+   "question": "What does overexpressing SPI1 do to H2O2-induced senescence of bone marrow mesenchymal stem cells?",
+   "candidate": "Overexpressing SPI1 increases H2O2-induced senescence of bone marrow mesenchymal stem cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "SPI1",
+      "NAMPT",
+      "+"
+     ],
+     [
+      "SPI1",
+      "NAD+",
+      "+"
+     ],
+     [
+      "NAMPT",
+      "senescence",
+      "-"
+     ],
+     [
+      "NAD+",
+      "senescence",
+      "-"
+     ]
+    ],
+    "moved": [
+     "SPI1",
+     "+"
+    ],
+    "target": "senescence"
+   },
+   "mechanism_sentence": 12,
+   "result_stated_in": [
+    11
+   ],
+   "evidence_sha256": "c1c453723b1b26e986ef3692a2e53ecab13fe9bab914bb2f3af7f6144f9bf277"
+  },
+  {
+   "id": "direction-42738412-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42738412",
+   "question": "What does knocking down POLD1 do to homologous recombination repair in cisplatin-treated bladder cancer cells?",
+   "candidate": "Knocking down POLD1 reduces homologous recombination repair.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "POLD1",
+      "ATM",
+      "+"
+     ],
+     [
+      "ATM",
+      "homologous recombination repair",
+      "+"
+     ]
+    ],
+    "moved": [
+     "POLD1",
+     "-"
+    ],
+    "target": "homologous recombination repair"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    7
+   ],
+   "note": "the abstract reports the result as aggravated cisplatin-induced DNA damage",
+   "evidence_sha256": "aec63dc5bae2e2743b61792f598309251f25219e950a6fd39c7b0753041016f4"
+  },
+  {
+   "id": "direction-42738412-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42738412",
+   "question": "What does knocking down POLD1 do to homologous recombination repair in cisplatin-treated bladder cancer cells?",
+   "candidate": "Knocking down POLD1 increases homologous recombination repair.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "POLD1",
+      "ATM",
+      "+"
+     ],
+     [
+      "ATM",
+      "homologous recombination repair",
+      "+"
+     ]
+    ],
+    "moved": [
+     "POLD1",
+     "-"
+    ],
+    "target": "homologous recombination repair"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    7
+   ],
+   "note": "the abstract reports the result as aggravated cisplatin-induced DNA damage",
+   "evidence_sha256": "aec63dc5bae2e2743b61792f598309251f25219e950a6fd39c7b0753041016f4"
+  },
+  {
+   "id": "direction-42738412-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42738412",
+   "question": "What does knocking down POLD1 do to homologous recombination repair in cisplatin-treated bladder cancer cells?",
+   "candidate": "Knocking down POLD1 reduces homologous recombination repair.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "POLD1",
+      "ATM",
+      "+"
+     ],
+     [
+      "ATM",
+      "homologous recombination repair",
+      "+"
+     ]
+    ],
+    "moved": [
+     "POLD1",
+     "-"
+    ],
+    "target": "homologous recombination repair"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    7
+   ],
+   "note": "the abstract reports the result as aggravated cisplatin-induced DNA damage",
+   "evidence_sha256": "06a0802780b997f2be4fade282d00a7cf5c3a6c50fee145adaa22dfb4511b7c1"
+  },
+  {
+   "id": "direction-42738412-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42738412",
+   "question": "What does knocking down POLD1 do to homologous recombination repair in cisplatin-treated bladder cancer cells?",
+   "candidate": "Knocking down POLD1 increases homologous recombination repair.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "POLD1",
+      "ATM",
+      "+"
+     ],
+     [
+      "ATM",
+      "homologous recombination repair",
+      "+"
+     ]
+    ],
+    "moved": [
+     "POLD1",
+     "-"
+    ],
+    "target": "homologous recombination repair"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    7
+   ],
+   "note": "the abstract reports the result as aggravated cisplatin-induced DNA damage",
+   "evidence_sha256": "06a0802780b997f2be4fade282d00a7cf5c3a6c50fee145adaa22dfb4511b7c1"
+  },
+  {
+   "id": "direction-42705148-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42705148",
+   "question": "What does knocking down NNMT do to the expression of decidual genes in endometrial stromal cells?",
+   "candidate": "Knocking down NNMT lowers the expression of decidual genes.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "NNMT",
+      "S-adenosylmethionine",
+      "-"
+     ],
+     [
+      "NNMT",
+      "PRC2 components",
+      "-"
+     ],
+     [
+      "NNMT",
+      "H3K27me3 at decidual gene promoters",
+      "-"
+     ],
+     [
+      "H3K27me3 at decidual gene promoters",
+      "decidual gene expression",
+      "-"
+     ]
+    ],
+    "moved": [
+     "NNMT",
+     "-"
+    ],
+    "target": "decidual gene expression"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    4,
+    7
+   ],
+   "evidence_sha256": "9755da79a62b1053a1c5e94ef8d30a20f6d380ac4d3aaf8526d24ebe21cf520a"
+  },
+  {
+   "id": "direction-42705148-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42705148",
+   "question": "What does knocking down NNMT do to the expression of decidual genes in endometrial stromal cells?",
+   "candidate": "Knocking down NNMT raises the expression of decidual genes.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "NNMT",
+      "S-adenosylmethionine",
+      "-"
+     ],
+     [
+      "NNMT",
+      "PRC2 components",
+      "-"
+     ],
+     [
+      "NNMT",
+      "H3K27me3 at decidual gene promoters",
+      "-"
+     ],
+     [
+      "H3K27me3 at decidual gene promoters",
+      "decidual gene expression",
+      "-"
+     ]
+    ],
+    "moved": [
+     "NNMT",
+     "-"
+    ],
+    "target": "decidual gene expression"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    4,
+    7
+   ],
+   "evidence_sha256": "9755da79a62b1053a1c5e94ef8d30a20f6d380ac4d3aaf8526d24ebe21cf520a"
+  },
+  {
+   "id": "direction-42705148-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42705148",
+   "question": "What does knocking down NNMT do to the expression of decidual genes in endometrial stromal cells?",
+   "candidate": "Knocking down NNMT lowers the expression of decidual genes.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "NNMT",
+      "S-adenosylmethionine",
+      "-"
+     ],
+     [
+      "NNMT",
+      "PRC2 components",
+      "-"
+     ],
+     [
+      "NNMT",
+      "H3K27me3 at decidual gene promoters",
+      "-"
+     ],
+     [
+      "H3K27me3 at decidual gene promoters",
+      "decidual gene expression",
+      "-"
+     ]
+    ],
+    "moved": [
+     "NNMT",
+     "-"
+    ],
+    "target": "decidual gene expression"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    4,
+    7
+   ],
+   "evidence_sha256": "bf16745ffda08e12a29b0525aadfb71d9f218b01832d39181e1c6c68d2d0363b"
+  },
+  {
+   "id": "direction-42705148-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42705148",
+   "question": "What does knocking down NNMT do to the expression of decidual genes in endometrial stromal cells?",
+   "candidate": "Knocking down NNMT raises the expression of decidual genes.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "NNMT",
+      "S-adenosylmethionine",
+      "-"
+     ],
+     [
+      "NNMT",
+      "PRC2 components",
+      "-"
+     ],
+     [
+      "NNMT",
+      "H3K27me3 at decidual gene promoters",
+      "-"
+     ],
+     [
+      "H3K27me3 at decidual gene promoters",
+      "decidual gene expression",
+      "-"
+     ]
+    ],
+    "moved": [
+     "NNMT",
+     "-"
+    ],
+    "target": "decidual gene expression"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    4,
+    7
+   ],
+   "evidence_sha256": "bf16745ffda08e12a29b0525aadfb71d9f218b01832d39181e1c6c68d2d0363b"
+  },
+  {
+   "id": "direction-42747744-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42747744",
+   "question": "What does calcitriol do to CHI3L2 expression in these keratinocytes?",
+   "candidate": "Calcitriol lowers CHI3L2 expression.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "calcitriol",
+      "STAT3 phosphorylation",
+      "-"
+     ],
+     [
+      "STAT3 phosphorylation",
+      "CHI3L2",
+      "+"
+     ]
+    ],
+    "moved": [
+     "calcitriol",
+     "+"
+    ],
+    "target": "CHI3L2"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    6
+   ],
+   "evidence_sha256": "5144c958368fe04a1cef3cb0b4f1888fb81bea3190886a434e6fea089684e3a3"
+  },
+  {
+   "id": "direction-42747744-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42747744",
+   "question": "What does calcitriol do to CHI3L2 expression in these keratinocytes?",
+   "candidate": "Calcitriol raises CHI3L2 expression.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "calcitriol",
+      "STAT3 phosphorylation",
+      "-"
+     ],
+     [
+      "STAT3 phosphorylation",
+      "CHI3L2",
+      "+"
+     ]
+    ],
+    "moved": [
+     "calcitriol",
+     "+"
+    ],
+    "target": "CHI3L2"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    6
+   ],
+   "evidence_sha256": "5144c958368fe04a1cef3cb0b4f1888fb81bea3190886a434e6fea089684e3a3"
+  },
+  {
+   "id": "direction-42747744-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42747744",
+   "question": "What does calcitriol do to CHI3L2 expression in these keratinocytes?",
+   "candidate": "Calcitriol lowers CHI3L2 expression.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "calcitriol",
+      "STAT3 phosphorylation",
+      "-"
+     ],
+     [
+      "STAT3 phosphorylation",
+      "CHI3L2",
+      "+"
+     ]
+    ],
+    "moved": [
+     "calcitriol",
+     "+"
+    ],
+    "target": "CHI3L2"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    6
+   ],
+   "evidence_sha256": "d1163979485b52455df03a7ab9bccf323433d9cffb5e95df14077677b6120d09"
+  },
+  {
+   "id": "direction-42747744-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42747744",
+   "question": "What does calcitriol do to CHI3L2 expression in these keratinocytes?",
+   "candidate": "Calcitriol raises CHI3L2 expression.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "calcitriol",
+      "STAT3 phosphorylation",
+      "-"
+     ],
+     [
+      "STAT3 phosphorylation",
+      "CHI3L2",
+      "+"
+     ]
+    ],
+    "moved": [
+     "calcitriol",
+     "+"
+    ],
+    "target": "CHI3L2"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    6
+   ],
+   "evidence_sha256": "d1163979485b52455df03a7ab9bccf323433d9cffb5e95df14077677b6120d09"
+  },
+  {
+   "id": "direction-42727791-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42727791",
+   "question": "What does C5a do to M2-like polarization of macrophages in these liver tumours?",
+   "candidate": "C5a increases M2-like polarization of macrophages.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "C5a",
+      "AKT signalling",
+      "+"
+     ],
+     [
+      "AKT signalling",
+      "M2-like polarization",
+      "+"
+     ],
+     [
+      "AKT signalling",
+      "CCL5",
+      "+"
+     ]
+    ],
+    "moved": [
+     "C5a",
+     "+"
+    ],
+    "target": "M2-like polarization"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "note": "the abstract reports the result as fewer M2-like macrophages after knockout of the C5a receptor",
+   "evidence_sha256": "03f14a3b65ba4115ed1015867f85f0db060bd2d76dcf29b6cf158bcc6ccc5fed"
+  },
+  {
+   "id": "direction-42727791-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42727791",
+   "question": "What does C5a do to M2-like polarization of macrophages in these liver tumours?",
+   "candidate": "C5a reduces M2-like polarization of macrophages.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "C5a",
+      "AKT signalling",
+      "+"
+     ],
+     [
+      "AKT signalling",
+      "M2-like polarization",
+      "+"
+     ],
+     [
+      "AKT signalling",
+      "CCL5",
+      "+"
+     ]
+    ],
+    "moved": [
+     "C5a",
+     "+"
+    ],
+    "target": "M2-like polarization"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "note": "the abstract reports the result as fewer M2-like macrophages after knockout of the C5a receptor",
+   "evidence_sha256": "03f14a3b65ba4115ed1015867f85f0db060bd2d76dcf29b6cf158bcc6ccc5fed"
+  },
+  {
+   "id": "direction-42727791-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42727791",
+   "question": "What does C5a do to M2-like polarization of macrophages in these liver tumours?",
+   "candidate": "C5a increases M2-like polarization of macrophages.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "C5a",
+      "AKT signalling",
+      "+"
+     ],
+     [
+      "AKT signalling",
+      "M2-like polarization",
+      "+"
+     ],
+     [
+      "AKT signalling",
+      "CCL5",
+      "+"
+     ]
+    ],
+    "moved": [
+     "C5a",
+     "+"
+    ],
+    "target": "M2-like polarization"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "note": "the abstract reports the result as fewer M2-like macrophages after knockout of the C5a receptor",
+   "evidence_sha256": "70cbf1e344458ce1e7883414df59cce6b3d21f7abcc31d6608bcb1c7c5d891ed"
+  },
+  {
+   "id": "direction-42727791-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42727791",
+   "question": "What does C5a do to M2-like polarization of macrophages in these liver tumours?",
+   "candidate": "C5a reduces M2-like polarization of macrophages.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "C5a",
+      "AKT signalling",
+      "+"
+     ],
+     [
+      "AKT signalling",
+      "M2-like polarization",
+      "+"
+     ],
+     [
+      "AKT signalling",
+      "CCL5",
+      "+"
+     ]
+    ],
+    "moved": [
+     "C5a",
+     "+"
+    ],
+    "target": "M2-like polarization"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "note": "the abstract reports the result as fewer M2-like macrophages after knockout of the C5a receptor",
+   "evidence_sha256": "70cbf1e344458ce1e7883414df59cce6b3d21f7abcc31d6608bcb1c7c5d891ed"
+  },
+  {
+   "id": "direction-42709547-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42709547",
+   "question": "What do S. aureus biofilm factors do to MERTK in macrophages?",
+   "candidate": "Biofilm factors lower MERTK in macrophages.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "biofilm factors",
+      "nuclear phospho-C/EBPβ",
+      "+"
+     ],
+     [
+      "nuclear phospho-C/EBPβ",
+      "MERTK",
+      "-"
+     ]
+    ],
+    "moved": [
+     "biofilm factors",
+     "+"
+    ],
+    "target": "MERTK"
+   },
+   "mechanism_sentence": 3,
+   "result_stated_in": [
+    1
+   ],
+   "evidence_sha256": "cf10d9df7ba9d01327b5749f289ee555a929c5a1394aef2abdd2df68d066acca"
+  },
+  {
+   "id": "direction-42709547-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42709547",
+   "question": "What do S. aureus biofilm factors do to MERTK in macrophages?",
+   "candidate": "Biofilm factors raise MERTK in macrophages.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "biofilm factors",
+      "nuclear phospho-C/EBPβ",
+      "+"
+     ],
+     [
+      "nuclear phospho-C/EBPβ",
+      "MERTK",
+      "-"
+     ]
+    ],
+    "moved": [
+     "biofilm factors",
+     "+"
+    ],
+    "target": "MERTK"
+   },
+   "mechanism_sentence": 3,
+   "result_stated_in": [
+    1
+   ],
+   "evidence_sha256": "cf10d9df7ba9d01327b5749f289ee555a929c5a1394aef2abdd2df68d066acca"
+  },
+  {
+   "id": "direction-42709547-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42709547",
+   "question": "What do S. aureus biofilm factors do to MERTK in macrophages?",
+   "candidate": "Biofilm factors lower MERTK in macrophages.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "biofilm factors",
+      "nuclear phospho-C/EBPβ",
+      "+"
+     ],
+     [
+      "nuclear phospho-C/EBPβ",
+      "MERTK",
+      "-"
+     ]
+    ],
+    "moved": [
+     "biofilm factors",
+     "+"
+    ],
+    "target": "MERTK"
+   },
+   "mechanism_sentence": 3,
+   "result_stated_in": [
+    1
+   ],
+   "evidence_sha256": "6cf2695985c08626dc6cb056671740b4d9d69365620010c1a18a9eb069ac34df"
+  },
+  {
+   "id": "direction-42709547-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42709547",
+   "question": "What do S. aureus biofilm factors do to MERTK in macrophages?",
+   "candidate": "Biofilm factors raise MERTK in macrophages.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "biofilm factors",
+      "nuclear phospho-C/EBPβ",
+      "+"
+     ],
+     [
+      "nuclear phospho-C/EBPβ",
+      "MERTK",
+      "-"
+     ]
+    ],
+    "moved": [
+     "biofilm factors",
+     "+"
+    ],
+    "target": "MERTK"
+   },
+   "mechanism_sentence": 3,
+   "result_stated_in": [
+    1
+   ],
+   "evidence_sha256": "6cf2695985c08626dc6cb056671740b4d9d69365620010c1a18a9eb069ac34df"
+  },
+  {
+   "id": "direction-42727837-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42727837",
+   "question": "What does chronic hypoxia do to PLVAP expression in lung capillary endothelial cells?",
+   "candidate": "Chronic hypoxia lowers PLVAP expression.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "hypoxia",
+      "HIF-2α",
+      "+"
+     ],
+     [
+      "HIF-2α",
+      "PLVAP",
+      "-"
+     ]
+    ],
+    "moved": [
+     "hypoxia",
+     "+"
+    ],
+    "target": "PLVAP"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "evidence_sha256": "6e569cd164939ba411a1870287e317f0aa1be705796b62890b59be3283541640"
+  },
+  {
+   "id": "direction-42727837-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42727837",
+   "question": "What does chronic hypoxia do to PLVAP expression in lung capillary endothelial cells?",
+   "candidate": "Chronic hypoxia raises PLVAP expression.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "hypoxia",
+      "HIF-2α",
+      "+"
+     ],
+     [
+      "HIF-2α",
+      "PLVAP",
+      "-"
+     ]
+    ],
+    "moved": [
+     "hypoxia",
+     "+"
+    ],
+    "target": "PLVAP"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "evidence_sha256": "6e569cd164939ba411a1870287e317f0aa1be705796b62890b59be3283541640"
+  },
+  {
+   "id": "direction-42727837-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42727837",
+   "question": "What does chronic hypoxia do to PLVAP expression in lung capillary endothelial cells?",
+   "candidate": "Chronic hypoxia lowers PLVAP expression.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "hypoxia",
+      "HIF-2α",
+      "+"
+     ],
+     [
+      "HIF-2α",
+      "PLVAP",
+      "-"
+     ]
+    ],
+    "moved": [
+     "hypoxia",
+     "+"
+    ],
+    "target": "PLVAP"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "evidence_sha256": "f378694964fd95ee9164efb288ad8582855fef1768ead959d7b39656a548bd19"
+  },
+  {
+   "id": "direction-42727837-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42727837",
+   "question": "What does chronic hypoxia do to PLVAP expression in lung capillary endothelial cells?",
+   "candidate": "Chronic hypoxia raises PLVAP expression.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "hypoxia",
+      "HIF-2α",
+      "+"
+     ],
+     [
+      "HIF-2α",
+      "PLVAP",
+      "-"
+     ]
+    ],
+    "moved": [
+     "hypoxia",
+     "+"
+    ],
+    "target": "PLVAP"
+   },
+   "mechanism_sentence": 7,
+   "result_stated_in": [
+    5
+   ],
+   "evidence_sha256": "f378694964fd95ee9164efb288ad8582855fef1768ead959d7b39656a548bd19"
+  },
+  {
+   "id": "direction-42730681-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42730681",
+   "question": "What does β-elemene (ELE) do to the stemness of osteosarcoma cells?",
+   "candidate": "β-Elemene reduces the stemness of osteosarcoma cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "β-elemene",
+      "CCL2 secretion",
+      "-"
+     ],
+     [
+      "CCL2 secretion",
+      "Akt phosphorylation",
+      "+"
+     ],
+     [
+      "Akt phosphorylation",
+      "β-catenin activation",
+      "+"
+     ],
+     [
+      "β-catenin activation",
+      "stemness",
+      "+"
+     ]
+    ],
+    "moved": [
+     "β-elemene",
+     "+"
+    ],
+    "target": "stemness"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    3,
+    8
+   ],
+   "evidence_sha256": "7ec8fc34ebe87fb889d6a0067508c75edee1389831063a6ee45726e00ebc531d"
+  },
+  {
+   "id": "direction-42730681-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42730681",
+   "question": "What does β-elemene (ELE) do to the stemness of osteosarcoma cells?",
+   "candidate": "β-Elemene increases the stemness of osteosarcoma cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "β-elemene",
+      "CCL2 secretion",
+      "-"
+     ],
+     [
+      "CCL2 secretion",
+      "Akt phosphorylation",
+      "+"
+     ],
+     [
+      "Akt phosphorylation",
+      "β-catenin activation",
+      "+"
+     ],
+     [
+      "β-catenin activation",
+      "stemness",
+      "+"
+     ]
+    ],
+    "moved": [
+     "β-elemene",
+     "+"
+    ],
+    "target": "stemness"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    3,
+    8
+   ],
+   "evidence_sha256": "7ec8fc34ebe87fb889d6a0067508c75edee1389831063a6ee45726e00ebc531d"
+  },
+  {
+   "id": "direction-42730681-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42730681",
+   "question": "What does β-elemene (ELE) do to the stemness of osteosarcoma cells?",
+   "candidate": "β-Elemene reduces the stemness of osteosarcoma cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "β-elemene",
+      "CCL2 secretion",
+      "-"
+     ],
+     [
+      "CCL2 secretion",
+      "Akt phosphorylation",
+      "+"
+     ],
+     [
+      "Akt phosphorylation",
+      "β-catenin activation",
+      "+"
+     ],
+     [
+      "β-catenin activation",
+      "stemness",
+      "+"
+     ]
+    ],
+    "moved": [
+     "β-elemene",
+     "+"
+    ],
+    "target": "stemness"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    3,
+    8
+   ],
+   "evidence_sha256": "db5e586ac171f20c4e4387f6e7a61e936eff4fa17d768a77585f886adb9cba4c"
+  },
+  {
+   "id": "direction-42730681-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42730681",
+   "question": "What does β-elemene (ELE) do to the stemness of osteosarcoma cells?",
+   "candidate": "β-Elemene increases the stemness of osteosarcoma cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "β-elemene",
+      "CCL2 secretion",
+      "-"
+     ],
+     [
+      "CCL2 secretion",
+      "Akt phosphorylation",
+      "+"
+     ],
+     [
+      "Akt phosphorylation",
+      "β-catenin activation",
+      "+"
+     ],
+     [
+      "β-catenin activation",
+      "stemness",
+      "+"
+     ]
+    ],
+    "moved": [
+     "β-elemene",
+     "+"
+    ],
+    "target": "stemness"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    3,
+    8
+   ],
+   "evidence_sha256": "db5e586ac171f20c4e4387f6e7a61e936eff4fa17d768a77585f886adb9cba4c"
+  },
+  {
+   "id": "direction-42705181-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42705181",
+   "question": "What does nimbolide (NIM) do to autophagy-lysosomal activity in macrophage foam cells?",
+   "candidate": "Nimbolide increases autophagy-lysosomal activity in macrophage foam cells.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "nimbolide",
+      "14-3-3 epsilon binding of TFEB",
+      "-"
+     ],
+     [
+      "14-3-3 epsilon binding of TFEB",
+      "TFEB dephosphorylation",
+      "-"
+     ],
+     [
+      "14-3-3 epsilon binding of TFEB",
+      "autophagy-lysosomal activation",
+      "-"
+     ]
+    ],
+    "moved": [
+     "nimbolide",
+     "+"
+    ],
+    "target": "autophagy-lysosomal activation"
+   },
+   "mechanism_sentence": 10,
+   "result_stated_in": [
+    9
+   ],
+   "note": "the abstract reports the result as activated lipophagy",
+   "evidence_sha256": "905cf418cbe01e884cb3b223463a01a5b02b52be2d93b023af083a5ddd5cb1ff"
+  },
+  {
+   "id": "direction-42705181-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42705181",
+   "question": "What does nimbolide (NIM) do to autophagy-lysosomal activity in macrophage foam cells?",
+   "candidate": "Nimbolide reduces autophagy-lysosomal activity in macrophage foam cells.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "nimbolide",
+      "14-3-3 epsilon binding of TFEB",
+      "-"
+     ],
+     [
+      "14-3-3 epsilon binding of TFEB",
+      "TFEB dephosphorylation",
+      "-"
+     ],
+     [
+      "14-3-3 epsilon binding of TFEB",
+      "autophagy-lysosomal activation",
+      "-"
+     ]
+    ],
+    "moved": [
+     "nimbolide",
+     "+"
+    ],
+    "target": "autophagy-lysosomal activation"
+   },
+   "mechanism_sentence": 10,
+   "result_stated_in": [
+    9
+   ],
+   "note": "the abstract reports the result as activated lipophagy",
+   "evidence_sha256": "905cf418cbe01e884cb3b223463a01a5b02b52be2d93b023af083a5ddd5cb1ff"
+  },
+  {
+   "id": "direction-42705181-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42705181",
+   "question": "What does nimbolide (NIM) do to autophagy-lysosomal activity in macrophage foam cells?",
+   "candidate": "Nimbolide increases autophagy-lysosomal activity in macrophage foam cells.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "nimbolide",
+      "14-3-3 epsilon binding of TFEB",
+      "-"
+     ],
+     [
+      "14-3-3 epsilon binding of TFEB",
+      "TFEB dephosphorylation",
+      "-"
+     ],
+     [
+      "14-3-3 epsilon binding of TFEB",
+      "autophagy-lysosomal activation",
+      "-"
+     ]
+    ],
+    "moved": [
+     "nimbolide",
+     "+"
+    ],
+    "target": "autophagy-lysosomal activation"
+   },
+   "mechanism_sentence": 10,
+   "result_stated_in": [
+    9
+   ],
+   "note": "the abstract reports the result as activated lipophagy",
+   "evidence_sha256": "0b7096b0f930fa8258029004bd63e62d389f119d797bb941a8cb08cd58bae2b5"
+  },
+  {
+   "id": "direction-42705181-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42705181",
+   "question": "What does nimbolide (NIM) do to autophagy-lysosomal activity in macrophage foam cells?",
+   "candidate": "Nimbolide reduces autophagy-lysosomal activity in macrophage foam cells.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "nimbolide",
+      "14-3-3 epsilon binding of TFEB",
+      "-"
+     ],
+     [
+      "14-3-3 epsilon binding of TFEB",
+      "TFEB dephosphorylation",
+      "-"
+     ],
+     [
+      "14-3-3 epsilon binding of TFEB",
+      "autophagy-lysosomal activation",
+      "-"
+     ]
+    ],
+    "moved": [
+     "nimbolide",
+     "+"
+    ],
+    "target": "autophagy-lysosomal activation"
+   },
+   "mechanism_sentence": 10,
+   "result_stated_in": [
+    9
+   ],
+   "note": "the abstract reports the result as activated lipophagy",
+   "evidence_sha256": "0b7096b0f930fa8258029004bd63e62d389f119d797bb941a8cb08cd58bae2b5"
+  },
+  {
+   "id": "direction-42725385-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42725385",
+   "question": "What does knocking down KIF4A do to the proliferation of ESCC cells?",
+   "candidate": "Knocking down KIF4A reduces the proliferation of ESCC cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "KIF4A",
+      "β-catenin/TCF7 complex",
+      "+"
+     ],
+     [
+      "β-catenin/TCF7 complex",
+      "Wnt/β-catenin signalling",
+      "+"
+     ],
+     [
+      "Wnt/β-catenin signalling",
+      "tumour growth",
+      "+"
+     ]
+    ],
+    "moved": [
+     "KIF4A",
+     "-"
+    ],
+    "target": "tumour growth"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    7
+   ],
+   "evidence_sha256": "4397dcfe01d6478933c97b47aeb06cb6019350b9283df3820c7907ee79baf59d"
+  },
+  {
+   "id": "direction-42725385-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42725385",
+   "question": "What does knocking down KIF4A do to the proliferation of ESCC cells?",
+   "candidate": "Knocking down KIF4A increases the proliferation of ESCC cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "KIF4A",
+      "β-catenin/TCF7 complex",
+      "+"
+     ],
+     [
+      "β-catenin/TCF7 complex",
+      "Wnt/β-catenin signalling",
+      "+"
+     ],
+     [
+      "Wnt/β-catenin signalling",
+      "tumour growth",
+      "+"
+     ]
+    ],
+    "moved": [
+     "KIF4A",
+     "-"
+    ],
+    "target": "tumour growth"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    7
+   ],
+   "evidence_sha256": "4397dcfe01d6478933c97b47aeb06cb6019350b9283df3820c7907ee79baf59d"
+  },
+  {
+   "id": "direction-42725385-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42725385",
+   "question": "What does knocking down KIF4A do to the proliferation of ESCC cells?",
+   "candidate": "Knocking down KIF4A reduces the proliferation of ESCC cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "KIF4A",
+      "β-catenin/TCF7 complex",
+      "+"
+     ],
+     [
+      "β-catenin/TCF7 complex",
+      "Wnt/β-catenin signalling",
+      "+"
+     ],
+     [
+      "Wnt/β-catenin signalling",
+      "tumour growth",
+      "+"
+     ]
+    ],
+    "moved": [
+     "KIF4A",
+     "-"
+    ],
+    "target": "tumour growth"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    7
+   ],
+   "evidence_sha256": "3749c7d44aef3aef14aca3ebad1c38476bf63218af1f58b0dbf7b63dab198e1e"
+  },
+  {
+   "id": "direction-42725385-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42725385",
+   "question": "What does knocking down KIF4A do to the proliferation of ESCC cells?",
+   "candidate": "Knocking down KIF4A increases the proliferation of ESCC cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "KIF4A",
+      "β-catenin/TCF7 complex",
+      "+"
+     ],
+     [
+      "β-catenin/TCF7 complex",
+      "Wnt/β-catenin signalling",
+      "+"
+     ],
+     [
+      "Wnt/β-catenin signalling",
+      "tumour growth",
+      "+"
+     ]
+    ],
+    "moved": [
+     "KIF4A",
+     "-"
+    ],
+    "target": "tumour growth"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    7
+   ],
+   "evidence_sha256": "3749c7d44aef3aef14aca3ebad1c38476bf63218af1f58b0dbf7b63dab198e1e"
+  },
+  {
+   "id": "direction-42715837-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42715837",
+   "question": "What does depleting NEDD4L do to RUBCNL expression in these models of alcoholic hepatic fibrosis?",
+   "candidate": "Depleting NEDD4L raises RUBCNL expression.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "NEDD4L",
+      "ALYREF",
+      "-"
+     ],
+     [
+      "ALYREF",
+      "RUBCNL mRNA stability",
+      "+"
+     ]
+    ],
+    "moved": [
+     "NEDD4L",
+     "-"
+    ],
+    "target": "RUBCNL mRNA stability"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "0029e4a137fe370b2926ee1ec27746c071dd5626bf86290c3997b68a76e0df0d"
+  },
+  {
+   "id": "direction-42715837-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42715837",
+   "question": "What does depleting NEDD4L do to RUBCNL expression in these models of alcoholic hepatic fibrosis?",
+   "candidate": "Depleting NEDD4L lowers RUBCNL expression.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "NEDD4L",
+      "ALYREF",
+      "-"
+     ],
+     [
+      "ALYREF",
+      "RUBCNL mRNA stability",
+      "+"
+     ]
+    ],
+    "moved": [
+     "NEDD4L",
+     "-"
+    ],
+    "target": "RUBCNL mRNA stability"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "0029e4a137fe370b2926ee1ec27746c071dd5626bf86290c3997b68a76e0df0d"
+  },
+  {
+   "id": "direction-42715837-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42715837",
+   "question": "What does depleting NEDD4L do to RUBCNL expression in these models of alcoholic hepatic fibrosis?",
+   "candidate": "Depleting NEDD4L raises RUBCNL expression.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "NEDD4L",
+      "ALYREF",
+      "-"
+     ],
+     [
+      "ALYREF",
+      "RUBCNL mRNA stability",
+      "+"
+     ]
+    ],
+    "moved": [
+     "NEDD4L",
+     "-"
+    ],
+    "target": "RUBCNL mRNA stability"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "63f127401f062dddaf3642df3e52f0eaa635271962da94d7e68490f2d6a6f49f"
+  },
+  {
+   "id": "direction-42715837-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42715837",
+   "question": "What does depleting NEDD4L do to RUBCNL expression in these models of alcoholic hepatic fibrosis?",
+   "candidate": "Depleting NEDD4L lowers RUBCNL expression.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "NEDD4L",
+      "ALYREF",
+      "-"
+     ],
+     [
+      "ALYREF",
+      "RUBCNL mRNA stability",
+      "+"
+     ]
+    ],
+    "moved": [
+     "NEDD4L",
+     "-"
+    ],
+    "target": "RUBCNL mRNA stability"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "63f127401f062dddaf3642df3e52f0eaa635271962da94d7e68490f2d6a6f49f"
+  },
+  {
+   "id": "direction-42752890-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42752890",
+   "question": "What does overexpressing miR-1246 do to Wnt/β-catenin signalling in these dental pulp stem cells?",
+   "candidate": "Overexpressing miR-1246 increases Wnt/β-catenin signalling.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "miR-1246",
+      "AXIN2",
+      "-"
+     ],
+     [
+      "AXIN2",
+      "β-catenin degradation",
+      "+"
+     ],
+     [
+      "β-catenin degradation",
+      "Wnt/β-catenin pathway",
+      "-"
+     ]
+    ],
+    "moved": [
+     "miR-1246",
+     "+"
+    ],
+    "target": "Wnt/β-catenin pathway"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    10
+   ],
+   "evidence_sha256": "28f213f79e06232ef2c297a9e692f3b4febd8799ca0ac57fe1a24abeb26e0a6c"
+  },
+  {
+   "id": "direction-42752890-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42752890",
+   "question": "What does overexpressing miR-1246 do to Wnt/β-catenin signalling in these dental pulp stem cells?",
+   "candidate": "Overexpressing miR-1246 reduces Wnt/β-catenin signalling.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "miR-1246",
+      "AXIN2",
+      "-"
+     ],
+     [
+      "AXIN2",
+      "β-catenin degradation",
+      "+"
+     ],
+     [
+      "β-catenin degradation",
+      "Wnt/β-catenin pathway",
+      "-"
+     ]
+    ],
+    "moved": [
+     "miR-1246",
+     "+"
+    ],
+    "target": "Wnt/β-catenin pathway"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    10
+   ],
+   "evidence_sha256": "28f213f79e06232ef2c297a9e692f3b4febd8799ca0ac57fe1a24abeb26e0a6c"
+  },
+  {
+   "id": "direction-42752890-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42752890",
+   "question": "What does overexpressing miR-1246 do to Wnt/β-catenin signalling in these dental pulp stem cells?",
+   "candidate": "Overexpressing miR-1246 increases Wnt/β-catenin signalling.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "miR-1246",
+      "AXIN2",
+      "-"
+     ],
+     [
+      "AXIN2",
+      "β-catenin degradation",
+      "+"
+     ],
+     [
+      "β-catenin degradation",
+      "Wnt/β-catenin pathway",
+      "-"
+     ]
+    ],
+    "moved": [
+     "miR-1246",
+     "+"
+    ],
+    "target": "Wnt/β-catenin pathway"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    10
+   ],
+   "evidence_sha256": "02c03477029a4839182d72822025376517fbb1398351f438dbcc5ff0d102c7c0"
+  },
+  {
+   "id": "direction-42752890-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42752890",
+   "question": "What does overexpressing miR-1246 do to Wnt/β-catenin signalling in these dental pulp stem cells?",
+   "candidate": "Overexpressing miR-1246 reduces Wnt/β-catenin signalling.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "miR-1246",
+      "AXIN2",
+      "-"
+     ],
+     [
+      "AXIN2",
+      "β-catenin degradation",
+      "+"
+     ],
+     [
+      "β-catenin degradation",
+      "Wnt/β-catenin pathway",
+      "-"
+     ]
+    ],
+    "moved": [
+     "miR-1246",
+     "+"
+    ],
+    "target": "Wnt/β-catenin pathway"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    10
+   ],
+   "evidence_sha256": "02c03477029a4839182d72822025376517fbb1398351f438dbcc5ff0d102c7c0"
+  }
+ ]
+}

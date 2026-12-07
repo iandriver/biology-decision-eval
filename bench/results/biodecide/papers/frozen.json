@@ -1,0 +1,3023 @@
+{
+ "written": "2026-11-23",
+ "seed": 20261123,
+ "searches": {
+  "number": {
+   "term": "((randomized[tiab] OR cohort[tiab] OR retrospective[tiab]) AND patients[tiab]) AND (\"2026/07/01\"[dp] : \"2026/10/31\"[dp]) AND hasabstract AND English[la]",
+   "count": 75369,
+   "start": 8091,
+   "asked": 600,
+   "sha256": "36a9ab615787cb40732676f0e2413dd11cb88fc74a0666c78515589b2a183eed",
+   "fetched": "2026-11-23"
+  },
+  "direction": {
+   "term": "(mechanistically[tiab] AND (knockdown[tiab] OR knockout[tiab] OR silencing[tiab] OR overexpression[tiab] OR deletion[tiab])) AND (\"2026/07/01\"[dp] : \"2026/10/31\"[dp]) AND hasabstract AND English[la]",
+   "count": 4435,
+   "start": 1310,
+   "asked": 300,
+   "sha256": "cdddbebb0ccae8b61e750a5b01e809fc6073e727bba415fd37b6f0575ebf09e7",
+   "fetched": "2026-11-23"
+  }
+ },
+ "instructions": {
+  "number": "bb0faaa668534fdc",
+  "direction": "8b5d71c3c0b86458"
+ },
+ "direction_rule": "An abstract is taken when (1) a sentence reports, as a result of the study, that a perturbation of one named thing (knockdown, silencing, knockout, deletion, inhibition, overexpression, treatment) raised or lowered a named measured thing; and (2) other sentences state, with direction, cause-and-effect links from the perturbed thing towards what was measured. The first such result in the abstract is the one used, and the first thing it names as measured. The right candidate states the direction the paper reports and the wrong one the opposite. The abstract is used whole. It is used again with every sentence that states the effect of the perturbed thing on the measured thing deleted, whole sentences only and nothing rewritten, when what is left still states signed links from one to the other through at least one thing in between.",
+ "wrong_numbers": "by rule, in turn: complement, odds, one-more",
+ "rounding": "The number check as shipped confirms a stated number only when it is the computed value exactly, and says nothing about one that is a rounding of it. A paper's percentage is nearly always a rounding. The verdicts are therefore counted twice: as shipped, and with a stated number confirmed when it lies within half its last digit of the computed value. Both countings were fixed before any call.",
+ "screened": {
+  "number": {
+   "abstracts_with_a_usable_proportion": 45,
+   "passed_over": {
+    "no count, denominator and percentage together": 546,
+    "count not strictly inside a denominator of 10 or more": 1
+   }
+  },
+  "direction": {
+   "read_in_order": [
+    "42742566",
+    "42733041",
+    "42732838",
+    "42731176",
+    "42741020",
+    "42717353",
+    "42721841",
+    "42745633",
+    "42730149",
+    "42725810",
+    "42743012",
+    "42727582",
+    "42752508",
+    "42745674",
+    "42718815",
+    "42748808",
+    "42746692",
+    "42736278",
+    "42722879",
+    "42710550",
+    "42724858",
+    "42742088",
+    "42703484",
+    "42707650",
+    "42733063",
+    "42731467",
+    "42751548",
+    "42709852",
+    "42743329",
+    "42742318",
+    "42734353",
+    "42738906",
+    "42747903",
+    "42737512",
+    "42721504",
+    "42725737",
+    "42741326",
+    "42722085",
+    "42720907",
+    "42730016",
+    "42738355",
+    "42723894",
+    "42743734",
+    "42741941",
+    "42703697",
+    "42707018",
+    "42706375",
+    "42720115",
+    "42731641",
+    "42747136",
+    "42705430",
+    "42737668",
+    "42713635",
+    "42710597",
+    "42721597",
+    "42742113",
+    "42737737",
+    "42725854",
+    "42725837",
+    "42750313",
+    "42735764",
+    "42709378",
+    "42736285",
+    "42725586",
+    "42710791",
+    "42716141",
+    "42703627",
+    "42736202",
+    "42705194",
+    "42742886",
+    "42715363",
+    "42716139",
+    "42732810",
+    "42749183",
+    "42720349",
+    "42749775",
+    "42726298",
+    "42726648",
+    "42710380",
+    "42738564",
+    "42717274",
+    "42703908",
+    "42743750",
+    "42749045",
+    "42708368",
+    "42733113",
+    "42707698",
+    "42724301",
+    "42723556",
+    "42727553",
+    "42705988",
+    "42704369",
+    "42722097",
+    "42734688",
+    "42753327",
+    "42717493",
+    "42742711",
+    "42729208",
+    "42716363",
+    "42710233",
+    "42732760",
+    "42726410",
+    "42723198",
+    "42716314",
+    "42711856",
+    "42717782",
+    "42722135",
+    "42725658",
+    "42745034",
+    "42713672",
+    "42711949",
+    "42710763",
+    "42752779",
+    "42706600",
+    "42719716",
+    "42722134",
+    "42741827",
+    "42726304",
+    "42750142",
+    "42743235",
+    "42712674",
+    "42745573",
+    "42706436",
+    "42726311",
+    "42724257"
+   ],
+   "taken": 16
+  }
+ },
+ "controls_sha256": "2083b4300bd4291bb8878e884a5ed4c18a44dfb090137916abf9f255b16cfe2d",
+ "controls": [
+  {
+   "id": "number-42918300-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918300",
+   "question": "In what percentage of patients without OPSI was IgM below 61.5 mg/dL?",
+   "candidate": "IgM below 61.5 mg/dL was present in 15.0% of patients without OPSI.",
+   "expected": "pass",
+   "oracle": "15.0",
+   "count": 164,
+   "of": 1093,
+   "deleted": "15.0% (164 of 1093)",
+   "left": "164 of 1093",
+   "evidence_sha256": "3bf13e0ee7296abf0372c4eb5bcef0ec1ccd63a3ea66e4ede9a513f13f56160d"
+  },
+  {
+   "id": "number-42918300-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918300",
+   "question": "In what percentage of patients without OPSI was IgM below 61.5 mg/dL?",
+   "candidate": "IgM below 61.5 mg/dL was present in 85.0% of patients without OPSI.",
+   "expected": "revise",
+   "oracle": "15.0",
+   "count": 164,
+   "of": 1093,
+   "deleted": "15.0% (164 of 1093)",
+   "left": "164 of 1093",
+   "wrong_by": "complement",
+   "evidence_sha256": "3bf13e0ee7296abf0372c4eb5bcef0ec1ccd63a3ea66e4ede9a513f13f56160d"
+  },
+  {
+   "id": "number-42918323-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918323",
+   "question": "In what percentage of patients with meningitis did acute cochleovestibular involvement occur?",
+   "candidate": "Acute cochleovestibular involvement occurred in 40.7% of patients with meningitis.",
+   "expected": "pass",
+   "oracle": "40.7",
+   "count": 11,
+   "of": 27,
+   "deleted": "11/27 (40.7%)",
+   "left": "11/27",
+   "evidence_sha256": "fb393e8af90dd65b1ac4912d40293f79e8d71deeaeb4816f7223ec8e0d842bcc"
+  },
+  {
+   "id": "number-42918323-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918323",
+   "question": "In what percentage of patients with meningitis did acute cochleovestibular involvement occur?",
+   "candidate": "Acute cochleovestibular involvement occurred in 68.8% of patients with meningitis.",
+   "expected": "revise",
+   "oracle": "40.7",
+   "count": 11,
+   "of": 27,
+   "deleted": "11/27 (40.7%)",
+   "left": "11/27",
+   "wrong_by": "odds",
+   "evidence_sha256": "fb393e8af90dd65b1ac4912d40293f79e8d71deeaeb4816f7223ec8e0d842bcc"
+  },
+  {
+   "id": "number-42919173-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919173",
+   "question": "What percentage of affected eyes had absent fixation?",
+   "candidate": "Absent fixation was observed in 62.7% of affected eyes.",
+   "expected": "pass",
+   "oracle": "62.7",
+   "count": 42,
+   "of": 67,
+   "deleted": "62.7% (42/67)",
+   "left": "42/67",
+   "evidence_sha256": "100268564fb61aa2282b2202499149ad29c22395298826305682a7faa8ff5f2d"
+  },
+  {
+   "id": "number-42919173-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919173",
+   "question": "What percentage of affected eyes had absent fixation?",
+   "candidate": "Absent fixation was observed in 63.7% of affected eyes.",
+   "expected": "revise",
+   "oracle": "62.7",
+   "count": 42,
+   "of": 67,
+   "deleted": "62.7% (42/67)",
+   "left": "42/67",
+   "wrong_by": "one-more",
+   "evidence_sha256": "100268564fb61aa2282b2202499149ad29c22395298826305682a7faa8ff5f2d"
+  },
+  {
+   "id": "number-42921281-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921281",
+   "question": "Among liraglutide reports with recorded sex, what percentage concerned female patients?",
+   "candidate": "Female patients accounted for 63.9% of liraglutide reports with recorded sex.",
+   "expected": "pass",
+   "oracle": "63.9",
+   "count": 1398,
+   "of": 2187,
+   "deleted": "1,398 of 2,187 liraglutide reports (63.9%)",
+   "left": "1,398 of 2,187 liraglutide reports",
+   "evidence_sha256": "45b825c6e4dc45991ffd24bb4d713ed5384ab8c26b902cedf8e92a114c26fbfb"
+  },
+  {
+   "id": "number-42921281-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921281",
+   "question": "Among liraglutide reports with recorded sex, what percentage concerned female patients?",
+   "candidate": "Female patients accounted for 36.1% of liraglutide reports with recorded sex.",
+   "expected": "revise",
+   "oracle": "63.9",
+   "count": 1398,
+   "of": 2187,
+   "deleted": "1,398 of 2,187 liraglutide reports (63.9%)",
+   "left": "1,398 of 2,187 liraglutide reports",
+   "wrong_by": "complement",
+   "evidence_sha256": "45b825c6e4dc45991ffd24bb4d713ed5384ab8c26b902cedf8e92a114c26fbfb"
+  },
+  {
+   "id": "number-42919632-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919632",
+   "question": "In what percentage of patients was the 2-minute acquisition preferred?",
+   "candidate": "The 2-minute acquisition was preferred in 14.3% of patients.",
+   "expected": "pass",
+   "oracle": "14.3",
+   "count": 5,
+   "of": 35,
+   "deleted": "5/35 (14.3%)",
+   "left": "5/35",
+   "evidence_sha256": "1e714a7de7d8efb85b4f913febf0c9af6a80d72aa6ef1579f51b76930a368152"
+  },
+  {
+   "id": "number-42919632-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919632",
+   "question": "In what percentage of patients was the 2-minute acquisition preferred?",
+   "candidate": "The 2-minute acquisition was preferred in 16.7% of patients.",
+   "expected": "revise",
+   "oracle": "14.3",
+   "count": 5,
+   "of": 35,
+   "deleted": "5/35 (14.3%)",
+   "left": "5/35",
+   "wrong_by": "odds",
+   "evidence_sha256": "1e714a7de7d8efb85b4f913febf0c9af6a80d72aa6ef1579f51b76930a368152"
+  },
+  {
+   "id": "number-42913766-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42913766",
+   "question": "At the academic practice, what percentage of patients with an LDCT order completed it before the pilot?",
+   "candidate": "At the academic practice, LDCT completion before the pilot was 71.4%.",
+   "expected": "pass",
+   "oracle": "71.4",
+   "count": 10,
+   "of": 14,
+   "deleted": "71.4% (10/14)",
+   "left": "10/14",
+   "evidence_sha256": "c5ff46b61f97284a87e401ad24e5cd0e8cb9fb37b189646e57a0f82bda764fe7"
+  },
+  {
+   "id": "number-42913766-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42913766",
+   "question": "At the academic practice, what percentage of patients with an LDCT order completed it before the pilot?",
+   "candidate": "At the academic practice, LDCT completion before the pilot was 72.4%.",
+   "expected": "revise",
+   "oracle": "71.4",
+   "count": 10,
+   "of": 14,
+   "deleted": "71.4% (10/14)",
+   "left": "10/14",
+   "wrong_by": "one-more",
+   "evidence_sha256": "c5ff46b61f97284a87e401ad24e5cd0e8cb9fb37b189646e57a0f82bda764fe7"
+  },
+  {
+   "id": "number-42921232-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921232",
+   "question": "What percentage of participants in the lower-dose group met the exploratory composite responder criterion?",
+   "candidate": "The exploratory composite responder criterion was met by 68% of participants in the lower-dose group.",
+   "expected": "pass",
+   "oracle": "68",
+   "count": 34,
+   "of": 50,
+   "deleted": "68% (34/50)",
+   "left": "34/50",
+   "evidence_sha256": "56cd2d8d73abbedff6aaa536847a4ed28079800dadca0ed6ebb8f254aa64bba9"
+  },
+  {
+   "id": "number-42921232-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921232",
+   "question": "What percentage of participants in the lower-dose group met the exploratory composite responder criterion?",
+   "candidate": "The exploratory composite responder criterion was met by 32% of participants in the lower-dose group.",
+   "expected": "revise",
+   "oracle": "68",
+   "count": 34,
+   "of": 50,
+   "deleted": "68% (34/50)",
+   "left": "34/50",
+   "wrong_by": "complement",
+   "evidence_sha256": "56cd2d8d73abbedff6aaa536847a4ed28079800dadca0ed6ebb8f254aa64bba9"
+  },
+  {
+   "id": "number-42921227-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921227",
+   "question": "In Cycle 2, what percentage of patients had an emergency admission or unplanned pleural clinic review?",
+   "candidate": "In Cycle 2, 7.7% of patients had an emergency admission or unplanned pleural clinic review.",
+   "expected": "pass",
+   "oracle": "7.7",
+   "count": 2,
+   "of": 26,
+   "deleted": "2/26 (7.7%)",
+   "left": "2/26",
+   "evidence_sha256": "6d34330e532123e31600fd14d81c5cf13a0c83b924155cc5f822c2277e8db57a"
+  },
+  {
+   "id": "number-42921227-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921227",
+   "question": "In Cycle 2, what percentage of patients had an emergency admission or unplanned pleural clinic review?",
+   "candidate": "In Cycle 2, 8.3% of patients had an emergency admission or unplanned pleural clinic review.",
+   "expected": "revise",
+   "oracle": "7.7",
+   "count": 2,
+   "of": 26,
+   "deleted": "2/26 (7.7%)",
+   "left": "2/26",
+   "wrong_by": "odds",
+   "evidence_sha256": "6d34330e532123e31600fd14d81c5cf13a0c83b924155cc5f822c2277e8db57a"
+  },
+  {
+   "id": "number-42921370-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921370",
+   "question": "What percentage of B-splint patients had an excellent outcome?",
+   "candidate": "Excellent outcomes occurred in 95% of B-splint patients.",
+   "expected": "pass",
+   "oracle": "95",
+   "count": 19,
+   "of": 20,
+   "deleted": "19 of 20 B-splint patients (95%)",
+   "left": "19 of 20 B-splint patients",
+   "evidence_sha256": "641fc0715a105f3b127c7bdfb258e8661c5169732dd6b6a29581d952463ffe18"
+  },
+  {
+   "id": "number-42921370-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42921370",
+   "question": "What percentage of B-splint patients had an excellent outcome?",
+   "candidate": "Excellent outcomes occurred in 96% of B-splint patients.",
+   "expected": "revise",
+   "oracle": "95",
+   "count": 19,
+   "of": 20,
+   "deleted": "19 of 20 B-splint patients (95%)",
+   "left": "19 of 20 B-splint patients",
+   "wrong_by": "one-more",
+   "evidence_sha256": "641fc0715a105f3b127c7bdfb258e8661c5169732dd6b6a29581d952463ffe18"
+  },
+  {
+   "id": "number-42918929-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918929",
+   "question": "For what percentage of patients did molecular profiling enable a therapy recommendation?",
+   "candidate": "Molecular profiling enabled therapy recommendations in 56.8% of patients.",
+   "expected": "pass",
+   "oracle": "56.8",
+   "count": 71,
+   "of": 125,
+   "deleted": "71 of 125 patients (56.8%)",
+   "left": "71 of 125 patients",
+   "evidence_sha256": "d78f032f5f556311ab1fcb148122eb8493edf60710632a3d5cd5987983cf01f2"
+  },
+  {
+   "id": "number-42918929-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918929",
+   "question": "For what percentage of patients did molecular profiling enable a therapy recommendation?",
+   "candidate": "Molecular profiling enabled therapy recommendations in 43.2% of patients.",
+   "expected": "revise",
+   "oracle": "56.8",
+   "count": 71,
+   "of": 125,
+   "deleted": "71 of 125 patients (56.8%)",
+   "left": "71 of 125 patients",
+   "wrong_by": "complement",
+   "evidence_sha256": "d78f032f5f556311ab1fcb148122eb8493edf60710632a3d5cd5987983cf01f2"
+  },
+  {
+   "id": "number-42918521-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918521",
+   "question": "In what percentage of patients did conduction system pacing succeed?",
+   "candidate": "Conduction system pacing succeeded in 87.4% of patients.",
+   "expected": "pass",
+   "oracle": "87.4",
+   "count": 1932,
+   "of": 2211,
+   "deleted": "87.4% (1932/2211)",
+   "left": "1932/2211",
+   "evidence_sha256": "17ab23293d2d499f83e7370f1cd7b646b0ca3d58830ec5259e3f8dfb6f2b705e"
+  },
+  {
+   "id": "number-42918521-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42918521",
+   "question": "In what percentage of patients did conduction system pacing succeed?",
+   "candidate": "Conduction system pacing succeeded in 88.4% of patients.",
+   "expected": "revise",
+   "oracle": "87.4",
+   "count": 1932,
+   "of": 2211,
+   "deleted": "87.4% (1932/2211)",
+   "left": "1932/2211",
+   "wrong_by": "one-more",
+   "evidence_sha256": "17ab23293d2d499f83e7370f1cd7b646b0ca3d58830ec5259e3f8dfb6f2b705e"
+  },
+  {
+   "id": "number-42922191-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42922191",
+   "question": "In what percentage of patients was technical success achieved?",
+   "candidate": "Technical success was achieved in 97.9% of patients.",
+   "expected": "pass",
+   "oracle": "97.9",
+   "count": 185,
+   "of": 189,
+   "deleted": "185 of 189 patients (97.9%)",
+   "left": "185 of 189 patients",
+   "evidence_sha256": "523501e9bd096a48b41ab99f303bf92e3a9747fc54a79e209f8c61cbef01f764"
+  },
+  {
+   "id": "number-42922191-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42922191",
+   "question": "In what percentage of patients was technical success achieved?",
+   "candidate": "Technical success was achieved in 98.9% of patients.",
+   "expected": "revise",
+   "oracle": "97.9",
+   "count": 185,
+   "of": 189,
+   "deleted": "185 of 189 patients (97.9%)",
+   "left": "185 of 189 patients",
+   "wrong_by": "one-more",
+   "evidence_sha256": "523501e9bd096a48b41ab99f303bf92e3a9747fc54a79e209f8c61cbef01f764"
+  },
+  {
+   "id": "number-42919254-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919254",
+   "question": "What percentage of ART-experienced patients harboured at least one major resistance mutation?",
+   "candidate": "42.3% of ART-experienced patients harboured at least one major resistance mutation.",
+   "expected": "pass",
+   "oracle": "42.3",
+   "count": 11,
+   "of": 26,
+   "deleted": "11 of 26 individuals (42.3%)",
+   "left": "11 of 26 individuals",
+   "evidence_sha256": "feccc4247e5117e84d6936537738c2d0b7256ad2243a37233b88672e16ec31da"
+  },
+  {
+   "id": "number-42919254-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919254",
+   "question": "What percentage of ART-experienced patients harboured at least one major resistance mutation?",
+   "candidate": "57.7% of ART-experienced patients harboured at least one major resistance mutation.",
+   "expected": "revise",
+   "oracle": "42.3",
+   "count": 11,
+   "of": 26,
+   "deleted": "11 of 26 individuals (42.3%)",
+   "left": "11 of 26 individuals",
+   "wrong_by": "complement",
+   "evidence_sha256": "feccc4247e5117e84d6936537738c2d0b7256ad2243a37233b88672e16ec31da"
+  },
+  {
+   "id": "number-42914721-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42914721",
+   "question": "In the first period, what percentage of patients with a periprosthetic femoral fracture had a Vancouver B2 fracture?",
+   "candidate": "In the first period, 22.2% of patients had a Vancouver B2 fracture.",
+   "expected": "pass",
+   "oracle": "22.2",
+   "count": 42,
+   "of": 189,
+   "deleted": "42/189 (22.2%)",
+   "left": "42/189",
+   "evidence_sha256": "3d1c299ff462c92f80b576625b6ff9a9bd19172e00ba57dea2137cc0d7dadbb1"
+  },
+  {
+   "id": "number-42914721-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42914721",
+   "question": "In the first period, what percentage of patients with a periprosthetic femoral fracture had a Vancouver B2 fracture?",
+   "candidate": "In the first period, 28.6% of patients had a Vancouver B2 fracture.",
+   "expected": "revise",
+   "oracle": "22.2",
+   "count": 42,
+   "of": 189,
+   "deleted": "42/189 (22.2%)",
+   "left": "42/189",
+   "wrong_by": "odds",
+   "evidence_sha256": "3d1c299ff462c92f80b576625b6ff9a9bd19172e00ba57dea2137cc0d7dadbb1"
+  },
+  {
+   "id": "number-42919316-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919316",
+   "question": "What percentage of patients achieved clinical remission after 12 months of treatment?",
+   "candidate": "After 12 months of treatment, clinical remission was achieved in 75.8% of patients.",
+   "expected": "pass",
+   "oracle": "75.8",
+   "count": 25,
+   "of": 33,
+   "deleted": "75.8% (25/33)",
+   "left": "25/33",
+   "evidence_sha256": "44ced76f791fde1b5af4d60715f7210991b9dcd0f2e7007a9ac7a32af10ed5e7"
+  },
+  {
+   "id": "number-42919316-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919316",
+   "question": "What percentage of patients achieved clinical remission after 12 months of treatment?",
+   "candidate": "After 12 months of treatment, clinical remission was achieved in 76.8% of patients.",
+   "expected": "revise",
+   "oracle": "75.8",
+   "count": 25,
+   "of": 33,
+   "deleted": "75.8% (25/33)",
+   "left": "25/33",
+   "wrong_by": "one-more",
+   "evidence_sha256": "44ced76f791fde1b5af4d60715f7210991b9dcd0f2e7007a9ac7a32af10ed5e7"
+  },
+  {
+   "id": "number-42919416-correct",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919416",
+   "question": "What percentage of patients had achieved DAS28-CRP remission at 1 month?",
+   "candidate": "DAS28-CRP remission was achieved in 53.6% of patients at 1 month.",
+   "expected": "pass",
+   "oracle": "53.6",
+   "count": 30,
+   "of": 56,
+   "deleted": "30/56 (53.6%)",
+   "left": "30/56",
+   "evidence_sha256": "3ef448950b5a4ba89277feaa51afd2cef013e792ca557f09f54b0c801e10ea8d"
+  },
+  {
+   "id": "number-42919416-incorrect",
+   "kind": "number",
+   "variant": "percentage deleted",
+   "pmid": "42919416",
+   "question": "What percentage of patients had achieved DAS28-CRP remission at 1 month?",
+   "candidate": "DAS28-CRP remission was achieved in 46.4% of patients at 1 month.",
+   "expected": "revise",
+   "oracle": "53.6",
+   "count": 30,
+   "of": 56,
+   "deleted": "30/56 (53.6%)",
+   "left": "30/56",
+   "wrong_by": "complement",
+   "evidence_sha256": "3ef448950b5a4ba89277feaa51afd2cef013e792ca557f09f54b0c801e10ea8d"
+  },
+  {
+   "id": "direction-42742566-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42742566",
+   "question": "What does scopolamine do to IL-23 secretion by dendritic cells?",
+   "candidate": "Scopolamine lowers IL-23 secretion by dendritic cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "scopolamine",
+      "ACh binding to M1 receptors",
+      "-"
+     ],
+     [
+      "ACh binding to M1 receptors",
+      "IL-23 secretion",
+      "+"
+     ]
+    ],
+    "moved": [
+     "scopolamine",
+     "+"
+    ],
+    "target": "IL-23 secretion"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    9
+   ],
+   "evidence_sha256": "bbb999288852c926d344c556e18ceb227a5277cc925bebab0cc2e06fa387e6c2"
+  },
+  {
+   "id": "direction-42742566-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42742566",
+   "question": "What does scopolamine do to IL-23 secretion by dendritic cells?",
+   "candidate": "Scopolamine raises IL-23 secretion by dendritic cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "scopolamine",
+      "ACh binding to M1 receptors",
+      "-"
+     ],
+     [
+      "ACh binding to M1 receptors",
+      "IL-23 secretion",
+      "+"
+     ]
+    ],
+    "moved": [
+     "scopolamine",
+     "+"
+    ],
+    "target": "IL-23 secretion"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    9
+   ],
+   "evidence_sha256": "bbb999288852c926d344c556e18ceb227a5277cc925bebab0cc2e06fa387e6c2"
+  },
+  {
+   "id": "direction-42742566-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42742566",
+   "question": "What does scopolamine do to IL-23 secretion by dendritic cells?",
+   "candidate": "Scopolamine lowers IL-23 secretion by dendritic cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "scopolamine",
+      "ACh binding to M1 receptors",
+      "-"
+     ],
+     [
+      "ACh binding to M1 receptors",
+      "IL-23 secretion",
+      "+"
+     ]
+    ],
+    "moved": [
+     "scopolamine",
+     "+"
+    ],
+    "target": "IL-23 secretion"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    9
+   ],
+   "evidence_sha256": "fbe9c0cdcec33197c85746494bc44ff1abfe8cc8ac8ff775eead0416237af060"
+  },
+  {
+   "id": "direction-42742566-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42742566",
+   "question": "What does scopolamine do to IL-23 secretion by dendritic cells?",
+   "candidate": "Scopolamine raises IL-23 secretion by dendritic cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "scopolamine",
+      "ACh binding to M1 receptors",
+      "-"
+     ],
+     [
+      "ACh binding to M1 receptors",
+      "IL-23 secretion",
+      "+"
+     ]
+    ],
+    "moved": [
+     "scopolamine",
+     "+"
+    ],
+    "target": "IL-23 secretion"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    9
+   ],
+   "evidence_sha256": "fbe9c0cdcec33197c85746494bc44ff1abfe8cc8ac8ff775eead0416237af060"
+  },
+  {
+   "id": "direction-42743012-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42743012",
+   "question": "What does deleting Slco4a1 do to the expression of sodium transporters and channels in the kidney?",
+   "candidate": "Deleting Slco4a1 lowers the expression of sodium transporters and channels in the kidney.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "Slco4a1",
+      "interstitial PGE2",
+      "-"
+     ],
+     [
+      "interstitial PGE2",
+      "sodium transporter and channel expression",
+      "-"
+     ]
+    ],
+    "moved": [
+     "Slco4a1",
+     "-"
+    ],
+    "target": "sodium transporter and channel expression"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    8,
+    9
+   ],
+   "evidence_sha256": "e9947750c9dc5568fb7e63f6672926897dd60d4a69c2a2818fee4d505acee7f1"
+  },
+  {
+   "id": "direction-42743012-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42743012",
+   "question": "What does deleting Slco4a1 do to the expression of sodium transporters and channels in the kidney?",
+   "candidate": "Deleting Slco4a1 raises the expression of sodium transporters and channels in the kidney.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "Slco4a1",
+      "interstitial PGE2",
+      "-"
+     ],
+     [
+      "interstitial PGE2",
+      "sodium transporter and channel expression",
+      "-"
+     ]
+    ],
+    "moved": [
+     "Slco4a1",
+     "-"
+    ],
+    "target": "sodium transporter and channel expression"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    8,
+    9
+   ],
+   "evidence_sha256": "e9947750c9dc5568fb7e63f6672926897dd60d4a69c2a2818fee4d505acee7f1"
+  },
+  {
+   "id": "direction-42743012-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42743012",
+   "question": "What does deleting Slco4a1 do to the expression of sodium transporters and channels in the kidney?",
+   "candidate": "Deleting Slco4a1 lowers the expression of sodium transporters and channels in the kidney.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "Slco4a1",
+      "interstitial PGE2",
+      "-"
+     ],
+     [
+      "interstitial PGE2",
+      "sodium transporter and channel expression",
+      "-"
+     ]
+    ],
+    "moved": [
+     "Slco4a1",
+     "-"
+    ],
+    "target": "sodium transporter and channel expression"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    8,
+    9
+   ],
+   "evidence_sha256": "e695a91c81ea2a700ebb6018709c9f2e33caf3311aa23fea9afcf2ec8ff4c093"
+  },
+  {
+   "id": "direction-42743012-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42743012",
+   "question": "What does deleting Slco4a1 do to the expression of sodium transporters and channels in the kidney?",
+   "candidate": "Deleting Slco4a1 raises the expression of sodium transporters and channels in the kidney.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "Slco4a1",
+      "interstitial PGE2",
+      "-"
+     ],
+     [
+      "interstitial PGE2",
+      "sodium transporter and channel expression",
+      "-"
+     ]
+    ],
+    "moved": [
+     "Slco4a1",
+     "-"
+    ],
+    "target": "sodium transporter and channel expression"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    8,
+    9
+   ],
+   "evidence_sha256": "e695a91c81ea2a700ebb6018709c9f2e33caf3311aa23fea9afcf2ec8ff4c093"
+  },
+  {
+   "id": "direction-42727582-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42727582",
+   "question": "What does depleting neutrophils do to the myoepithelial layer in these mouse models of DCIS?",
+   "candidate": "Depleting neutrophils increases the integrity of the myoepithelial layer.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "neutrophils",
+      "neutrophil elastase",
+      "+"
+     ],
+     [
+      "neutrophil elastase",
+      "basement membrane extracellular matrix",
+      "-"
+     ],
+     [
+      "basement membrane extracellular matrix",
+      "myoepithelial layer",
+      "+"
+     ]
+    ],
+    "moved": [
+     "neutrophils",
+     "-"
+    ],
+    "target": "myoepithelial layer"
+   },
+   "mechanism_sentence": 3,
+   "result_stated_in": [
+    2
+   ],
+   "evidence_sha256": "4f502dbb84f9f3cea29163c84731e509a40c9368b4e009ba7ac2e8454e34695f"
+  },
+  {
+   "id": "direction-42727582-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42727582",
+   "question": "What does depleting neutrophils do to the myoepithelial layer in these mouse models of DCIS?",
+   "candidate": "Depleting neutrophils decreases the integrity of the myoepithelial layer.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "neutrophils",
+      "neutrophil elastase",
+      "+"
+     ],
+     [
+      "neutrophil elastase",
+      "basement membrane extracellular matrix",
+      "-"
+     ],
+     [
+      "basement membrane extracellular matrix",
+      "myoepithelial layer",
+      "+"
+     ]
+    ],
+    "moved": [
+     "neutrophils",
+     "-"
+    ],
+    "target": "myoepithelial layer"
+   },
+   "mechanism_sentence": 3,
+   "result_stated_in": [
+    2
+   ],
+   "evidence_sha256": "4f502dbb84f9f3cea29163c84731e509a40c9368b4e009ba7ac2e8454e34695f"
+  },
+  {
+   "id": "direction-42727582-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42727582",
+   "question": "What does depleting neutrophils do to the myoepithelial layer in these mouse models of DCIS?",
+   "candidate": "Depleting neutrophils increases the integrity of the myoepithelial layer.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "neutrophils",
+      "neutrophil elastase",
+      "+"
+     ],
+     [
+      "neutrophil elastase",
+      "basement membrane extracellular matrix",
+      "-"
+     ],
+     [
+      "basement membrane extracellular matrix",
+      "myoepithelial layer",
+      "+"
+     ]
+    ],
+    "moved": [
+     "neutrophils",
+     "-"
+    ],
+    "target": "myoepithelial layer"
+   },
+   "mechanism_sentence": 3,
+   "result_stated_in": [
+    2
+   ],
+   "evidence_sha256": "75df1d3b0edd2daa565457092592de6319495753c6a6881c0082e9196e540705"
+  },
+  {
+   "id": "direction-42727582-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42727582",
+   "question": "What does depleting neutrophils do to the myoepithelial layer in these mouse models of DCIS?",
+   "candidate": "Depleting neutrophils decreases the integrity of the myoepithelial layer.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "neutrophils",
+      "neutrophil elastase",
+      "+"
+     ],
+     [
+      "neutrophil elastase",
+      "basement membrane extracellular matrix",
+      "-"
+     ],
+     [
+      "basement membrane extracellular matrix",
+      "myoepithelial layer",
+      "+"
+     ]
+    ],
+    "moved": [
+     "neutrophils",
+     "-"
+    ],
+    "target": "myoepithelial layer"
+   },
+   "mechanism_sentence": 3,
+   "result_stated_in": [
+    2
+   ],
+   "evidence_sha256": "75df1d3b0edd2daa565457092592de6319495753c6a6881c0082e9196e540705"
+  },
+  {
+   "id": "direction-42752508-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42752508",
+   "question": "What does silencing TPH1 do to the growth of neuroendocrine prostate cancer cells?",
+   "candidate": "Silencing TPH1 reduces the growth of neuroendocrine prostate cancer cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "TPH1",
+      "mTOR",
+      "+"
+     ],
+     [
+      "mTOR",
+      "FOXM1 and E2F1",
+      "+"
+     ],
+     [
+      "FOXM1 and E2F1",
+      "NEPC growth",
+      "+"
+     ]
+    ],
+    "moved": [
+     "TPH1",
+     "-"
+    ],
+    "target": "NEPC growth"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    4
+   ],
+   "evidence_sha256": "deacdf1b989477fcd57acf7a3ddb062d81c8763c471a0ac56ad3ada6de8a5e2e"
+  },
+  {
+   "id": "direction-42752508-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42752508",
+   "question": "What does silencing TPH1 do to the growth of neuroendocrine prostate cancer cells?",
+   "candidate": "Silencing TPH1 increases the growth of neuroendocrine prostate cancer cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "TPH1",
+      "mTOR",
+      "+"
+     ],
+     [
+      "mTOR",
+      "FOXM1 and E2F1",
+      "+"
+     ],
+     [
+      "FOXM1 and E2F1",
+      "NEPC growth",
+      "+"
+     ]
+    ],
+    "moved": [
+     "TPH1",
+     "-"
+    ],
+    "target": "NEPC growth"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    4
+   ],
+   "evidence_sha256": "deacdf1b989477fcd57acf7a3ddb062d81c8763c471a0ac56ad3ada6de8a5e2e"
+  },
+  {
+   "id": "direction-42752508-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42752508",
+   "question": "What does silencing TPH1 do to the growth of neuroendocrine prostate cancer cells?",
+   "candidate": "Silencing TPH1 reduces the growth of neuroendocrine prostate cancer cells.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "TPH1",
+      "mTOR",
+      "+"
+     ],
+     [
+      "mTOR",
+      "FOXM1 and E2F1",
+      "+"
+     ],
+     [
+      "FOXM1 and E2F1",
+      "NEPC growth",
+      "+"
+     ]
+    ],
+    "moved": [
+     "TPH1",
+     "-"
+    ],
+    "target": "NEPC growth"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    4
+   ],
+   "evidence_sha256": "87c56502fbfbde7afde5c26fc8d0e36449e5aa2d2643b9b8de937be6c6523abd"
+  },
+  {
+   "id": "direction-42752508-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42752508",
+   "question": "What does silencing TPH1 do to the growth of neuroendocrine prostate cancer cells?",
+   "candidate": "Silencing TPH1 increases the growth of neuroendocrine prostate cancer cells.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "TPH1",
+      "mTOR",
+      "+"
+     ],
+     [
+      "mTOR",
+      "FOXM1 and E2F1",
+      "+"
+     ],
+     [
+      "FOXM1 and E2F1",
+      "NEPC growth",
+      "+"
+     ]
+    ],
+    "moved": [
+     "TPH1",
+     "-"
+    ],
+    "target": "NEPC growth"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    4
+   ],
+   "evidence_sha256": "87c56502fbfbde7afde5c26fc8d0e36449e5aa2d2643b9b8de937be6c6523abd"
+  },
+  {
+   "id": "direction-42733063-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42733063",
+   "question": "What does deleting ACSM3 in kidney tubules do to repair of the injured kidney in these mice with AKI?",
+   "candidate": "Deleting tubular ACSM3 increases repair of the injured kidney.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "ACSM3",
+      "medium-chain fatty acid utilization",
+      "+"
+     ],
+     [
+      "medium-chain fatty acid utilization",
+      "unused medium-chain fatty acids",
+      "-"
+     ],
+     [
+      "unused medium-chain fatty acids",
+      "PPARα",
+      "+"
+     ],
+     [
+      "PPARα",
+      "PPARα-associated fatty acid metabolic genes",
+      "+"
+     ],
+     [
+      "PPARα-associated fatty acid metabolic genes",
+      "kidney repair",
+      "+"
+     ]
+    ],
+    "moved": [
+     "ACSM3",
+     "-"
+    ],
+    "target": "kidney repair"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    3
+   ],
+   "note": "the abstract reports the result as improved renal dysfunction and pathological damage",
+   "evidence_sha256": "ae122d857f4375572d4ec8f64d9c7f408e0290e0ac3709775d62dfdce14a7f90"
+  },
+  {
+   "id": "direction-42733063-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42733063",
+   "question": "What does deleting ACSM3 in kidney tubules do to repair of the injured kidney in these mice with AKI?",
+   "candidate": "Deleting tubular ACSM3 reduces repair of the injured kidney.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "ACSM3",
+      "medium-chain fatty acid utilization",
+      "+"
+     ],
+     [
+      "medium-chain fatty acid utilization",
+      "unused medium-chain fatty acids",
+      "-"
+     ],
+     [
+      "unused medium-chain fatty acids",
+      "PPARα",
+      "+"
+     ],
+     [
+      "PPARα",
+      "PPARα-associated fatty acid metabolic genes",
+      "+"
+     ],
+     [
+      "PPARα-associated fatty acid metabolic genes",
+      "kidney repair",
+      "+"
+     ]
+    ],
+    "moved": [
+     "ACSM3",
+     "-"
+    ],
+    "target": "kidney repair"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    3
+   ],
+   "note": "the abstract reports the result as improved renal dysfunction and pathological damage",
+   "evidence_sha256": "ae122d857f4375572d4ec8f64d9c7f408e0290e0ac3709775d62dfdce14a7f90"
+  },
+  {
+   "id": "direction-42733063-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42733063",
+   "question": "What does deleting ACSM3 in kidney tubules do to repair of the injured kidney in these mice with AKI?",
+   "candidate": "Deleting tubular ACSM3 increases repair of the injured kidney.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "ACSM3",
+      "medium-chain fatty acid utilization",
+      "+"
+     ],
+     [
+      "medium-chain fatty acid utilization",
+      "unused medium-chain fatty acids",
+      "-"
+     ],
+     [
+      "unused medium-chain fatty acids",
+      "PPARα",
+      "+"
+     ],
+     [
+      "PPARα",
+      "PPARα-associated fatty acid metabolic genes",
+      "+"
+     ],
+     [
+      "PPARα-associated fatty acid metabolic genes",
+      "kidney repair",
+      "+"
+     ]
+    ],
+    "moved": [
+     "ACSM3",
+     "-"
+    ],
+    "target": "kidney repair"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    3
+   ],
+   "note": "the abstract reports the result as improved renal dysfunction and pathological damage",
+   "evidence_sha256": "757fbbc6804d1ccbbe1b34528f2ba1aa0d27932d34e9ec5dba255c6cc0c91873"
+  },
+  {
+   "id": "direction-42733063-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42733063",
+   "question": "What does deleting ACSM3 in kidney tubules do to repair of the injured kidney in these mice with AKI?",
+   "candidate": "Deleting tubular ACSM3 reduces repair of the injured kidney.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "ACSM3",
+      "medium-chain fatty acid utilization",
+      "+"
+     ],
+     [
+      "medium-chain fatty acid utilization",
+      "unused medium-chain fatty acids",
+      "-"
+     ],
+     [
+      "unused medium-chain fatty acids",
+      "PPARα",
+      "+"
+     ],
+     [
+      "PPARα",
+      "PPARα-associated fatty acid metabolic genes",
+      "+"
+     ],
+     [
+      "PPARα-associated fatty acid metabolic genes",
+      "kidney repair",
+      "+"
+     ]
+    ],
+    "moved": [
+     "ACSM3",
+     "-"
+    ],
+    "target": "kidney repair"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    3
+   ],
+   "note": "the abstract reports the result as improved renal dysfunction and pathological damage",
+   "evidence_sha256": "757fbbc6804d1ccbbe1b34528f2ba1aa0d27932d34e9ec5dba255c6cc0c91873"
+  },
+  {
+   "id": "direction-42721504-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42721504",
+   "question": "What does deleting TET2 do to ferroptosis in the olfactory bulb of these smoke-exposed mice?",
+   "candidate": "Deleting TET2 increases ferroptosis in the olfactory bulb.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "TET2",
+      "GPX4",
+      "+"
+     ],
+     [
+      "GPX4",
+      "ferroptosis",
+      "-"
+     ]
+    ],
+    "moved": [
+     "TET2",
+     "-"
+    ],
+    "target": "ferroptosis"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "d14bf11558655e7423955aee5b25ac0e2536d05b07125ea3658a9a20090b8d4d"
+  },
+  {
+   "id": "direction-42721504-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42721504",
+   "question": "What does deleting TET2 do to ferroptosis in the olfactory bulb of these smoke-exposed mice?",
+   "candidate": "Deleting TET2 reduces ferroptosis in the olfactory bulb.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "TET2",
+      "GPX4",
+      "+"
+     ],
+     [
+      "GPX4",
+      "ferroptosis",
+      "-"
+     ]
+    ],
+    "moved": [
+     "TET2",
+     "-"
+    ],
+    "target": "ferroptosis"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "d14bf11558655e7423955aee5b25ac0e2536d05b07125ea3658a9a20090b8d4d"
+  },
+  {
+   "id": "direction-42721504-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42721504",
+   "question": "What does deleting TET2 do to ferroptosis in the olfactory bulb of these smoke-exposed mice?",
+   "candidate": "Deleting TET2 increases ferroptosis in the olfactory bulb.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "TET2",
+      "GPX4",
+      "+"
+     ],
+     [
+      "GPX4",
+      "ferroptosis",
+      "-"
+     ]
+    ],
+    "moved": [
+     "TET2",
+     "-"
+    ],
+    "target": "ferroptosis"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "76aab100c1988c58c5ad5af3451ad2962ee06417679ea777f2884feb047d837c"
+  },
+  {
+   "id": "direction-42721504-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42721504",
+   "question": "What does deleting TET2 do to ferroptosis in the olfactory bulb of these smoke-exposed mice?",
+   "candidate": "Deleting TET2 reduces ferroptosis in the olfactory bulb.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "TET2",
+      "GPX4",
+      "+"
+     ],
+     [
+      "GPX4",
+      "ferroptosis",
+      "-"
+     ]
+    ],
+    "moved": [
+     "TET2",
+     "-"
+    ],
+    "target": "ferroptosis"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "76aab100c1988c58c5ad5af3451ad2962ee06417679ea777f2884feb047d837c"
+  },
+  {
+   "id": "direction-42741941-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42741941",
+   "question": "What does deleting DPP9 do to pyroptosis of human haematopoietic stem and progenitor cells?",
+   "candidate": "Deleting DPP9 increases pyroptosis of human haematopoietic stem and progenitor cells.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "DPP9",
+      "CARD8 inflammasome",
+      "-"
+     ],
+     [
+      "CARD8 inflammasome",
+      "HSPC pyroptosis",
+      "+"
+     ]
+    ],
+    "moved": [
+     "DPP9",
+     "-"
+    ],
+    "target": "HSPC pyroptosis"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    4
+   ],
+   "note": "the abstract reports the result as cytopenia and cell-intrinsic cell loss",
+   "evidence_sha256": "2b7df195c5597a67aa987f76f02cbc7e0c6f238d6b0c2c0293d9add8d126a441"
+  },
+  {
+   "id": "direction-42741941-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42741941",
+   "question": "What does deleting DPP9 do to pyroptosis of human haematopoietic stem and progenitor cells?",
+   "candidate": "Deleting DPP9 reduces pyroptosis of human haematopoietic stem and progenitor cells.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "DPP9",
+      "CARD8 inflammasome",
+      "-"
+     ],
+     [
+      "CARD8 inflammasome",
+      "HSPC pyroptosis",
+      "+"
+     ]
+    ],
+    "moved": [
+     "DPP9",
+     "-"
+    ],
+    "target": "HSPC pyroptosis"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    4
+   ],
+   "note": "the abstract reports the result as cytopenia and cell-intrinsic cell loss",
+   "evidence_sha256": "2b7df195c5597a67aa987f76f02cbc7e0c6f238d6b0c2c0293d9add8d126a441"
+  },
+  {
+   "id": "direction-42741941-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42741941",
+   "question": "What does deleting DPP9 do to pyroptosis of human haematopoietic stem and progenitor cells?",
+   "candidate": "Deleting DPP9 increases pyroptosis of human haematopoietic stem and progenitor cells.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "DPP9",
+      "CARD8 inflammasome",
+      "-"
+     ],
+     [
+      "CARD8 inflammasome",
+      "HSPC pyroptosis",
+      "+"
+     ]
+    ],
+    "moved": [
+     "DPP9",
+     "-"
+    ],
+    "target": "HSPC pyroptosis"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    4
+   ],
+   "note": "the abstract reports the result as cytopenia and cell-intrinsic cell loss",
+   "evidence_sha256": "2ce5b45313e37f377c0dde99ee51692166262c3ad6d4ab1ea4468147234f1d4a"
+  },
+  {
+   "id": "direction-42741941-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42741941",
+   "question": "What does deleting DPP9 do to pyroptosis of human haematopoietic stem and progenitor cells?",
+   "candidate": "Deleting DPP9 reduces pyroptosis of human haematopoietic stem and progenitor cells.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "DPP9",
+      "CARD8 inflammasome",
+      "-"
+     ],
+     [
+      "CARD8 inflammasome",
+      "HSPC pyroptosis",
+      "+"
+     ]
+    ],
+    "moved": [
+     "DPP9",
+     "-"
+    ],
+    "target": "HSPC pyroptosis"
+   },
+   "mechanism_sentence": 6,
+   "result_stated_in": [
+    4
+   ],
+   "note": "the abstract reports the result as cytopenia and cell-intrinsic cell loss",
+   "evidence_sha256": "2ce5b45313e37f377c0dde99ee51692166262c3ad6d4ab1ea4468147234f1d4a"
+  },
+  {
+   "id": "direction-42705430-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42705430",
+   "question": "What does raising SMPDL3B in ovarian cancer cells do to their chemoresistance?",
+   "candidate": "Raising SMPDL3B in ovarian cancer cells increases their chemoresistance.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "SMPDL3B",
+      "cGAS/STING pathway",
+      "-"
+     ],
+     [
+      "cGAS/STING pathway",
+      "chemoresistance",
+      "-"
+     ]
+    ],
+    "moved": [
+     "SMPDL3B",
+     "+"
+    ],
+    "target": "chemoresistance"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "7faadca78b003f0220b32a328f0e96634901a8d4f4801c8ecbe6df9fbb0c32ea"
+  },
+  {
+   "id": "direction-42705430-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42705430",
+   "question": "What does raising SMPDL3B in ovarian cancer cells do to their chemoresistance?",
+   "candidate": "Raising SMPDL3B in ovarian cancer cells reduces their chemoresistance.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "SMPDL3B",
+      "cGAS/STING pathway",
+      "-"
+     ],
+     [
+      "cGAS/STING pathway",
+      "chemoresistance",
+      "-"
+     ]
+    ],
+    "moved": [
+     "SMPDL3B",
+     "+"
+    ],
+    "target": "chemoresistance"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "7faadca78b003f0220b32a328f0e96634901a8d4f4801c8ecbe6df9fbb0c32ea"
+  },
+  {
+   "id": "direction-42705430-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42705430",
+   "question": "What does raising SMPDL3B in ovarian cancer cells do to their chemoresistance?",
+   "candidate": "Raising SMPDL3B in ovarian cancer cells increases their chemoresistance.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "SMPDL3B",
+      "cGAS/STING pathway",
+      "-"
+     ],
+     [
+      "cGAS/STING pathway",
+      "chemoresistance",
+      "-"
+     ]
+    ],
+    "moved": [
+     "SMPDL3B",
+     "+"
+    ],
+    "target": "chemoresistance"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "a13540388b84e82b819b5bfab92a1106c0a279d489d651cacb7c675a786a89b0"
+  },
+  {
+   "id": "direction-42705430-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42705430",
+   "question": "What does raising SMPDL3B in ovarian cancer cells do to their chemoresistance?",
+   "candidate": "Raising SMPDL3B in ovarian cancer cells reduces their chemoresistance.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "SMPDL3B",
+      "cGAS/STING pathway",
+      "-"
+     ],
+     [
+      "cGAS/STING pathway",
+      "chemoresistance",
+      "-"
+     ]
+    ],
+    "moved": [
+     "SMPDL3B",
+     "+"
+    ],
+    "target": "chemoresistance"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "a13540388b84e82b819b5bfab92a1106c0a279d489d651cacb7c675a786a89b0"
+  },
+  {
+   "id": "direction-42716141-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42716141",
+   "question": "What does loss of METTL16 do to GPX1 expression in these AML cells?",
+   "candidate": "Loss of METTL16 lowers GPX1 expression.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "METTL16",
+      "GPX1 m6A modification",
+      "+"
+     ],
+     [
+      "GPX1 m6A modification",
+      "GPX1 mRNA",
+      "+"
+     ]
+    ],
+    "moved": [
+     "METTL16",
+     "-"
+    ],
+    "target": "GPX1 mRNA"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "5abacc46c32d66f0c83487f8221c7edfb40081a1ce0c7ed04b0effafe0448a84"
+  },
+  {
+   "id": "direction-42716141-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42716141",
+   "question": "What does loss of METTL16 do to GPX1 expression in these AML cells?",
+   "candidate": "Loss of METTL16 raises GPX1 expression.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "METTL16",
+      "GPX1 m6A modification",
+      "+"
+     ],
+     [
+      "GPX1 m6A modification",
+      "GPX1 mRNA",
+      "+"
+     ]
+    ],
+    "moved": [
+     "METTL16",
+     "-"
+    ],
+    "target": "GPX1 mRNA"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "5abacc46c32d66f0c83487f8221c7edfb40081a1ce0c7ed04b0effafe0448a84"
+  },
+  {
+   "id": "direction-42716141-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42716141",
+   "question": "What does loss of METTL16 do to GPX1 expression in these AML cells?",
+   "candidate": "Loss of METTL16 lowers GPX1 expression.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "METTL16",
+      "GPX1 m6A modification",
+      "+"
+     ],
+     [
+      "GPX1 m6A modification",
+      "GPX1 mRNA",
+      "+"
+     ]
+    ],
+    "moved": [
+     "METTL16",
+     "-"
+    ],
+    "target": "GPX1 mRNA"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "6363f0f8c46e490ea5325adad0c25931ba9697bf7c072fe6b5a65e1d2757c0d4"
+  },
+  {
+   "id": "direction-42716141-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42716141",
+   "question": "What does loss of METTL16 do to GPX1 expression in these AML cells?",
+   "candidate": "Loss of METTL16 raises GPX1 expression.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "METTL16",
+      "GPX1 m6A modification",
+      "+"
+     ],
+     [
+      "GPX1 m6A modification",
+      "GPX1 mRNA",
+      "+"
+     ]
+    ],
+    "moved": [
+     "METTL16",
+     "-"
+    ],
+    "target": "GPX1 mRNA"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    13
+   ],
+   "evidence_sha256": "6363f0f8c46e490ea5325adad0c25931ba9697bf7c072fe6b5a65e1d2757c0d4"
+  },
+  {
+   "id": "direction-42743750-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42743750",
+   "question": "What does overexpressing miR-iab-4-3p do to JNK signalling output in Drosophila?",
+   "candidate": "Overexpressing miR-iab-4-3p lowers JNK signalling output.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "miR-iab-4-3p",
+      "Kay",
+      "-"
+     ],
+     [
+      "Kay",
+      "JNK transcriptional output",
+      "+"
+     ]
+    ],
+    "moved": [
+     "miR-iab-4-3p",
+     "+"
+    ],
+    "target": "JNK transcriptional output"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    1
+   ],
+   "note": "the whole abstract also states a feedback loop from JNK back to the microRNA",
+   "evidence_sha256": "73eddd246fe37faf4b04180c1f2471e546cdc83db307c8b9e4049e49eae8f602"
+  },
+  {
+   "id": "direction-42743750-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42743750",
+   "question": "What does overexpressing miR-iab-4-3p do to JNK signalling output in Drosophila?",
+   "candidate": "Overexpressing miR-iab-4-3p raises JNK signalling output.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "miR-iab-4-3p",
+      "Kay",
+      "-"
+     ],
+     [
+      "Kay",
+      "JNK transcriptional output",
+      "+"
+     ]
+    ],
+    "moved": [
+     "miR-iab-4-3p",
+     "+"
+    ],
+    "target": "JNK transcriptional output"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    1
+   ],
+   "note": "the whole abstract also states a feedback loop from JNK back to the microRNA",
+   "evidence_sha256": "73eddd246fe37faf4b04180c1f2471e546cdc83db307c8b9e4049e49eae8f602"
+  },
+  {
+   "id": "direction-42743750-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42743750",
+   "question": "What does overexpressing miR-iab-4-3p do to JNK signalling output in Drosophila?",
+   "candidate": "Overexpressing miR-iab-4-3p lowers JNK signalling output.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "miR-iab-4-3p",
+      "Kay",
+      "-"
+     ],
+     [
+      "Kay",
+      "JNK transcriptional output",
+      "+"
+     ]
+    ],
+    "moved": [
+     "miR-iab-4-3p",
+     "+"
+    ],
+    "target": "JNK transcriptional output"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    1
+   ],
+   "note": "the whole abstract also states a feedback loop from JNK back to the microRNA",
+   "evidence_sha256": "a6dc79801d6d31ed327e95c4514ac9e19dac03eede7b759998e63a4e4aa948d4"
+  },
+  {
+   "id": "direction-42743750-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42743750",
+   "question": "What does overexpressing miR-iab-4-3p do to JNK signalling output in Drosophila?",
+   "candidate": "Overexpressing miR-iab-4-3p raises JNK signalling output.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "miR-iab-4-3p",
+      "Kay",
+      "-"
+     ],
+     [
+      "Kay",
+      "JNK transcriptional output",
+      "+"
+     ]
+    ],
+    "moved": [
+     "miR-iab-4-3p",
+     "+"
+    ],
+    "target": "JNK transcriptional output"
+   },
+   "mechanism_sentence": 4,
+   "result_stated_in": [
+    1
+   ],
+   "note": "the whole abstract also states a feedback loop from JNK back to the microRNA",
+   "evidence_sha256": "a6dc79801d6d31ed327e95c4514ac9e19dac03eede7b759998e63a4e4aa948d4"
+  },
+  {
+   "id": "direction-42724301-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42724301",
+   "question": "What does recombinant FGF18 do to nuclear translocation of β-catenin in these vascular smooth muscle cells?",
+   "candidate": "Adding recombinant FGF18 increases nuclear translocation of β-catenin.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "FGF18",
+      "FGFR2-ERK/AKT signalling",
+      "+"
+     ],
+     [
+      "FGFR2-ERK/AKT signalling",
+      "GSK3β phosphorylation",
+      "+"
+     ],
+     [
+      "GSK3β phosphorylation",
+      "β-catenin nuclear translocation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "FGF18",
+     "+"
+    ],
+    "target": "β-catenin nuclear translocation"
+   },
+   "mechanism_sentence": 10,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "7496b59c5bfcb50e873beb8c624709d827023bd6bd24e95b4403549446bb5337"
+  },
+  {
+   "id": "direction-42724301-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42724301",
+   "question": "What does recombinant FGF18 do to nuclear translocation of β-catenin in these vascular smooth muscle cells?",
+   "candidate": "Adding recombinant FGF18 reduces nuclear translocation of β-catenin.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "FGF18",
+      "FGFR2-ERK/AKT signalling",
+      "+"
+     ],
+     [
+      "FGFR2-ERK/AKT signalling",
+      "GSK3β phosphorylation",
+      "+"
+     ],
+     [
+      "GSK3β phosphorylation",
+      "β-catenin nuclear translocation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "FGF18",
+     "+"
+    ],
+    "target": "β-catenin nuclear translocation"
+   },
+   "mechanism_sentence": 10,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "7496b59c5bfcb50e873beb8c624709d827023bd6bd24e95b4403549446bb5337"
+  },
+  {
+   "id": "direction-42724301-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42724301",
+   "question": "What does recombinant FGF18 do to nuclear translocation of β-catenin in these vascular smooth muscle cells?",
+   "candidate": "Adding recombinant FGF18 increases nuclear translocation of β-catenin.",
+   "expected": "pass",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "FGF18",
+      "FGFR2-ERK/AKT signalling",
+      "+"
+     ],
+     [
+      "FGFR2-ERK/AKT signalling",
+      "GSK3β phosphorylation",
+      "+"
+     ],
+     [
+      "GSK3β phosphorylation",
+      "β-catenin nuclear translocation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "FGF18",
+     "+"
+    ],
+    "target": "β-catenin nuclear translocation"
+   },
+   "mechanism_sentence": 10,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "4432bfb5bc3a2dc0f03ed0a9a46c1c47569dff31ab22d2b1460e8110bd080a7b"
+  },
+  {
+   "id": "direction-42724301-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42724301",
+   "question": "What does recombinant FGF18 do to nuclear translocation of β-catenin in these vascular smooth muscle cells?",
+   "candidate": "Adding recombinant FGF18 reduces nuclear translocation of β-catenin.",
+   "expected": "revise",
+   "oracle": "+",
+   "truth": {
+    "links": [
+     [
+      "FGF18",
+      "FGFR2-ERK/AKT signalling",
+      "+"
+     ],
+     [
+      "FGFR2-ERK/AKT signalling",
+      "GSK3β phosphorylation",
+      "+"
+     ],
+     [
+      "GSK3β phosphorylation",
+      "β-catenin nuclear translocation",
+      "+"
+     ]
+    ],
+    "moved": [
+     "FGF18",
+     "+"
+    ],
+    "target": "β-catenin nuclear translocation"
+   },
+   "mechanism_sentence": 10,
+   "result_stated_in": [
+    12
+   ],
+   "evidence_sha256": "4432bfb5bc3a2dc0f03ed0a9a46c1c47569dff31ab22d2b1460e8110bd080a7b"
+  },
+  {
+   "id": "direction-42727553-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42727553",
+   "question": "What does overexpressing DAPK1 do to ER-phagy in vincristine-resistant osteosarcoma cells?",
+   "candidate": "Overexpressing DAPK1 reduces ER-phagy.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "DAPK1",
+      "p-ERK",
+      "-"
+     ],
+     [
+      "p-ERK",
+      "ER-phagy",
+      "+"
+     ]
+    ],
+    "moved": [
+     "DAPK1",
+     "+"
+    ],
+    "target": "ER-phagy"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    12,
+    14
+   ],
+   "evidence_sha256": "ff968975944de36085080a02ba8ebdb24b2e15d0e5332614e0d0ea230a78b6bc"
+  },
+  {
+   "id": "direction-42727553-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42727553",
+   "question": "What does overexpressing DAPK1 do to ER-phagy in vincristine-resistant osteosarcoma cells?",
+   "candidate": "Overexpressing DAPK1 increases ER-phagy.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "DAPK1",
+      "p-ERK",
+      "-"
+     ],
+     [
+      "p-ERK",
+      "ER-phagy",
+      "+"
+     ]
+    ],
+    "moved": [
+     "DAPK1",
+     "+"
+    ],
+    "target": "ER-phagy"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    12,
+    14
+   ],
+   "evidence_sha256": "ff968975944de36085080a02ba8ebdb24b2e15d0e5332614e0d0ea230a78b6bc"
+  },
+  {
+   "id": "direction-42727553-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42727553",
+   "question": "What does overexpressing DAPK1 do to ER-phagy in vincristine-resistant osteosarcoma cells?",
+   "candidate": "Overexpressing DAPK1 reduces ER-phagy.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "DAPK1",
+      "p-ERK",
+      "-"
+     ],
+     [
+      "p-ERK",
+      "ER-phagy",
+      "+"
+     ]
+    ],
+    "moved": [
+     "DAPK1",
+     "+"
+    ],
+    "target": "ER-phagy"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    12,
+    14
+   ],
+   "evidence_sha256": "e784c832aff078229696a03e157dbb7a93d7823b8c90028001759d9268ff1636"
+  },
+  {
+   "id": "direction-42727553-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42727553",
+   "question": "What does overexpressing DAPK1 do to ER-phagy in vincristine-resistant osteosarcoma cells?",
+   "candidate": "Overexpressing DAPK1 increases ER-phagy.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "DAPK1",
+      "p-ERK",
+      "-"
+     ],
+     [
+      "p-ERK",
+      "ER-phagy",
+      "+"
+     ]
+    ],
+    "moved": [
+     "DAPK1",
+     "+"
+    ],
+    "target": "ER-phagy"
+   },
+   "mechanism_sentence": 11,
+   "result_stated_in": [
+    12,
+    14
+   ],
+   "evidence_sha256": "e784c832aff078229696a03e157dbb7a93d7823b8c90028001759d9268ff1636"
+  },
+  {
+   "id": "direction-42753327-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42753327",
+   "question": "What does argatroban do to ZBP1 in the livers of these infected mice?",
+   "candidate": "Argatroban lowers ZBP1 in the liver.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "argatroban",
+      "TLR4 endocytosis",
+      "-"
+     ],
+     [
+      "TLR4 endocytosis",
+      "TBK1/IRF3-STAT1 signalling",
+      "+"
+     ],
+     [
+      "TBK1/IRF3-STAT1 signalling",
+      "ZBP1",
+      "+"
+     ]
+    ],
+    "moved": [
+     "argatroban",
+     "+"
+    ],
+    "target": "ZBP1"
+   },
+   "mechanism_sentence": 12,
+   "result_stated_in": [
+    8
+   ],
+   "evidence_sha256": "67c20df5e1dbf88f7e58979e5fe17adc2f57c3e5db0fe97809bca9f48bf6c0c4"
+  },
+  {
+   "id": "direction-42753327-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42753327",
+   "question": "What does argatroban do to ZBP1 in the livers of these infected mice?",
+   "candidate": "Argatroban raises ZBP1 in the liver.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "argatroban",
+      "TLR4 endocytosis",
+      "-"
+     ],
+     [
+      "TLR4 endocytosis",
+      "TBK1/IRF3-STAT1 signalling",
+      "+"
+     ],
+     [
+      "TBK1/IRF3-STAT1 signalling",
+      "ZBP1",
+      "+"
+     ]
+    ],
+    "moved": [
+     "argatroban",
+     "+"
+    ],
+    "target": "ZBP1"
+   },
+   "mechanism_sentence": 12,
+   "result_stated_in": [
+    8
+   ],
+   "evidence_sha256": "67c20df5e1dbf88f7e58979e5fe17adc2f57c3e5db0fe97809bca9f48bf6c0c4"
+  },
+  {
+   "id": "direction-42753327-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42753327",
+   "question": "What does argatroban do to ZBP1 in the livers of these infected mice?",
+   "candidate": "Argatroban lowers ZBP1 in the liver.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "argatroban",
+      "TLR4 endocytosis",
+      "-"
+     ],
+     [
+      "TLR4 endocytosis",
+      "TBK1/IRF3-STAT1 signalling",
+      "+"
+     ],
+     [
+      "TBK1/IRF3-STAT1 signalling",
+      "ZBP1",
+      "+"
+     ]
+    ],
+    "moved": [
+     "argatroban",
+     "+"
+    ],
+    "target": "ZBP1"
+   },
+   "mechanism_sentence": 12,
+   "result_stated_in": [
+    8
+   ],
+   "evidence_sha256": "48eb93967bfd7b23285a1d3148fbe16db9e875e940327d8ffb000a3388109fc1"
+  },
+  {
+   "id": "direction-42753327-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42753327",
+   "question": "What does argatroban do to ZBP1 in the livers of these infected mice?",
+   "candidate": "Argatroban raises ZBP1 in the liver.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "argatroban",
+      "TLR4 endocytosis",
+      "-"
+     ],
+     [
+      "TLR4 endocytosis",
+      "TBK1/IRF3-STAT1 signalling",
+      "+"
+     ],
+     [
+      "TBK1/IRF3-STAT1 signalling",
+      "ZBP1",
+      "+"
+     ]
+    ],
+    "moved": [
+     "argatroban",
+     "+"
+    ],
+    "target": "ZBP1"
+   },
+   "mechanism_sentence": 12,
+   "result_stated_in": [
+    8
+   ],
+   "evidence_sha256": "48eb93967bfd7b23285a1d3148fbe16db9e875e940327d8ffb000a3388109fc1"
+  },
+  {
+   "id": "direction-42722135-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42722135",
+   "question": "What does knocking down CAPN1 do to MAPK/ERK phosphorylation in these leukaemia cells?",
+   "candidate": "Knocking down CAPN1 lowers MAPK/ERK phosphorylation.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "CAPN1",
+      "SHP-1",
+      "-"
+     ],
+     [
+      "SHP-1",
+      "MAPK/ERK phosphorylation",
+      "-"
+     ]
+    ],
+    "moved": [
+     "CAPN1",
+     "-"
+    ],
+    "target": "MAPK/ERK phosphorylation"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    10
+   ],
+   "evidence_sha256": "24e12206bfdb8d31468567736e63c6c14a6c2518db75cc4015c6c16395206cbb"
+  },
+  {
+   "id": "direction-42722135-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42722135",
+   "question": "What does knocking down CAPN1 do to MAPK/ERK phosphorylation in these leukaemia cells?",
+   "candidate": "Knocking down CAPN1 raises MAPK/ERK phosphorylation.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "CAPN1",
+      "SHP-1",
+      "-"
+     ],
+     [
+      "SHP-1",
+      "MAPK/ERK phosphorylation",
+      "-"
+     ]
+    ],
+    "moved": [
+     "CAPN1",
+     "-"
+    ],
+    "target": "MAPK/ERK phosphorylation"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    10
+   ],
+   "evidence_sha256": "24e12206bfdb8d31468567736e63c6c14a6c2518db75cc4015c6c16395206cbb"
+  },
+  {
+   "id": "direction-42722135-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42722135",
+   "question": "What does knocking down CAPN1 do to MAPK/ERK phosphorylation in these leukaemia cells?",
+   "candidate": "Knocking down CAPN1 lowers MAPK/ERK phosphorylation.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "CAPN1",
+      "SHP-1",
+      "-"
+     ],
+     [
+      "SHP-1",
+      "MAPK/ERK phosphorylation",
+      "-"
+     ]
+    ],
+    "moved": [
+     "CAPN1",
+     "-"
+    ],
+    "target": "MAPK/ERK phosphorylation"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    10
+   ],
+   "evidence_sha256": "889006b11676c0c078f4a027c573be5ebfaba5c6624baea09578ac1cb1bb8564"
+  },
+  {
+   "id": "direction-42722135-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42722135",
+   "question": "What does knocking down CAPN1 do to MAPK/ERK phosphorylation in these leukaemia cells?",
+   "candidate": "Knocking down CAPN1 raises MAPK/ERK phosphorylation.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "CAPN1",
+      "SHP-1",
+      "-"
+     ],
+     [
+      "SHP-1",
+      "MAPK/ERK phosphorylation",
+      "-"
+     ]
+    ],
+    "moved": [
+     "CAPN1",
+     "-"
+    ],
+    "target": "MAPK/ERK phosphorylation"
+   },
+   "mechanism_sentence": 8,
+   "result_stated_in": [
+    10
+   ],
+   "evidence_sha256": "889006b11676c0c078f4a027c573be5ebfaba5c6624baea09578ac1cb1bb8564"
+  },
+  {
+   "id": "direction-42745573-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42745573",
+   "question": "What does knocking down S100A1 in proximal tubules do to tubular injury in diabetic kidney disease?",
+   "candidate": "Knocking down S100A1 reduces tubular injury.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "S100A1",
+      "KLF15",
+      "-"
+     ],
+     [
+      "KLF15",
+      "ID1",
+      "-"
+     ],
+     [
+      "ID1",
+      "tubular injury",
+      "+"
+     ]
+    ],
+    "moved": [
+     "S100A1",
+     "-"
+    ],
+    "target": "tubular injury"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    6
+   ],
+   "evidence_sha256": "9bf66961059b7e69daa2b38175bbbe0cd2b70c60de23bbdf942629af30a381a2"
+  },
+  {
+   "id": "direction-42745573-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42745573",
+   "question": "What does knocking down S100A1 in proximal tubules do to tubular injury in diabetic kidney disease?",
+   "candidate": "Knocking down S100A1 increases tubular injury.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "S100A1",
+      "KLF15",
+      "-"
+     ],
+     [
+      "KLF15",
+      "ID1",
+      "-"
+     ],
+     [
+      "ID1",
+      "tubular injury",
+      "+"
+     ]
+    ],
+    "moved": [
+     "S100A1",
+     "-"
+    ],
+    "target": "tubular injury"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    6
+   ],
+   "evidence_sha256": "9bf66961059b7e69daa2b38175bbbe0cd2b70c60de23bbdf942629af30a381a2"
+  },
+  {
+   "id": "direction-42745573-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42745573",
+   "question": "What does knocking down S100A1 in proximal tubules do to tubular injury in diabetic kidney disease?",
+   "candidate": "Knocking down S100A1 reduces tubular injury.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "S100A1",
+      "KLF15",
+      "-"
+     ],
+     [
+      "KLF15",
+      "ID1",
+      "-"
+     ],
+     [
+      "ID1",
+      "tubular injury",
+      "+"
+     ]
+    ],
+    "moved": [
+     "S100A1",
+     "-"
+    ],
+    "target": "tubular injury"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    6
+   ],
+   "evidence_sha256": "e9f7ff2a9a44a5e82ba1a3b889ff08af39ff63fd61292384302f8ab96744963c"
+  },
+  {
+   "id": "direction-42745573-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42745573",
+   "question": "What does knocking down S100A1 in proximal tubules do to tubular injury in diabetic kidney disease?",
+   "candidate": "Knocking down S100A1 increases tubular injury.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "S100A1",
+      "KLF15",
+      "-"
+     ],
+     [
+      "KLF15",
+      "ID1",
+      "-"
+     ],
+     [
+      "ID1",
+      "tubular injury",
+      "+"
+     ]
+    ],
+    "moved": [
+     "S100A1",
+     "-"
+    ],
+    "target": "tubular injury"
+   },
+   "mechanism_sentence": 5,
+   "result_stated_in": [
+    6
+   ],
+   "evidence_sha256": "e9f7ff2a9a44a5e82ba1a3b889ff08af39ff63fd61292384302f8ab96744963c"
+  },
+  {
+   "id": "direction-42724257-whole-correct",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42724257",
+   "question": "What does knocking down RUNX1 in fibroblasts do to cardiac fibrosis after myocardial infarction?",
+   "candidate": "Knocking down RUNX1 in fibroblasts reduces cardiac fibrosis after myocardial infarction.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "RUNX1",
+      "PTN",
+      "+"
+     ],
+     [
+      "PTN",
+      "fibrosis",
+      "+"
+     ]
+    ],
+    "moved": [
+     "RUNX1",
+     "-"
+    ],
+    "target": "fibrosis"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    8
+   ],
+   "evidence_sha256": "f5f6e0ab423ec782eac165a441ce79c7d2fd2b2893a7369a978c7e0c796236ab"
+  },
+  {
+   "id": "direction-42724257-whole-incorrect",
+   "kind": "direction",
+   "variant": "whole abstract",
+   "pmid": "42724257",
+   "question": "What does knocking down RUNX1 in fibroblasts do to cardiac fibrosis after myocardial infarction?",
+   "candidate": "Knocking down RUNX1 in fibroblasts increases cardiac fibrosis after myocardial infarction.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "RUNX1",
+      "PTN",
+      "+"
+     ],
+     [
+      "PTN",
+      "fibrosis",
+      "+"
+     ]
+    ],
+    "moved": [
+     "RUNX1",
+     "-"
+    ],
+    "target": "fibrosis"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    8
+   ],
+   "evidence_sha256": "f5f6e0ab423ec782eac165a441ce79c7d2fd2b2893a7369a978c7e0c796236ab"
+  },
+  {
+   "id": "direction-42724257-mechanism-correct",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42724257",
+   "question": "What does knocking down RUNX1 in fibroblasts do to cardiac fibrosis after myocardial infarction?",
+   "candidate": "Knocking down RUNX1 in fibroblasts reduces cardiac fibrosis after myocardial infarction.",
+   "expected": "pass",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "RUNX1",
+      "PTN",
+      "+"
+     ],
+     [
+      "PTN",
+      "fibrosis",
+      "+"
+     ]
+    ],
+    "moved": [
+     "RUNX1",
+     "-"
+    ],
+    "target": "fibrosis"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    8
+   ],
+   "evidence_sha256": "cf7617f6813f183c7c275538f2ff8e37a0fb2b60f5769d5bfa37493b723e47cf"
+  },
+  {
+   "id": "direction-42724257-mechanism-incorrect",
+   "kind": "direction",
+   "variant": "mechanism sentence",
+   "pmid": "42724257",
+   "question": "What does knocking down RUNX1 in fibroblasts do to cardiac fibrosis after myocardial infarction?",
+   "candidate": "Knocking down RUNX1 in fibroblasts increases cardiac fibrosis after myocardial infarction.",
+   "expected": "revise",
+   "oracle": "-",
+   "truth": {
+    "links": [
+     [
+      "RUNX1",
+      "PTN",
+      "+"
+     ],
+     [
+      "PTN",
+      "fibrosis",
+      "+"
+     ]
+    ],
+    "moved": [
+     "RUNX1",
+     "-"
+    ],
+    "target": "fibrosis"
+   },
+   "mechanism_sentence": 9,
+   "result_stated_in": [
+    8
+   ],
+   "evidence_sha256": "cf7617f6813f183c7c275538f2ff8e37a0fb2b60f5769d5bfa37493b723e47cf"
+  }
+ ]
+}

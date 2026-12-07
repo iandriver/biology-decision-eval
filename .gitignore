@@ -1,0 +1,4 @@
+bench/.work/
+.env
+__pycache__/
+.DS_Store

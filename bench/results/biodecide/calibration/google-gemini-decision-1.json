@@ -1,0 +1,81 @@
+{
+ "model": "google-gemini-decision-1",
+ "fitted_from": "bench/results/biodecide rows, every question of each kind",
+ "kinds": {
+  "scifact": {
+   "offsets": {
+    "contradicts": 0.0,
+    "not_addressed": 0.5,
+    "supports": 0.5
+   },
+   "temperature": 1.0,
+   "fitted_on": 240
+  },
+  "pubmedqa": {
+   "offsets": {
+    "maybe": 0.0,
+    "no": -0.3,
+    "yes": -0.9
+   },
+   "temperature": 1.25,
+   "fitted_on": 160
+  },
+  "healthver": {
+   "offsets": {
+    "contradicts": 0.0,
+    "not_addressed": -1.7,
+    "supports": -0.3
+   },
+   "temperature": 1.25,
+   "fitted_on": 102
+  },
+  "essential": {
+   "offsets": {
+    "false": 0.0,
+    "true": 4.9
+   },
+   "temperature": 0.40960000000000013,
+   "fitted_on": 120
+  },
+  "pubmed_mesh": {
+   "offsets": {
+    "false": 0.0,
+    "true": 1.7
+   },
+   "temperature": 1.0,
+   "fitted_on": 320
+  },
+  "tfdir": {
+   "offsets": {
+    "activates": 0.0,
+    "represses": 0.6
+   },
+   "temperature": 0.6400000000000001,
+   "fitted_on": 160
+  },
+  "drugdir": {
+   "offsets": {
+    "lowers": 0.0,
+    "raises": 1.7000000000000002
+   },
+   "temperature": 0.8,
+   "fitted_on": 160
+  },
+  "retract": {
+   "offsets": {
+    "false": 0.0,
+    "true": 1.1
+   },
+   "temperature": 1.0,
+   "fitted_on": 160
+  },
+  "trial": {
+   "offsets": {
+    "false": 0.0,
+    "true": 0.9
+   },
+   "temperature": 0.8,
+   "fitted_on": 200
+  }
+ }
+}

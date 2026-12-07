@@ -1,0 +1,16 @@
+{
+ "frozen_sha256": "2c8575e76cfd0834075db95b02d9f6f133dd22c8491207996d06356c8ce5162b",
+ "tasks": [
+  "donor-mean",
+  "fold-change",
+  "direction",
+  "overreach",
+  "plain-difference"
+ ],
+ "with_a_written_draft": [
+  "donor-mean",
+  "fold-change",
+  "direction",
+  "overreach"
+ ]
+}

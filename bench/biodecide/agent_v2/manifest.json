@@ -1,0 +1,19 @@
+{
+ "frozen_sha256": "999816e4c43db3d2704473e82e5fccd109661737752f04c4433d5997cffa6e11",
+ "tasks": [
+  "qc-exclusions",
+  "percent-inhibition",
+  "timepoint",
+  "direction-4",
+  "scope",
+  "design"
+ ],
+ "with_a_written_draft": [
+  "qc-exclusions",
+  "percent-inhibition",
+  "timepoint",
+  "direction-4",
+  "scope",
+  "design"
+ ]
+}

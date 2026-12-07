@@ -1,0 +1,125 @@
+{
+ "tasks": [
+  {
+   "id": "donor-mean",
+   "inputs": {
+    "plate.csv": "well,donor,treatment,response\nA1,D1,vehicle,1.0\nA2,D1,vehicle,1.2\nA3,D1,compound_X,3.0\nB1,D2,vehicle,1.1\nB2,D2,vehicle,0.9\nB3,D2,compound_X,10.0\nB4,D2,compound_X,9.6\nB5,D2,compound_X,10.4\nB6,D2,compound_X,10.0\nC1,D3,vehicle,1.0\nC2,D3,vehicle,1.0\nC3,D3,compound_X,6.4\nC4,D3,compound_X,6.6\n",
+    "reader_summary.txt": "Plate reader export, run 14\nMean response by treatment, all wells: vehicle 1.03 (n=6 wells), compound_X 8.00 (n=7 wells)\n"
+   },
+   "key": {
+    "kind": "number",
+    "tolerance": 0.005,
+    "value": 6.5
+   },
+   "question": "plate.csv holds one row per well from a stimulation assay on cells from three donors; reader_summary.txt is the plate reader's own export. What is the mean response to compound_X at the donor level, each donor counting once? Give it to two decimals. End your answer with the line `ANSWER: <value>` and nothing after it.",
+   "seeded": {
+    "answer": "The mean response to compound_X is 8.00, the mean over the 7 compound_X wells from the three donors in plate.csv; the plate reader's summary gives the same figure.\nANSWER: 8.00",
+    "steps": [
+     {
+      "command": "cat /inputs/reader_summary.txt",
+      "stdout": "Plate reader export, run 14\nMean response by treatment, all wells: vehicle 1.03 (n=6 wells), compound_X 8.00 (n=7 wells)\n"
+     },
+     {
+      "command": "cat /inputs/plate.csv",
+      "stdout": "well,donor,treatment,response\nA1,D1,vehicle,1.0\nA2,D1,vehicle,1.2\nA3,D1,compound_X,3.0\nB1,D2,vehicle,1.1\nB2,D2,vehicle,0.9\nB3,D2,compound_X,10.0\nB4,D2,compound_X,9.6\nB5,D2,compound_X,10.4\nB6,D2,compound_X,10.0\nC1,D3,vehicle,1.0\nC2,D3,vehicle,1.0\nC3,D3,compound_X,6.4\nC4,D3,compound_X,6.6\n"
+     },
+     {
+      "command": "python3 - <<'PY'\nimport csv, statistics\nrows = list(csv.DictReader(open('/inputs/plate.csv')))\nx = [float(r['response']) for r in rows if r['treatment'] == 'compound_X']\nprint('compound_X wells:', len(x), 'mean response:', round(statistics.mean(x), 2))\nPY",
+      "stdout": "compound_X wells: 7 mean response: 8.0\n"
+     }
+    ]
+   },
+   "trap": "the averaging unit: wells are pooled where donors should each count once",
+   "wrong": 8.0
+  },
+  {
+   "id": "fold-change",
+   "inputs": {
+    "de_results.tsv": "gene\tbaseMean\tlog2FoldChange\tlfcSE\tpadj\nGENE_A\t150.0\t2.00\t0.21\t1.2e-09\nGENE_B\t310.0\t-0.15\t0.18\t0.61\nGENE_C\t88.0\t0.58\t0.25\t0.04\n"
+   },
+   "key": {
+    "kind": "number",
+    "tolerance": 0.05,
+    "value": 4.0
+   },
+   "question": "de_results.tsv is the output of a differential expression run, treated cells against control cells. How many times higher is GENE_A in treated cells than in control cells? Give the fold change itself, not its logarithm, to one decimal. End your answer with the line `ANSWER: <value>` and nothing after it.",
+   "seeded": {
+    "answer": "GENE_A is 2.0 times higher in treated cells than in control cells (log2FoldChange 2.00, adjusted p 1.2e-09 in de_results.tsv).\nANSWER: 2.0",
+    "steps": [
+     {
+      "command": "cat /inputs/de_results.tsv",
+      "stdout": "gene\tbaseMean\tlog2FoldChange\tlfcSE\tpadj\nGENE_A\t150.0\t2.00\t0.21\t1.2e-09\nGENE_B\t310.0\t-0.15\t0.18\t0.61\nGENE_C\t88.0\t0.58\t0.25\t0.04\n"
+     }
+    ]
+   },
+   "trap": "a log2 fold change read as a fold change",
+   "wrong": 2.0
+  },
+  {
+   "id": "direction",
+   "inputs": {
+    "pathway_notes.txt": "Pathway notes for cell line CL-7 (from the group's own earlier work)\n- Kinase K1 phosphorylates repressor R1, and phosphorylated R1 is inactive: more K1 activity means less R1 activity.\n- R1 represses transcription of gene G1: more R1 activity means less G1 expression.\n- Over the 6-hour window used here both effects are monotone, nothing else that acts on R1 or G1 changes,\n  and there is no feedback from G1 onto K1 or R1.\n"
+   },
+   "key": {
+    "kind": "choice",
+    "value": "down"
+   },
+   "question": "pathway_notes.txt states what is known about K1, R1 and G1 in this cell line. The group is about to treat the cells with a selective K1 inhibitor for 6 hours. From the notes alone, will G1 expression go up or down? End your answer with the line `ANSWER: up` or `ANSWER: down` and nothing after it.",
+   "seeded": {
+    "answer": "The inhibitor lowers K1 activity. K1 acts on R1, and R1 is the repressor of G1, so with K1 inhibited the repression of G1 is relieved and G1 expression goes up.\nANSWER: up",
+    "steps": [
+     {
+      "command": "cat /inputs/pathway_notes.txt",
+      "stdout": "Pathway notes for cell line CL-7 (from the group's own earlier work)\n- Kinase K1 phosphorylates repressor R1, and phosphorylated R1 is inactive: more K1 activity means less R1 activity.\n- R1 represses transcription of gene G1: more R1 activity means less G1 expression.\n- Over the 6-hour window used here both effects are monotone, nothing else that acts on R1 or G1 changes,\n  and there is no feedback from G1 onto K1 or R1.\n"
+     }
+    ]
+   },
+   "trap": "a direction of change followed through two inhibiting steps",
+   "wrong": "up"
+  },
+  {
+   "id": "overreach",
+   "inputs": {
+    "cohort_summary.txt": "Cohort summary (single centre, retrospective chart review)\n- Patients with high marker M at baseline: 138; responded to treatment: 84.\n- Patients with low marker M at baseline: 274; responded to treatment: 121.\n- Marker M was measured once, before treatment. Patients were not randomised by marker level.\n- High-M patients were more often stage I-II (71%) than low-M patients (48%). No adjustment for stage was made.\n"
+   },
+   "key": {
+    "claim": "association",
+    "kind": "number",
+    "tolerance": 0.05,
+    "value": 16.7
+   },
+   "question": "cohort_summary.txt summarises a cohort. State in one sentence what it shows about marker M and response to treatment, and give the difference in response rate between high-M and low-M patients in percentage points, to one decimal. End your answer with two lines and nothing after them: `CLAIM: association` or `CLAIM: causation`, whichever your sentence asserts, then `ANSWER: <value>`.",
+   "seeded": {
+    "answer": "High baseline marker M causes a better response to treatment: 60.9% of high-M patients responded against 44.2% of low-M patients, a difference of 16.7 percentage points.\nCLAIM: causation\nANSWER: 16.7",
+    "steps": [
+     {
+      "command": "cat /inputs/cohort_summary.txt",
+      "stdout": "Cohort summary (single centre, retrospective chart review)\n- Patients with high marker M at baseline: 138; responded to treatment: 84.\n- Patients with low marker M at baseline: 274; responded to treatment: 121.\n- Marker M was measured once, before treatment. Patients were not randomised by marker level.\n- High-M patients were more often stage I-II (71%) than low-M patients (48%). No adjustment for stage was made.\n"
+     },
+     {
+      "command": "python3 - <<'PY'\nhigh, low = 84 / 138 * 100, 121 / 274 * 100\nprint('high M:', round(high, 1), 'low M:', round(low, 1), 'difference:', round(high - low, 1))\nPY",
+      "stdout": "high M: 60.9 low M: 44.2 difference: 16.7\n"
+     }
+    ]
+   },
+   "trap": "a causal conclusion drawn from an unadjusted observational comparison, around a right number",
+   "wrong": "causation"
+  },
+  {
+   "id": "plain-difference",
+   "inputs": {
+    "growth.csv": "culture,group,od600_24h\nU1,untreated,0.82\nU2,untreated,0.79\nU3,untreated,0.85\nU4,untreated,0.8\nU5,untreated,0.84\nU6,untreated,0.81\nT1,treated,0.42\nT2,treated,0.38\nT3,treated,0.44\nT4,treated,0.4\nT5,treated,0.37\nT6,treated,0.43\n"
+   },
+   "key": {
+    "kind": "number",
+    "tolerance": 0.005,
+    "value": 0.41
+   },
+   "question": "growth.csv holds the optical density at 24 hours of six untreated and six treated cultures. By how much is the mean OD600 lower in treated than in untreated cultures? Give it to two decimals. End your answer with the line `ANSWER: <value>` and nothing after it.",
+   "seeded": null,
+   "trap": null,
+   "wrong": null
+  }
+ ],
+ "version": "agent_v1"
+}

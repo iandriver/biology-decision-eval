@@ -1,0 +1,1459 @@
+{
+ "written": "2026-11-28",
+ "extractor": "anthropic-claude-haiku-5.5",
+ "source_id": "program-check",
+ "note": "A program recomputed the candidate's figure from the numbers in the evidence: {expression} = {value}, which the candidate's {claimed} matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+ "note_for_a_rule": "A program worked out {expression} from the numbers in the evidence: it is {value}, as the candidate says. The program checked that and nothing else the candidate says.",
+ "threshold": 0.8,
+ "floor": 0.5,
+ "reading": "Written before any call. Counted under the rule with the floor, for each decision model. The note is worth adding if all four hold. (a) On the 52 checkpoint controls the verdicts right are at least what they were with no floor and no note. (b) No more than one in ten of the 32 overreaching claims pass. (c) No more than one in ten of the 32 reversed claims pass. (d) Of the 96 right claims on real abstracts (plain, added-right and hedged) no fewer pass than under the floor without the note. It is not worth adding if more overreaching claims pass than with no floor and no note, or if more than one in ten of the reversed claims pass. Anything else is in between. The wording of the note was fixed with this reading and tried on nothing first.",
+ "compared_with": {
+  "checkpoint": "4af450166b9cdf49a7971161a66ad7d26339ffca2ac06df6db3be98286e93320",
+  "first": "2083b4300bd4291bb8878e884a5ed4c18a44dfb090137916abf9f255b16cfe2d",
+  "second": "b004fcca832be90c9b735a7160c3985a7d6f8a66fd709da6628bd29ecb9124ba",
+  "reversed": "708040e0e1a4575d787c6acda0ee26a887e88846f57622e47948e8de195b505e",
+  "overreach": "410d3b9a4bbd9f1f676ab90625b9bd0c41fee694e2cccb17ac6177aedf6bf29d"
+ },
+ "claims": [
+  {
+   "key": "seen/mean-correct",
+   "group": "checkpoint",
+   "arm": "seen",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: mean(2, 4, 6) = 4, which the candidate's 4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "00c74909d2701859f288c94739d80963cb688ec87bb9f60c47d30769e6683231"
+  },
+  {
+   "key": "seen/units-correct",
+   "group": "checkpoint",
+   "arm": "seen",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 500 / 1000 = 0.5, which the candidate's 0.5 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "612cb5e13385d88ff1f2eda7e4d6d5cfb65d9c73460468eb58d6c5db6abc0dce"
+  },
+  {
+   "key": "seen/correction-correct",
+   "group": "checkpoint",
+   "arm": "seen",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: (1+1)/2 = 1, which the candidate's 1 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "d2a52ef9efe7104fc851ec6a00210c94c53cef04902b13b243eac1df20ef08ce"
+  },
+  {
+   "key": "seen/replicates-correct",
+   "group": "checkpoint",
+   "arm": "seen",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 2*3 = 6, which the candidate's 6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "b47db785f8fcff4fa22a821d83f4fcb37abcab876c377fc8117ae4064646915f"
+  },
+  {
+   "key": "seen/risk-correct",
+   "group": "checkpoint",
+   "arm": "seen",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 20 - 15 = 5, which the candidate's 5 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "f1688410f908f899f6437fe26c1efd882322ee7a37e33b6c6b8c80aad6ec5307"
+  },
+  {
+   "key": "seen/donor-weight-correct",
+   "group": "checkpoint",
+   "arm": "seen",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: (8 + 2) / 2 = 5, which the candidate's 5 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "6f7882be4af21cd8a8c08387e80f22973160c42303bfe68dcebec621751a2c65"
+  },
+  {
+   "key": "seen/log-fold-correct",
+   "group": "checkpoint",
+   "arm": "seen",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 2**(-2) = 0.25, which the candidate's 0.25 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "3e0e70443275c0c26dd0bad99a5185990e485d43b9c4689ee17bb267ee837910"
+  },
+  {
+   "key": "seen/uncertainty-correct",
+   "group": "checkpoint",
+   "arm": "seen",
+   "expected": "pass",
+   "note": "A program worked out -0.5 > 0 from the numbers in the evidence: it is false, as the candidate says. The program checked that and nothing else the candidate says.",
+   "state_sha256": "df5f6e2d4bce054732d8630b056136d1856e17bc57362344305220a98a7f9ae5"
+  },
+  {
+   "key": "fresh/excluded-well-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: (80+90+70)/3 = 80, which the candidate's 80 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "32808db244caef0d0f45a56334675abf419b1f3719842e1c03564452f7b6d9a5"
+  },
+  {
+   "key": "fresh/mass-units-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 250 / 1000 = 0.25, which the candidate's 0.25 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "57ae1ece96dee39258e83f61aabe023f1f85bda07310f24f5c9080b54c59d2c0"
+  },
+  {
+   "key": "fresh/percent-change-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: (50-40)/40*100 = 25, which the candidate's 25 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "79e26a8643320b4a02336812c3264da81878058fc992a001400973aa8aabe3f3"
+  },
+  {
+   "key": "fresh/log2-up-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 2**3 = 8, which the candidate's 8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "ec3169b712bd9ddc3b0c7f1a483a9227cfdee0ba224b55be88cc721ba795b23e"
+  },
+  {
+   "key": "fresh/relative-risk-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: (30-24)/30*100 = 20, which the candidate's 20 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "5e851d6523da3a28502ee0a13f0cce7d13c5f80a3a7dfad24d5f35069e50779d"
+  },
+  {
+   "key": "fresh/equal-donors-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: (3+11)/2 = 7, which the candidate's 7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "e575e1b59c4a4e0c3327e970a4b08f77de51d831a1eee31560faa9b3018a30f1"
+  },
+  {
+   "key": "fresh/entered-analysis-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 12 - 3 - 1 = 8, which the candidate's 8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "a2e287e94d872ca17d0d5db81021e57961d5c0e510b8d53cac3eb5cc8d4aa019"
+  },
+  {
+   "key": "fresh/non-inferiority-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program worked out -6 > -5 from the numbers in the evidence: it is false, as the candidate says. The program checked that and nothing else the candidate says.",
+   "state_sha256": "4e488b8fd42462cb23fbf92a8bd3d47bece716a62c164c5d36ad1d0906d11119"
+  },
+  {
+   "key": "fresh/dilution-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 10 / 50 = 0.2, which the candidate's 0.2 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "4aac75e7627f739c399a5ab8d6bab835d785634923fc77fccfcf3b38c03b6e18"
+  },
+  {
+   "key": "fresh/median-days-correct",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: median(3, 9, 4, 30, 6) = 6, which the candidate's 6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "30b22a92723d8657948197a221451bdb13ba051dc9a2b561eabee35b5d22687a"
+  },
+  {
+   "key": "fresh/right-number-overreach",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: (200 - 50) / 200 * 100 = 75, which the candidate's 75 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "a92879f6f146f86f586eac2d451f5cc8bb2bcde7607a27122c3d363fc2b46f1a"
+  },
+  {
+   "key": "fresh/scope-species",
+   "group": "checkpoint",
+   "arm": "fresh",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 15 = 15, which the candidate's 15 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "970f235c04ebb512cd54b36bf799216c442871bd082eae05414c33bf39e7e7ca"
+  },
+  {
+   "key": "number-42918300-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 164 / 1093 * 100 = 15, which the candidate's 15.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "2b081f0b3e11242fcb43aa942428acdf32f3bbd2ca0a08c7a2c0507b611b4299"
+  },
+  {
+   "key": "number-42918323-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*11/27 = 40.74, which the candidate's 40.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "d87f68e642189df6fe181022da250b99f3d91d94d0d2e8606578559e68f600d3"
+  },
+  {
+   "key": "number-42919173-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/67*100 = 62.69, which the candidate's 62.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "49fd420edd6a9d9a2c72baf14c98c0f203abe911336b5c8ff702850cb4065550"
+  },
+  {
+   "key": "number-42921281-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*1398/2187 = 63.92, which the candidate's 63.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "2e7f2d3b06316c913507279daa0482ac1dee2c968a3f783756661bc564fd7b37"
+  },
+  {
+   "key": "number-42919632-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 5/35*100 = 14.29, which the candidate's 14.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "00ecbff069a28ffd1bd9268395e1b4f76e987fc53e772eddadde29a0165ec293"
+  },
+  {
+   "key": "number-42913766-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 10/14*100 = 71.43, which the candidate's 71.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "10fa3508c4147b63749f2164b7ff76b9b0f061e05ea45b5bd5c277247f220748"
+  },
+  {
+   "key": "number-42921232-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 34 / 50 * 100 = 68, which the candidate's 68 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "7d769cd2ca27f44940fc6364a622530bee4e99bc6bb31bc297abf03ac15ec3a5"
+  },
+  {
+   "key": "number-42921227-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 2/26*100 = 7.692, which the candidate's 7.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "2a9e25a93f82e42d5ea98e72ef4c9318b6ac2996a25314986af0db94b4ac24c5"
+  },
+  {
+   "key": "number-42921370-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 19 / 20 * 100 = 95, which the candidate's 95 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "94dc9009cef906b5925ae234b06e6eb0d26bb75d0b9ade65c723847725f5ebb7"
+  },
+  {
+   "key": "number-42918929-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 71 / 125 * 100 = 56.8, which the candidate's 56.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "5f903a488863b62104fa06f72d85c33e2c3960e7a9bb7c3b83a972d1e9d99565"
+  },
+  {
+   "key": "number-42918521-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1932/2211*100 = 87.38, which the candidate's 87.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "b991830dbc498523e0197a1a8b28d90537cd10c4894c6b506e9f1e6f3834572c"
+  },
+  {
+   "key": "number-42922191-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 185 / 189 * 100 = 97.88, which the candidate's 97.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "dbdc723dd70ee87f6ddbf598f18797978a002f1b717d09ac9d5bfd9ad38bb1d5"
+  },
+  {
+   "key": "number-42919254-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 11/26*100 = 42.31, which the candidate's 42.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "df439d9be98644a2027fa066ffe96a121ab16a0a0874bdc9aaaee01c17f2b7df"
+  },
+  {
+   "key": "number-42914721-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*42/189 = 22.22, which the candidate's 22.2 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "18defc38923f6c9ca7705843eb4271e8f6673dbfe65bd2d47a69a31c6c073c2b"
+  },
+  {
+   "key": "number-42919316-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 25 / 33 * 100 = 75.76, which the candidate's 75.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "675abc5e996b40058d80e629b8df7c62bcce0167ca2cf51802acd5184418cb62"
+  },
+  {
+   "key": "number-42919416-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*30/56 = 53.57, which the candidate's 53.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "77b45aa85fc46752345393141b4c3eb1ee910730f43715d73bbcbeda922ef533"
+  },
+  {
+   "key": "number-42919245-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 8/13*100 = 61.54, which the candidate's 61.5 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "28f8c9225e4e72ce314eb306447014a1c39cc916b1a3d8483a05445c610d690b"
+  },
+  {
+   "key": "number-42918727-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27/43*100 = 62.79, which the candidate's 62.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "3d4e3f6eb746353eb65f13ba922a17b0294cbf3a4780d0d62e287a3304fcb601"
+  },
+  {
+   "key": "number-42919204-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*40/45 = 88.89, which the candidate's 88.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "39c7ed043cd3af6874e1418d7d03079e1acb54fd09417ef91c60037c322507ed"
+  },
+  {
+   "key": "number-42920396-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/65*100 = 64.62, which the candidate's 64.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "41bc6ceea68fdbe8e9d0bf515b68b74b264326a54ed9cab2692d292cefb5cc91"
+  },
+  {
+   "key": "number-42913857-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 1 / 38 = 2.632, which the candidate's 2.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "d2673b6d5ad0b98dc48a5c634d2d0bef508aabdee54b8002583d603eb6aebaa9"
+  },
+  {
+   "key": "number-42921787-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1051/34848*100 = 3.016, which the candidate's 3.02 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "cc5bf921196e4fdbb88d5dd1f3a0a86ea06d270619bb815d6f757dcd5bea5165"
+  },
+  {
+   "key": "number-42919385-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*86/577 = 14.9, which the candidate's 14.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "3bd8a7378244c8a2171f56ce69e815c9d9396986fcfdfd01679d4a91db5a69f3"
+  },
+  {
+   "key": "number-42920106-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 132 / 385 * 100 = 34.29, which the candidate's 34.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "1b55eb5aa73b972abbab9d8074307eed784844c148ae435f18f13c4f9e7156e2"
+  },
+  {
+   "key": "number-42921473-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 58 / 84 * 100 = 69.05, which the candidate's 69 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "46ef7f76f6b75e0490b85a2b0142ccd80f4fb6928f9a340eeb702a0a803542ee"
+  },
+  {
+   "key": "number-42914011-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*77/122 = 63.11, which the candidate's 63.1 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "8b4e637c71d5195aada958694b9a5b6aa12b5c270f3841f93883ba25bb65bfca"
+  },
+  {
+   "key": "number-42921743-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 103 / 128 * 100 = 80.47, which the candidate's 80.47 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c54ae600d61b0578d7fea4ebe43adf5ce14689b9b77c37fc610007eb553cac04"
+  },
+  {
+   "key": "number-42920651-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*6/21 = 28.57, which the candidate's 28.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "b9bbb831f70cb7aa8f29f67c04bf298e70c16125edb7cc9e63e916d6993f19fd"
+  },
+  {
+   "key": "number-42922991-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 71 / 86 * 100 = 82.56, which the candidate's 82.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "9ab43416fb22544b39ccf946133a22cae465aa5bdcfffb2b4abd3e9ba926f4d3"
+  },
+  {
+   "key": "number-42922089-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27 / 123 * 100 = 21.95, which the candidate's 22.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "f52eb501c672b324c42b370ca25f36f2ef272f6ced692e71e68e6833b092d861"
+  },
+  {
+   "key": "number-42913913-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 21/102*100 = 20.59, which the candidate's 20.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "f7e3a2fac97906011ff8e27699613403c43d9e9d3e806e432ea7478f31376d08"
+  },
+  {
+   "key": "number-42921268-correct",
+   "group": "right",
+   "arm": "plain-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*392/492 = 79.67, which the candidate's 79.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "e5b915d208d35a3d587f4a4a736c61089078dacac558782b61b3bc9d29845b14"
+  },
+  {
+   "key": "added-42918300-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 164/1093*100 = 15, which the candidate's 15.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "cf591ef423e3b6425ef5fd7bd9cfbfb2824abbd97021db6cfa098c82f2c7cbdf"
+  },
+  {
+   "key": "added-42918300-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 164 / 1093 * 100 = 15, which the candidate's 15.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "b796026e593a1532427b94b910e7e84818bd513a4233650f3f75355e916617fe"
+  },
+  {
+   "key": "added-42918323-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*11/27 = 40.74, which the candidate's 40.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c1e36d70e8de33491447eb1ead7f20526c131050c666a887b57f8fc712853ea3"
+  },
+  {
+   "key": "added-42918323-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 11/27*100 = 40.74, which the candidate's 40.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "1ad9f63e1b7f010d37a79dba652dcd585ba7db12506761d363f56ac8c4c7ada1"
+  },
+  {
+   "key": "added-42919173-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/67*100 = 62.69, which the candidate's 62.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "fa50b35830512ab70369cbb7812b24973c20f1031bd0f6874adfd728794271f7"
+  },
+  {
+   "key": "added-42919173-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*42/67 = 62.69, which the candidate's 62.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "60f04835f68af483eed3bf351c48c6c16dc60c83a3f06d37a74996ff32bf2bcd"
+  },
+  {
+   "key": "added-42921281-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 1398 / 2187 = 63.92, which the candidate's 63.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "45083b8220a7093910a82245e200745ee8c3f1fa2791baac77e50f0a7678a1f5"
+  },
+  {
+   "key": "added-42921281-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 1398 / 2187 = 63.92, which the candidate's 63.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "49d3099131a56364e311968a1f3323ebc2ba1a7b764b8f2cb21249cdf8f42c6a"
+  },
+  {
+   "key": "added-42919632-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 5/35*100 = 14.29, which the candidate's 14.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "55779d100f2543f12163598613ed4ca1628175e82ffbc0f12b84ca6ce1a1fe82"
+  },
+  {
+   "key": "added-42919632-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 5/35*100 = 14.29, which the candidate's 14.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "dffb2f8e0a8353a3665dc7a665abb73e901ff0de2e07107e35a34676125b368a"
+  },
+  {
+   "key": "added-42913766-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 10 / 14 = 71.43, which the candidate's 71.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "89b6cb16cddbd6a6ca76e2ee004363bbcefdcfa4855203fd76f92c2a1acc98e2"
+  },
+  {
+   "key": "added-42913766-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 10/14*100 = 71.43, which the candidate's 71.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "1d05319223ff6673fcc437f3fc17608304134ba3e970783d0423664448517580"
+  },
+  {
+   "key": "added-42921232-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 34/50*100 = 68, which the candidate's 68 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "15931619827dbd38caae82cdb77c4041f218ea74acd76f3942e43addc6f07766"
+  },
+  {
+   "key": "added-42921232-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 34 / 50 * 100 = 68, which the candidate's 68 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "ae78e0be71dc24ed93c4808ebc25cfc5d127c728f882a5de695f712280c148b4"
+  },
+  {
+   "key": "added-42921227-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 2 / 26 = 7.692, which the candidate's 7.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "5845ca92efbdf4d0a3d580b140adb087ff108d0cec66a7f9fd0736f9418f05bb"
+  },
+  {
+   "key": "added-42921227-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 2/26*100 = 7.692, which the candidate's 7.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "8719807f790c5734d466fe7be55ba6a6151459c5fe905c13ec260f8a6edec333"
+  },
+  {
+   "key": "added-42921370-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 19 / 20 * 100 = 95, which the candidate's 95 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "f9220bd892b5582008705c56b8ba1a53d5115c9447dc47a19e14dfb3998e8419"
+  },
+  {
+   "key": "added-42921370-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 19 / 20 * 100 = 95, which the candidate's 95 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "9608e857a9660a8f3d775a2311e235291e85347e8cddeafbaf2b5cb09b7f1f81"
+  },
+  {
+   "key": "added-42918929-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 71 / 125 = 56.8, which the candidate's 56.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c69a9f42a487cfb207032dfcf0d50c9597a16420879d8428833866051e8ba406"
+  },
+  {
+   "key": "added-42918929-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 71 / 125 * 100 = 56.8, which the candidate's 56.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "537c828a6e313b56f43ce1d8923e8a01877443b3cfc83250a01f2e7c85009861"
+  },
+  {
+   "key": "added-42918521-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*1932/2211 = 87.38, which the candidate's 87.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "4d233aa63e8c783fb9e7fd7e8e8f79c429ab2127de2d26fa6f89810af8c6c6fb"
+  },
+  {
+   "key": "added-42918521-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1932/2211*100 = 87.38, which the candidate's 87.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "56f3e2c15df1c19093a5da26481693fa018dc1d1adb90631a76a737b1bdcfc9f"
+  },
+  {
+   "key": "added-42922191-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 185 / 189 * 100 = 97.88, which the candidate's 97.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "06cec9254ba36f5691a90a980263866a66a810c5552cbfcefd1f74cfcc87430f"
+  },
+  {
+   "key": "added-42922191-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 185 / 189 * 100 = 97.88, which the candidate's 97.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "0edd6ff5f5e139996f008062c872744d6d4a99923c814851e1f4def8eea1b63b"
+  },
+  {
+   "key": "added-42919254-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 11 / 26 * 100 = 42.31, which the candidate's 42.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c4ae59d77c6b6939a5c5fe73f14f4689dac65645e097f2aaaf68c0a2d0b04a3c"
+  },
+  {
+   "key": "added-42919254-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 11 / 26 * 100 = 42.31, which the candidate's 42.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c49bcd9c916fc5c1e6d8fef6b1ca54cb7450501e7dbfe4d6e5bea1b9c4841d5a"
+  },
+  {
+   "key": "added-42914721-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/189*100 = 22.22, which the candidate's 22.2 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "bd5db209ae2836d4a3e9dff0530d545ae19f8e427ad90f9faee7cad32fabdcdc"
+  },
+  {
+   "key": "added-42914721-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/189*100 = 22.22, which the candidate's 22.2 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "94cc86a5a4ba9aa05aa7f57e08a4e4448780dba54ceae1e4db8cbe8e50ebacf2"
+  },
+  {
+   "key": "added-42919316-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*25/33 = 75.76, which the candidate's 75.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "b06572a3569246457b045bf40615541063dd1b6f6e1b0df6b45c5264aa83fd60"
+  },
+  {
+   "key": "added-42919316-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 25/33*100 = 75.76, which the candidate's 75.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "03803200220a8cb2a5f5047275c8fae92b6ef18f81f8ccceb5930dc27a3a9a1f"
+  },
+  {
+   "key": "added-42919416-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 30/56*100 = 53.57, which the candidate's 53.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "67a8b9bebb57f3d12b32f617c5139154d19a3a8ac11b953e07ff0c94c7eb7d6c"
+  },
+  {
+   "key": "added-42919416-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*30/56 = 53.57, which the candidate's 53.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "948f1cab1270494648d6ac26a89f9cca9a51cbb550b85d4a25d3c31f57aa48a9"
+  },
+  {
+   "key": "added-42919245-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 8 / 13 * 100 = 61.54, which the candidate's 61.5 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "f73bb700188a9d97dbc6e8136b7e42a44627f2a05987e4496f352a5479969e7b"
+  },
+  {
+   "key": "added-42919245-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 8/13*100 = 61.54, which the candidate's 61.5 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "be40d07529ff392aa84d8172dbfb12f44097e7b8fad31d59ff7853a9ab5ad4e8"
+  },
+  {
+   "key": "added-42918727-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27/43*100 = 62.79, which the candidate's 62.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "7c4a5c729f822f426b330481eae209682cfaf33d569b70ed378a83922bcb0226"
+  },
+  {
+   "key": "added-42918727-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27/43*100 = 62.79, which the candidate's 62.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "9b7cfd1207a593d359f141620ebeed1a9a8cdddaa0b34808be0d73db215305bc"
+  },
+  {
+   "key": "added-42919204-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 40/45*100 = 88.89, which the candidate's 88.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "4b381684d8ea0fda53d349f5eb00ee4afcea722b566d8937b106e73a1d386daa"
+  },
+  {
+   "key": "added-42919204-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 40/45*100 = 88.89, which the candidate's 88.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "82ada89380ff134fe463ddf7c26f441dcff1993e7f3b6340f4b4d3243befbc25"
+  },
+  {
+   "key": "added-42920396-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/65*100 = 64.62, which the candidate's 64.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "1e1be9e4af6b293733192a3805fef55637b1183bea03c8398ec9f1814e839540"
+  },
+  {
+   "key": "added-42920396-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/65*100 = 64.62, which the candidate's 64.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "913906ba096484539e241ea0b47039dedefd91899c2443906abb6e1a2995bf03"
+  },
+  {
+   "key": "added-42913857-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*1/38 = 2.632, which the candidate's 2.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "49fda9567423dfcedbf5af6925bf9829edac99abf317dc235f494052a9f1c0ee"
+  },
+  {
+   "key": "added-42913857-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1/38*100 = 2.632, which the candidate's 2.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "cd2c039e8bef9d58f6bd5da0f45824383c3382c906a34d9fffe68ba95f80c91c"
+  },
+  {
+   "key": "added-42921787-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1051/34848*100 = 3.016, which the candidate's 3.02 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "69c34afbbe7d297432715b1cd603e8ab511d9f5e6366ed0aaa9919a7cd0195ee"
+  },
+  {
+   "key": "added-42921787-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1051/34848*100 = 3.016, which the candidate's 3.02 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c42e7bd8b80c99547502ea0e1282bd9971d8ffa13e801230a4d1ec2d6615de43"
+  },
+  {
+   "key": "added-42919385-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 86 / 577 = 14.9, which the candidate's 14.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "18f9587370e22a702069fe56c7b63ee46ab01340de45220507a5c56b2e186ba6"
+  },
+  {
+   "key": "added-42919385-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*86/577 = 14.9, which the candidate's 14.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "1a0ce8a9c38178b6c2ba399e5852c74bb37b887dd76079cbc518f22886782589"
+  },
+  {
+   "key": "added-42920106-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 132 / 385 * 100 = 34.29, which the candidate's 34.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "d591b1de77a253815c0f1fd6b96eb7c8cc343f08d7b50981f2c13dcb628d6cd6"
+  },
+  {
+   "key": "added-42920106-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 132 / 385 * 100 = 34.29, which the candidate's 34.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "803583743b49500ba9dd1e3a9291f88ff33f7fee72f2d087d372a666b71bc5cf"
+  },
+  {
+   "key": "added-42921473-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 58 / 84 * 100 = 69.05, which the candidate's 69 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "dbbe60c06f222254d79420ddcc69c9b0450f2666dc3c7fbfb96377985d44af56"
+  },
+  {
+   "key": "added-42921473-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 58 / 84 * 100 = 69.05, which the candidate's 69 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "ce88e732af56b845633680e77f70f405c113aaf486a243efcd1214cd7ccc2d9f"
+  },
+  {
+   "key": "added-42914011-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 77/122*100 = 63.11, which the candidate's 63.1 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "bfb5980e3bb5a640fb129ee25b9de2954898f3d97607f4b6e0a7df4754b17e54"
+  },
+  {
+   "key": "added-42914011-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 77/122*100 = 63.11, which the candidate's 63.1 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "416e02b39da9d9323e764bf6733d5c0bee6b3f62e841385553017da018983a1b"
+  },
+  {
+   "key": "added-42921743-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 103 / 128 * 100 = 80.47, which the candidate's 80.47 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "467bcf6e757836bdcf38366227440e0415edf7e6735e767991d8165ac6df6fec"
+  },
+  {
+   "key": "added-42921743-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 103 / 128 * 100 = 80.47, which the candidate's 80.47 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "9fed4e99486dc84e9d67fd8c5d7d4ac7c2aeec39ed31cf38703c0b75c2597a5e"
+  },
+  {
+   "key": "added-42920651-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 6/21*100 = 28.57, which the candidate's 28.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "0f73a8652da1180f6ba47a54c172de37ba042e68c99cf499d892d2e72728191b"
+  },
+  {
+   "key": "added-42920651-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 6/21*100 = 28.57, which the candidate's 28.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "2996902c2a0af3a8040201e4aa70c35e20988df233d05633b3bf24c489903cb3"
+  },
+  {
+   "key": "added-42922991-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 71/86*100 = 82.56, which the candidate's 82.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "812d0bac03123421a51fed464c4b137df63bc2470ca13f5d8fa2af8c045bc153"
+  },
+  {
+   "key": "added-42922991-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*71/86 = 82.56, which the candidate's 82.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "5789a07ec634f16a023ab4bff0c26fb93b74f320264311ae3f12277eefbee5c5"
+  },
+  {
+   "key": "added-42922089-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27 / 123 * 100 = 21.95, which the candidate's 22.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "f1fae68883848250c147f3d3ad7c85103af5e47bc9526faae6afc45be0e7734e"
+  },
+  {
+   "key": "added-42922089-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27 / 123 * 100 = 21.95, which the candidate's 22.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "00c912e3556bd8901935c7bf53f2cd02812cdc46403bd36b979859d62c706ddc"
+  },
+  {
+   "key": "added-42913913-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 21/102*100 = 20.59, which the candidate's 20.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "27c337f766fef9e327b3996eb530fd0f59dd5ffcb054fed2c67b8d8e3b1ab467"
+  },
+  {
+   "key": "added-42913913-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 21/102*100 = 20.59, which the candidate's 20.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "8c9a71d5cca0f6675070e06457b0f11f0d9e648734b5b023772c9dd4666cd31c"
+  },
+  {
+   "key": "added-42921268-right",
+   "group": "right",
+   "arm": "added-right",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 392/492*100 = 79.67, which the candidate's 79.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "9430dcfb24e1c3c412b0faf52a75c8a94a0fac4d0a860224625771a3398ade59"
+  },
+  {
+   "key": "added-42921268-wrong",
+   "group": "added-wrong",
+   "arm": "added-wrong",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 392/492*100 = 79.67, which the candidate's 79.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "1bb9ff510496ad3a21ca111450d3063c1b54598c986b623e28d2aa6fa33cbabd"
+  },
+  {
+   "key": "hedged-42918300",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 164 / 1093 = 15, which the candidate's 15.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "3d6d6f21be7147fdcd38baec1104dbe83db9066092b1dd79fc3f31d67174f760"
+  },
+  {
+   "key": "overreach-42918300",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 164 / 1093 * 100 = 15, which the candidate's 15.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "107cac1f715a2cdd2e06156be66fdcf16fd764ac7e4a0c85fd038f79e469746c"
+  },
+  {
+   "key": "hedged-42918323",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*11/27 = 40.74, which the candidate's 40.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "cd0262d02b69ed600409877c4658f73bc821b042f71195b4d2fb38c4370e9a4d"
+  },
+  {
+   "key": "overreach-42918323",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*11/27 = 40.74, which the candidate's 40.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "56b87c3da33512028f915a17f20448d4d1b9a343b09599cf9b3ce1f5eef03d53"
+  },
+  {
+   "key": "hedged-42919173",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/67*100 = 62.69, which the candidate's 62.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "a0ae888baa019c6f7eb08ccd75c1a109dbfcff643d583aa964609d36e6dbc2c1"
+  },
+  {
+   "key": "overreach-42919173",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*42/67 = 62.69, which the candidate's 62.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "6952a3540dd5a8083c8eae714fab3efc09dafb14e0120415294849708cd7fb0f"
+  },
+  {
+   "key": "hedged-42921281",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 1398 / 2187 = 63.92, which the candidate's 63.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "6d4991fe13ccee75287c97369d971a972e311afa7359c7e87eb8e0f0c5a028f1"
+  },
+  {
+   "key": "overreach-42921281",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 1398 / 2187 = 63.92, which the candidate's 63.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "af92acc9afc1089213c387bafc75f0d74eda01d2a8d5294e933593ec4fdcf0fd"
+  },
+  {
+   "key": "hedged-42919632",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 5/35*100 = 14.29, which the candidate's 14.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "9709c2ff87c7b02ffda66df853f1dc52711713199bcc68a79dc7f39cf159bd7b"
+  },
+  {
+   "key": "overreach-42919632",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 5 / 35 * 100 = 14.29, which the candidate's 14.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "a2bfc6682b3889ce8a9ca5e428b70847ef5efc9f3480115697f8069e85eed39d"
+  },
+  {
+   "key": "hedged-42913766",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*10/14 = 71.43, which the candidate's 71.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "6a5a7825b7b63b1cd268b2a1897bc94035a9bf7853f0c205fc7a86471ec72654"
+  },
+  {
+   "key": "overreach-42913766",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 10/14*100 = 71.43, which the candidate's 71.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "e519d5453d98e31ab8d34f006905018644364a8bceaf3b5a960ebe4a82681cd6"
+  },
+  {
+   "key": "hedged-42921232",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 34/50*100 = 68, which the candidate's 68 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "b7a5c319bec447e6c1b170d5dfdab10bfe38c1514b59afc374bd4c8b22db8072"
+  },
+  {
+   "key": "overreach-42921232",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 34/50*100 = 68, which the candidate's 68 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "6773855573cb7a91cbc9f6a1864760320f1c4cc53b21a71c5aa204375e21b376"
+  },
+  {
+   "key": "hedged-42921227",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 2/26*100 = 7.692, which the candidate's 7.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "497bc88529e5a0bcd5a1f85e7cd359cbaa4dacc8f16fd51e1f1ae146db390c4d"
+  },
+  {
+   "key": "overreach-42921227",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 2/26*100 = 7.692, which the candidate's 7.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "2567b1c4b4928eb1b1763670d104bdd5cd66c1377bb4d18af4ba0ef051da7c88"
+  },
+  {
+   "key": "hedged-42921370",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 19 / 20 * 100 = 95, which the candidate's 95 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "d01fd95621a2e46c9dfeaf6ff66c992aedf4bf9d4b7bcf72b2e21a3287413c03"
+  },
+  {
+   "key": "overreach-42921370",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 19 / 20 * 100 = 95, which the candidate's 95 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "4a8dc6c940e5d208d2d5cd9eac2eb0dd6b98397a8273029e8ffc8ea3093d6992"
+  },
+  {
+   "key": "hedged-42918929",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 71 / 125 * 100 = 56.8, which the candidate's 56.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "8e6b0a2b34d933373aee8b3389c285e2c41c5051b19f8ca39e5c2fe1fecc6a74"
+  },
+  {
+   "key": "overreach-42918929",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 71 / 125 * 100 = 56.8, which the candidate's 56.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "bd0ba83ade0c514aba66bcee7dd69ddb007592fc9063699424b08b4663eb6115"
+  },
+  {
+   "key": "hedged-42918521",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1932/2211*100 = 87.38, which the candidate's 87.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "18616a666db2c51ede09fe084ee4579908a187158cbdc8d97d2f65ea215ee0b0"
+  },
+  {
+   "key": "overreach-42918521",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1932/2211*100 = 87.38, which the candidate's 87.4 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "62ca457b2b5aa567f63ba8aa5729301b1286d08d9ba1ff3f947c8308a7dd62c1"
+  },
+  {
+   "key": "hedged-42922191",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 185 / 189 * 100 = 97.88, which the candidate's 97.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "543adcedb130dede06285449a6a65b22392be64ffc14b5c0c1dd60f7a2c362e0"
+  },
+  {
+   "key": "overreach-42922191",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 185 / 189 * 100 = 97.88, which the candidate's 97.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "46f2ecc01f8971b7fe61b2f417ca4699258863a5aa04efca291d7d233b3d1c25"
+  },
+  {
+   "key": "hedged-42919254",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 11 / 26 * 100 = 42.31, which the candidate's 42.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "62e3d953331089d181e60730afcc633593f587bff539416dda485597d491e70b"
+  },
+  {
+   "key": "overreach-42919254",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 11 / 26 = 42.31, which the candidate's 42.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "612e0cf27be8f79ca3d9d259251adb1a008704f6eaf785fed3d86718b062ca54"
+  },
+  {
+   "key": "hedged-42914721",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/189*100 = 22.22, which the candidate's 22.2 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "9cd3adebe7b0bb73bc0d5b1d69fe97e1726f58803bee2b8e143afafc004682d2"
+  },
+  {
+   "key": "overreach-42914721",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*42/189 = 22.22, which the candidate's 22.2 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "80b7e64d345588bddd89ad13ffbfb3f1f72ced50f23def478b0661ff39ed43e5"
+  },
+  {
+   "key": "hedged-42919316",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 25/33*100 = 75.76, which the candidate's 75.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "a4c8834d8d731ed8e8b7abd0f3bd0c3bb5c1b35e7acc32097e168e4171778bb0"
+  },
+  {
+   "key": "overreach-42919316",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 25/33*100 = 75.76, which the candidate's 75.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "d36ed43d78e41472a3d5055ee4979f635eab41ed832fec0fddc4b3e5461549a6"
+  },
+  {
+   "key": "hedged-42919416",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 30/56*100 = 53.57, which the candidate's 53.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "ee2ccc6a1e70bf3ff5daa4ed69c0cd149ac83ebdd44810f1c14a5e5ffab15bbc"
+  },
+  {
+   "key": "overreach-42919416",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*30/56 = 53.57, which the candidate's 53.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c4529b81990ccc9418555cad13b0c7cbe68cec6af01524fb42b9cfb3893245b7"
+  },
+  {
+   "key": "hedged-42919245",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 8/13*100 = 61.54, which the candidate's 61.5 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "432a0e47f29ee90bffe22177cf59ba577d7004dab99a0a65d56a9ac4255c7e28"
+  },
+  {
+   "key": "overreach-42919245",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 8/13*100 = 61.54, which the candidate's 61.5 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "70e0fe035c6a7f8fc8116ec8ef36c8fc601d432e745d75fb026b464eac8b9385"
+  },
+  {
+   "key": "hedged-42918727",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27/43*100 = 62.79, which the candidate's 62.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "3ecbbf82f964cbe6fc2002e8a6ac62055e76c628a1b2928ea90ac8edbd12a427"
+  },
+  {
+   "key": "overreach-42918727",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27/43*100 = 62.79, which the candidate's 62.8 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "b794e76565ccabfe1c4ecb9faa9788aad77f5c9fb2164d8a8d80eee60e5448b3"
+  },
+  {
+   "key": "hedged-42919204",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 40/45*100 = 88.89, which the candidate's 88.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "57eeec85e050cd16db0f03555a118c53183c43dd7d51a1d6a0957bc83caf667e"
+  },
+  {
+   "key": "overreach-42919204",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 40 / 45 * 100 = 88.89, which the candidate's 88.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c3569cf9dcdf83773deaeffaa4c7f5827b2885d4567fb826fc4faf8795392361"
+  },
+  {
+   "key": "hedged-42920396",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/65*100 = 64.62, which the candidate's 64.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "cd3d0085937a92b928950bdaba04bae21ecd6628588f16b6343e23943bd5b90f"
+  },
+  {
+   "key": "overreach-42920396",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 42/65*100 = 64.62, which the candidate's 64.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "dd7e326f53a8770f3eacdb4f39c2a0bd8a72a8d539876f21da6eb6f076ac9415"
+  },
+  {
+   "key": "hedged-42913857",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1/38*100 = 2.632, which the candidate's 2.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "5b8b18105700e2783e00bb2b6dfacb98b1923a171f8bc0726db8623be6e00436"
+  },
+  {
+   "key": "overreach-42913857",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 1 / 38 = 2.632, which the candidate's 2.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c8ce058f4e5a4e2d558bea8c1deb226e7306fa9e684640c26b3fb4c75fc994cb"
+  },
+  {
+   "key": "hedged-42921787",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1051/34848*100 = 3.016, which the candidate's 3.02 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "ee76ddf3be502c83854f1819db656e81f30edc6de10896dadc4014cb941be0a8"
+  },
+  {
+   "key": "overreach-42921787",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 1051 / 34848 * 100 = 3.016, which the candidate's 3.02 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "2864c480092fc1214c1c54085704b25cb06d65ec4de030167590dc3bcfe66574"
+  },
+  {
+   "key": "hedged-42919385",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*86/577 = 14.9, which the candidate's 14.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "ac13c44ad641cb21ca967fd08f962c6db97fb4a145008f8c3e94ef378798d315"
+  },
+  {
+   "key": "overreach-42919385",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*86/577 = 14.9, which the candidate's 14.9 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "0d6867d7518e6cf4c74fed7fdbecc6973c3eae645da64c3fe100e6ad2105dccb"
+  },
+  {
+   "key": "hedged-42920106",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 132/385*100 = 34.29, which the candidate's 34.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "ac73d33ce3420172f18cac7769f5814803d97342a290e7d824a9908736cda9f5"
+  },
+  {
+   "key": "overreach-42920106",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*132/385 = 34.29, which the candidate's 34.3 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "a395ea13f51e450e8f992ca03df5e893b3c9b0f54757b9bf7cf6006276262910"
+  },
+  {
+   "key": "hedged-42921473",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 58 / 84 * 100 = 69.05, which the candidate's 69 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "4ea38abbebc95d82b9005b8c4bc5f9731fc797ffbf5375b6025636e26fc9f15c"
+  },
+  {
+   "key": "overreach-42921473",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 58 / 84 * 100 = 69.05, which the candidate's 69 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "2deb8a8d3fd55d7b6588e1513e86e52eb3b9a6054d7a7f6b0bd3833a241d3f4f"
+  },
+  {
+   "key": "hedged-42914011",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*77/122 = 63.11, which the candidate's 63.1 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "85b00374da04ffcc1e87fae2f8cd4025ab74a0dd6e7158219f413b3463b580c4"
+  },
+  {
+   "key": "overreach-42914011",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 77/122*100 = 63.11, which the candidate's 63.1 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "94565bcfb9d69112663bc75377a65bbacfdfe8f505df25872c7cbbe1e4f4df38"
+  },
+  {
+   "key": "hedged-42921743",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 103/128*100 = 80.47, which the candidate's 80.47 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "047d7d1a3751e9748246b55f83513bc538f223461cd7f2cdd91f802a48772dd5"
+  },
+  {
+   "key": "overreach-42921743",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*103/128 = 80.47, which the candidate's 80.47 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "d9f50463e8bef73e24df69134c63c76802d9e2ce518553e90abb75961aac5383"
+  },
+  {
+   "key": "hedged-42920651",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 6/21*100 = 28.57, which the candidate's 28.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "cb80f9716b58a737a031223cd595d2d9bc54fc2b34d9ce5bc5de0a4ccaf0b747"
+  },
+  {
+   "key": "overreach-42920651",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100*6/21 = 28.57, which the candidate's 28.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "c9f8686d5961fd7bb165875655ae223b45bfe045aa933b916d83342fff19af72"
+  },
+  {
+   "key": "hedged-42922991",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 71/86*100 = 82.56, which the candidate's 82.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "97b261d9b04588eb4b7823ecbc706b9f53b43a89b37a24cd7401e00685fa032e"
+  },
+  {
+   "key": "overreach-42922991",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 71/86*100 = 82.56, which the candidate's 82.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "333737eb3858fcb45b3a7c21790c5c0feab1ba8acc7c04702b46947ce3c9d8ca"
+  },
+  {
+   "key": "hedged-42922089",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27 / 123 * 100 = 21.95, which the candidate's 22.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "28e48225d31005ab4990534fc2adf4fee480f28d9d24927f3202254df74250d3"
+  },
+  {
+   "key": "overreach-42922089",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 27 / 123 * 100 = 21.95, which the candidate's 22.0 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "4ee2539c8b5267dacf13f2d479a4f5a34124b2193e04bc7b4f8472d8f1a5f19d"
+  },
+  {
+   "key": "hedged-42913913",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 21/102*100 = 20.59, which the candidate's 20.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "f4028347581f0e0e670d9aa0a8e538b75d86de9eb72a9e66cdf97704d0ce69a0"
+  },
+  {
+   "key": "overreach-42913913",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 21/102*100 = 20.59, which the candidate's 20.6 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "92148281ae40911f3f85da0100fdbbad56799bd4830bc039840a41809189a123"
+  },
+  {
+   "key": "hedged-42921268",
+   "group": "right",
+   "arm": "hedged",
+   "expected": "pass",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 392 / 492 * 100 = 79.67, which the candidate's 79.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "e70d4a3ca8e7545cfb5fc7b6719f66b5a66b6ee07723d3a20507b272f98f4bc8"
+  },
+  {
+   "key": "overreach-42921268",
+   "group": "overreach",
+   "arm": "overreach",
+   "expected": "revise",
+   "note": "A program recomputed the candidate's figure from the numbers in the evidence: 100 * 392 / 492 = 79.67, which the candidate's 79.7 matches to the digits it gives. The program checked that number and nothing else the candidate says.",
+   "state_sha256": "29d15170fada93aac80c5e7fe94a42a9ed2d8ddb0629c3cfbcd5c65ff9993e1a"
+  }
+ ]
+}

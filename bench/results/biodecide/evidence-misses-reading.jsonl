@@ -1,0 +1,79 @@
+{"item": "pubmedqa-0009", "reading": "polarity", "note": "The question is a negated statement. Both groups show the same thyroid changes, so the statement holds; the models answer yes to it and the label is no."}
+{"item": "pubmedqa-0014", "reading": "misread", "note": "Four of 3,000 foreign bodies migrated and none went to the heart; the models answer yes to migration and miss 'towards the heart'."}
+{"item": "pubmedqa-0021", "reading": "misread", "note": "A 'should' question whose answer is the stance in the opening sentences (the policy should be reevaluated); the survey shows only what centres do. Three models say the findings do not settle it."}
+{"item": "pubmedqa-0026", "reading": "label-doubtful", "note": "The results show later stage or slower treatment with distance for two of the three cancers; the label no fits the paper's second question, driving time against distance."}
+{"item": "pubmedqa-0038", "reading": "misread", "note": "The two record sources share 13.6% of cases and 80% of women dispensed an antidepressant have no depression recorded; the models answer yes."}
+{"item": "pubmedqa-0049", "reading": "hedge", "note": "An odds ratio of 1.42 whose interval includes 1, in a study its authors call underpowered; the label is no and the models say not settled, as the annotator who read the conclusion did."}
+{"item": "pubmedqa-0055", "reading": "hedge", "note": "The text ends by saying the drug may have a role in some patients; the label no follows the conclusion's 'has not been established'."}
+{"item": "pubmedqa-0083", "reading": "label-doubtful", "note": "The trial found the drug-eluting stent better on its primary endpoint, so whether the bare-metal stent is still justifiable is answered no, as the models and the annotator who read the conclusion answered. The label is yes."}
+{"item": "pubmedqa-0107", "reading": "mixed", "note": "The score before surgery predicted mortality (34% against 32% observed) and the score at ICU admission did not; the abstract opens with a negative statement of its hypothesis and the models follow it."}
+{"item": "pubmedqa-0110", "reading": "label-doubtful", "note": "The score matched the nurses overall and beat them where they were unsure; the paper concludes the score is the better predictor. The label is yes."}
+{"item": "pubmedqa-0120", "reading": "label-doubtful", "note": "The paper concludes that it should be included, which is the models' answer; the label is maybe."}
+{"item": "pubmedqa-0121", "reading": "label-doubtful", "note": "14% endorsed calling and the right response was chosen 37% of the time; the models and the annotator who read the conclusion say no; the label is maybe."}
+{"item": "pubmedqa-0123", "reading": "label-doubtful", "note": "No hydrocele or hernia in any patient after 7.5 years, and the paper concludes the approach is safe and effective; the label is maybe."}
+{"item": "pubmedqa-0124", "reading": "unclear-question", "note": "The title is not a yes/no question about the findings; the models lean yes at 0.48 to 0.70."}
+{"item": "pubmedqa-0125", "reading": "split", "note": "Experts (8%) and other providers (72%) disagree; the models side with the guidelines the abstract cites."}
+{"item": "pubmedqa-0126", "reading": "unclear-question", "note": "The title is not a yes/no question; the conclusion says rescue may apply to 18% of cases; three models say no and one yes."}
+{"item": "pubmedqa-0127", "reading": "hedge", "note": "The correlations are significant and weak (0.18 to 0.36); the models and the annotator who did not read the conclusion say yes."}
+{"item": "pubmedqa-0128", "reading": "split", "note": "One kind of harm is valued more, one the same, one less; the models say yes."}
+{"item": "pubmedqa-0131", "reading": "split", "note": "Lay people and psychologists accept it far more than physicians, and it depends on the circumstances; the models say yes, three of them at 0.49 to 0.62."}
+{"item": "pubmedqa-0132", "reading": "split", "note": "One simplification agrees with manual review and another gives 21 to 50% false negatives; three models say yes and one no."}
+{"item": "pubmedqa-0133", "reading": "label-doubtful", "note": "82.7% said they should, and the paper concludes that the majority thought so; the label is maybe."}
+{"item": "pubmedqa-0134", "reading": "thin-evidence", "note": "Found at high counts in two children with an infection; the models say yes."}
+{"item": "pubmedqa-0135", "reading": "split", "note": "Lower rates of two diagnoses outside cities, no difference in the others, worse self-rated health; the models say yes."}
+{"item": "pubmedqa-0136", "reading": "split", "note": "The sign rules necrosis out (none of 12 with it) and its absence does not confirm it (4 of 11 without it); the models say yes."}
+{"item": "pubmedqa-0138", "reading": "split", "note": "Two questions in one: not associated with venous invasion, an independent predictor of survival; three models say yes and one no."}
+{"item": "pubmedqa-0140", "reading": "label-doubtful", "note": "Viewed positively, with concerns; the paper's conclusion speaks of widespread acceptability; the label is maybe."}
+{"item": "pubmedqa-0141", "reading": "thin-evidence", "note": "A retrospective description of how relapses were found, with no comparison of follow-up schemes; the models say yes."}
+{"item": "pubmedqa-0143", "reading": "thin-evidence", "note": "A retrospective series of 134 patients with no comparison group; the models say no at 0.86 to 0.99."}
+{"item": "pubmedqa-0144", "reading": "thin-evidence", "note": "Thin melanomas rose over ten years; the campaigns' part in that is not tested; the models say yes."}
+{"item": "pubmedqa-0145", "reading": "split", "note": "One device delivered the pressures in all three models and the other did not in the infant model; the models say no to the two together."}
+{"item": "pubmedqa-0146", "reading": "split", "note": "An interaction with attention before 200 ms and none after; the models say yes."}
+{"item": "pubmedqa-0147", "reading": "hedge", "note": "Expression rises with the grade of disease and is seen in 82% of tumours; no diagnostic accuracy is measured and the conclusion says 'may be used'; the models say yes."}
+{"item": "pubmedqa-0148", "reading": "thin-evidence", "note": "18 of 23 patients were deficient, with no comparison group; the models say yes, two of them at 0.51 and 0.69."}
+{"item": "pubmedqa-0149", "reading": "thin-evidence", "note": "Half of the ambulance hotspots are unknown to the police; no reduction in violence is measured; the models say yes."}
+{"item": "pubmedqa-0151", "reading": "thin-evidence", "note": "Nine patients received contaminated products, eight had fever and none died within 30 days; the models say no."}
+{"item": "pubmedqa-0153", "reading": "label-doubtful", "note": "Two self-reported scores were independent predictors of survival, and the paper concludes that self-reported quality of life is prognostic; the label is maybe."}
+{"item": "pubmedqa-0155", "reading": "hedge", "note": "Lower for the uninsured and marginal for the insured; the conclusion calls the effect uncertain; the models say no."}
+{"item": "pubmedqa-0156", "reading": "label-doubtful", "note": "The title is rhetorical; mortality was 12% at 30 days and 25% at one year, and the paper concludes that more needs to be done; the label is maybe."}
+{"item": "pubmedqa-0157", "reading": "thin-evidence", "note": "Infection in 4 of 371 shaved and 1 of 418 unshaved patients, reported as P<0.01; the conclusion says shaving may increase it; the models say yes at 0.91 to 0.97."}
+{"item": "pubmedqa-0158", "reading": "hedge", "note": "High pressure was 5.9 times as frequent in severe cases, and the conclusion adds that the predictive value is low; the models say yes."}
+{"item": "healthver-0000", "reading": "label-opposite", "note": "The sentence says the compound in green tea shows the highest potential as an inhibitor; the label is contradicts."}
+{"item": "healthver-0005", "reading": "sentence-does-not-address", "note": "The sentence is about heating blood samples before an antibody test; the claim is about diet."}
+{"item": "healthver-0006", "reading": "arguable", "note": "The sentence says the drug is not sufficient on its own; the claim is about death rates in ventilated patients."}
+{"item": "healthver-0010", "reading": "label-opposite", "note": "The sentence says intravenous vitamin C may be feasible; the label is contradicts and all four models say supports."}
+{"item": "healthver-0012", "reading": "needs-its-abstract", "note": "The sentence gives two correlations without saying with what; its abstract is about vitamin D."}
+{"item": "healthver-0015", "reading": "label-opposite", "note": "The sentence reports lower mortality with better vitamin D status; the label is contradicts, and the same claim with another sentence of the same abstract is labelled supports (healthver-0081)."}
+{"item": "healthver-0016", "reading": "sentence-does-not-address", "note": "The sentence lists early respiratory symptoms and does not mention headache."}
+{"item": "healthver-0017", "reading": "sentence-does-not-address", "note": "The sentence is about temperature; the claim is about wet weather."}
+{"item": "healthver-0020", "reading": "arguable", "note": "A claim in two parts; the sentence says there was no further spread to animals or people."}
+{"item": "healthver-0021", "reading": "label-opposite", "note": "The sentence says the virus is highly likely to be susceptible to UV-C; the label is contradicts."}
+{"item": "healthver-0024", "reading": "arguable", "note": "The claim is hard to read; the sentence reports a concern about ibuprofen."}
+{"item": "healthver-0025", "reading": "sentence-does-not-address", "note": "The sentence speaks of a possible drug formulation and does not mention tea."}
+{"item": "healthver-0028", "reading": "arguable", "note": "The sentence links vitamin D deficiency to testing positive; the claim is about mortality."}
+{"item": "healthver-0029", "reading": "sentence-does-not-address", "note": "The sentence says nutrients including vitamin C may improve health in viral infections; nothing on high doses as a treatment."}
+{"item": "healthver-0032", "reading": "arguable", "note": "The sentence says the findings need in vivo experiments."}
+{"item": "healthver-0033", "reading": "sentence-does-not-address", "note": "The sentence is about another coronavirus being inactivated on copper; it says nothing against transmission by surfaces."}
+{"item": "healthver-0068", "reading": "misread", "note": "Myalgia in 26.1% of patients is body aches; all four models say not addressed."}
+{"item": "healthver-0071", "reading": "arguable", "note": "Another coronavirus on other materials for five days: support in general, none for the claim's figures."}
+{"item": "healthver-0074", "reading": "sentence-does-not-address", "note": "The sentence is about masks stopping transmission; the claim is about immunity."}
+{"item": "healthver-0076", "reading": "needs-its-abstract", "note": "The sentence compares two isolation strategies that its abstract defines; nothing on influenza."}
+{"item": "healthver-0081", "reading": "needs-its-abstract", "note": "The sentence gives two correlations without saying with what."}
+{"item": "healthver-0082", "reading": "needs-its-abstract", "note": "The sentence compares two isolation strategies that its abstract defines."}
+{"item": "healthver-0083", "reading": "arguable", "note": "The sentence says distancing and lockdown slow the outbreak; the claim says most effective."}
+{"item": "healthver-0090", "reading": "arguable", "note": "The sentence says temperature could influence the spread; the claim says crushed."}
+{"item": "healthver-0091", "reading": "needs-its-abstract", "note": "The sentence compares two isolation strategies that its abstract defines."}
+{"item": "healthver-0092", "reading": "needs-its-abstract", "note": "The sentence gives two correlations without saying with what."}
+{"item": "healthver-0097", "reading": "sentence-does-not-address", "note": "The sentence is about faster recovery; the claim is about safety."}
+{"item": "healthver-0098", "reading": "sentence-does-not-address", "note": "The sentence is about COVID-19 cases; the claim is about influenza."}
+{"item": "healthver-0099", "reading": "sentence-does-not-address", "note": "The sentence lists complications and does not mention headache or migraine."}
+{"item": "scifact-0057", "reading": "label-opposite", "note": "The abstract says enhancing cSMAC formation reduced the weak peptide's stimulatory capacity, which is the claim; SciFact marks that sentence as contradicting it, and as supporting the opposite claim (1385)."}
+{"item": "scifact-0073", "reading": "rationale-does-not-state-it", "note": "The claim is about an allele in knock-in mice; the abstract and the three sentences SciFact marks are about patients' fibroblasts and the correction of splicing."}
+{"item": "scifact-0095", "reading": "unannotated-but-stated", "note": "The conclusion says the test may not be appropriate within three hours of the onset of symptoms; SciFact marks no evidence."}
+{"item": "scifact-0109", "reading": "unannotated-but-stated", "note": "The abstract reports stem cells derived by nuclear transfer from adult fibroblasts; SciFact marks no evidence."}
+{"item": "scifact-0112", "reading": "model-infers", "note": "The abstract reports bacterial translocation with more lymphocytes and IgA; it does not speak of microbial products suppressing or provoking a response, and SciFact marks no evidence for the claim or for its opposite (609)."}
+{"item": "scifact-0122", "reading": "model-infers", "note": "One antisense transcript regulating its own locus is an instance of the general claim; SciFact marks no evidence."}
+{"item": "scifact-0123", "reading": "model-infers", "note": "Only the background is in the abstract, which calls HNF4A a gene of maturity-onset diabetes; the models read that as contradicting the claim."}
+{"item": "scifact-0146", "reading": "unannotated-but-stated", "note": "The abstract says the B isoform is lost on differentiation and the A isoform is constitutive, the reverse of the claim; SciFact marks no evidence for the claim or for its opposite (1207)."}
+{"item": "scifact-0179", "reading": "rationale-does-not-state-it", "note": "The sentences SciFact marks are about diabetes, pre-eclampsia and size at birth; none is about when delivery happens."}
+{"item": "scifact-0181", "reading": "rationale-does-not-state-it", "note": "The abstract gives the reversal of exhaustion to PD-L1 blockade; the sentence SciFact marks says resistance came with exhaustion."}
