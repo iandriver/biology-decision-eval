@@ -4,10 +4,14 @@ model gets on the same questions.
 
     python bench/biodecide/bd_split.py keep                                      # answers kept at a confidence, per model and family
     python bench/biodecide/bd_split.py sample --out bench/.work/biodecide/half   # the half a frontier model is asked
-    python bench/biodecide/bd_ask.py run --model <chat model> --backend chat --reasoning '{"enabled":false}' --max-tokens 20 \\
-        --work bench/.work/biodecide/half --out bench/results/biodecide/frontier/<model>.jsonl --budget-usd <cap>
-    python bench/biodecide/bd_split.py swap --frontier bench/results/biodecide/frontier/<model>.jsonl
+    python bench/biodecide/bd_ask.py run --model anthropic/claude-sonnet-5.5 --backend chat --reasoning '{"effort":"low"}' --max-tokens 1500 \\
+        --work bench/.work/biodecide/half --out bench/results/biodecide/frontier/anthropic-claude-sonnet-5.5.jsonl --budget-usd 0.75
+    python bench/biodecide/bd_split.py swap --frontier bench/results/biodecide/frontier/anthropic-claude-sonnet-5.5.jsonl
     python bench/biodecide/bd_split.py pair --a <rows> --b <rows>                # two models, or one at two settings, on the same questions
+
+The `run` line is the one the recorded Sonnet answers came from. OpenRouter lists reasoning as mandatory for Claude Sonnet 5.5
+and Claude Opus 5.5 and refused Sonnet when asked with `{"enabled":false}`, so `low` is the least effort either takes.
+`--max-tokens` has to cover the reasoning as well as the answer: the longest recorded reply is 654 tokens.
 
 `keep`, `swap` and `pair` read recorded answers and cost nothing. `sample` writes questions with their text, so it needs the built
 set. The half is fixed by the ids alone, before any frontier model is asked: in each source, the questions whose id has the
