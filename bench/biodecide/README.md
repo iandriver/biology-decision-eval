@@ -54,6 +54,24 @@ The runner sends no header naming this repository. Rows under `bench/results/bio
 probabilities, never source text; the items themselves stay in the git-ignored work folder, because the abstracts and
 trial records are other people's text.
 
+## Against a larger chat model
+
+    python3 bench/biodecide/bd_split.py keep                                      # answers kept at a confidence: no model asked
+    python3 bench/biodecide/bd_split.py sample --out bench/.work/biodecide/half   # half of each source, in a fixed random order
+    python3 bench/biodecide/bd_ask.py run --model anthropic/claude-sonnet-5.5 --backend chat --reasoning '{"effort":"low"}' \
+        --max-tokens 1500 --work bench/.work/biodecide/half --budget-usd 0.75 \
+        --out bench/results/biodecide/frontier/anthropic-claude-sonnet-5.5.jsonl
+    python3 bench/biodecide/bd_split.py swap --frontier bench/results/biodecide/frontier/anthropic-claude-sonnet-5.5.jsonl
+    python3 bench/biodecide/bd_split.py pair --a <rows> --b <rows>                # two files of answers, on the questions both hold
+
+`bd_split.py` asks what a decision model can take off a larger chat model. `keep` counts the answers a model gives at a
+confidence or above and how many of those are right. `sample` draws half of each source by the SHA-256 of the ids and
+writes it in that order, so a run that a spending cap stops has asked a random part of the half. `swap` sets the chat
+model's answers beside a decision model's on the questions both answered, split at the confidence, with what each
+split costs. `pair` compares two files of answers with an exact sign test. The script's docstring holds the reading,
+written before the first request. The rows are in `bench/results/biodecide/frontier/`, and `report` leaves them out of
+its table because it reads only the files directly in the results folder.
+
 ## Building a better one
 
 Three scripts ask whether a better decision model for these questions can be built, in rising order of cost.

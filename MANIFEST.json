@@ -1,6 +1,6 @@
 {
  "made_by": "bd_release",
- "commit": "272f1d597e9e7dd57f06c08c8671ae853c466909",
+ "commit": "738931eb4d94341621c0c60d1e458fe0c58dd86e",
  "files": [
   {
    "path": ".gitignore",
@@ -22,14 +22,14 @@
   },
   {
    "path": "README.md",
-   "bytes": 9404,
-   "sha256": "4ded7656256261ea2e4f9c73549323cd3a1939cfa44328daf59b1c004019dc60",
+   "bytes": 11610,
+   "sha256": "71b6720ee3f7b7532da5c2fcf6a199238b5c56c5c24da7d52d5170b4b821858f",
    "from": "bench/biodecide/release/, with the scores as the folder's scorer prints them"
   },
   {
    "path": "bench/biodecide/README.md",
-   "bytes": 18743,
-   "sha256": "18a9837fdc0a798c27a779a7e2c15d688761d0d45acf9bb8526a8be227e2da5c",
+   "bytes": 20358,
+   "sha256": "b3e816e3e7749ec74b24b25ffdef40bc0b1c0bbda886799abad245a0e6445bfb",
    "from": "the working tree, as committed"
   },
   {
@@ -159,6 +159,12 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/biodecide/bd_split.py",
+   "bytes": 14833,
+   "sha256": "afe35ded1f85b174dbbb20272c6ac9368c1f8f236134642b61738a91ee2de053",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/biodecide/bd_told.py",
    "bytes": 14488,
    "sha256": "56afd5eac43e2428b1f11fadba68b2dc9a7b52433d4adfda89f0b89ad991ae3c",
@@ -246,6 +252,24 @@
    "path": "bench/results/biodecide/extract/frozen-fresh.json",
    "bytes": 10149,
    "sha256": "4af450166b9cdf49a7971161a66ad7d26339ffca2ac06df6db3be98286e93320",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/frontier/anthropic-claude-opus-5.5.jsonl",
+   "bytes": 27131,
+   "sha256": "81452cc4deab5c7a999f4c6739441c8b3674e3d688e24e8c7c4499eff8937fa2",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/frontier/anthropic-claude-sonnet-5.5-high.jsonl",
+   "bytes": 28593,
+   "sha256": "aff9dee88608d9de213e6797b2455ec6f105235bdb8848f8f682dae0b4ef6931",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/frontier/anthropic-claude-sonnet-5.5.jsonl",
+   "bytes": 142361,
+   "sha256": "56f748de98b4a1322cd057113b3b40eed79efcc856a16790acedf1e89814de5c",
    "from": "the working tree, as committed"
   },
   {

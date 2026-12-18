@@ -1,7 +1,8 @@
 # A biology decision eval
 
 2,404 questions of the kind a biologist's agent has to decide on, each with an answer that did not come from a
-model, and the answers ten models gave to them in November and December 2026.
+model, and the answers ten models gave to them in November and December 2026. Two larger chat models answered part
+of the set in December.
 
 A decision model takes a state and a typed question (yes or no, or one of a list) and returns a probability for
 every answer, with no generated text. This eval asks what the existing ones can already decide in biology. It is an
@@ -58,7 +59,8 @@ with `--keep-changed`. `rebuild.py --help` says how to use files you already hav
 probability it gave every answer, its pick, the cost and the time. No line holds any of a question's text. The
 models: Liquid d1-ultra, Gemini Decision 1, Baseten Mammoth-1, Perplexity's pplx-decider v1.3 and flash v1.2,
 Typesafe Jev 1.13 and 1.14, and a chat model (DeepSeek V4 Flash) for comparison. `local/` holds the two open-weight
-Strands Decider models (12B and E4B).
+Strands Decider models (12B and E4B). `frontier/` holds two larger chat models on part of the set; a section below
+describes them.
 
 Correct, percent, by family, with the number of questions in the header:
 
@@ -81,6 +83,34 @@ Correct, percent, by family, with the number of questions in the header:
 prints that table for the eight hosted models, with calibration, the probes and a breakdown by source. It needs
 nothing fetched: it reads `bench/biodecide/items-index.jsonl`, which lists every question without its text. Add
 `--results bench/results/biodecide/local` for the two open ones.
+
+### Two larger chat models, on part of the set
+
+`bench/results/biodecide/frontier/` holds the answers of Claude Sonnet 5.5 and Claude Opus 5.5, asked on 2026-12-18
+through OpenRouter with the prompt the other chat model was given. The questions are a random part of the set: half
+of each source, ordered by the SHA-256 of each id. Each run answered the first questions of that order until a
+spending cap or the account's credit stopped it, so the 100 and the 91 below are the first of the 491.
+
+| model | reasoning | questions | right | d1-ultra right on the same | cost a question |
+|---|---|---|---|---|---|
+| Claude Sonnet 5.5 | low | 491 | 383 (78.0%) | 386 (78.6%) | $0.0015 |
+| Claude Sonnet 5.5 | high | 100 | 74 | 81 | $0.0019 |
+| Claude Opus 5.5 | high | 91 | 73 | 73 | $0.0044 |
+
+d1-ultra cost $0.00001 a question. OpenRouter lists reasoning as mandatory for both models, so `low` is the least
+that could be asked. On 91 questions a difference of eight points either way stays open. A line with an `error` is
+a request the provider refused; it is kept and not counted.
+
+    python3 bench/biodecide/bd_split.py keep
+    python3 bench/biodecide/bd_split.py swap --frontier bench/results/biodecide/frontier/anthropic-claude-sonnet-5.5.jsonl
+    python3 bench/biodecide/bd_split.py pair --a bench/results/biodecide/liquid-d1-ultra.jsonl --b bench/results/biodecide/frontier/anthropic-claude-opus-5.5.jsonl
+
+`keep` prints how many answers each decision model gives at a confidence or above and how many of those are right:
+d1-ultra gives 47.5% of its answers at 0.9 or more and is right on 95.0% of them. `swap` sets a chat model beside a
+decision model on the questions both answered, split at that confidence. On d1-ultra's 243 answers at 0.9 or more
+Sonnet was right on 221 and d1-ultra on 224, and on the other 248 each was right on 162. `pair` compares any two
+files of answers. None of the three needs anything fetched. `bd_ask.py report` leaves these files out of its table,
+because it reads only the files directly in the results folder.
 
 `bench/biodecide/README.md` describes every script: the builder, the runner, the checks a program can make in
 front of a model, and two small demonstrations of that arrangement inside an agent's loop.
