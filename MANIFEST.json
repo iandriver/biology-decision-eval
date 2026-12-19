@@ -1,6 +1,6 @@
 {
  "made_by": "bd_release",
- "commit": "33de20f014b01b014be2d708cd72f3280b6267a4",
+ "commit": "71469373994006b3a8cbc69c6c2628fa69980682",
  "files": [
   {
    "path": ".gitignore",
@@ -22,8 +22,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 11610,
-   "sha256": "71b6720ee3f7b7532da5c2fcf6a199238b5c56c5c24da7d52d5170b4b821858f",
+   "bytes": 12760,
+   "sha256": "b66f3ba43a8169d5077e073591de18f702b2c990a5e2b55c9a22ef387d7ef429",
    "from": "bench/biodecide/release/, with the scores as the folder's scorer prints them"
   },
   {
@@ -94,8 +94,8 @@
   },
   {
    "path": "bench/biodecide/bd_ask.py",
-   "bytes": 35666,
-   "sha256": "bc4f01cb7d4f39c45a3ac332296d92ca5c529ccdcf3f3cf1b1639474bb1f346c",
+   "bytes": 35920,
+   "sha256": "a75919be0ddedad80e24137a60d72301348335393bbcb19229385cac6507ee27",
    "from": "the working tree, as committed"
   },
   {
@@ -195,6 +195,12 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/results/biodecide/baseten-bison-1.jsonl",
+   "bytes": 1278468,
+   "sha256": "1ebf7c260600cb8091cf8f697c7e6051c4bf7a531a7903669baa816f66892fab",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/results/biodecide/baseten-mammoth-1.jsonl",
    "bytes": 907256,
    "sha256": "0cd6c52a7f6f3cf0e49808a305169b92fa90adf0d00c91acc317426827812bc2",
@@ -279,6 +285,12 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/results/biodecide/google-gemini-decision-2.jsonl",
+   "bytes": 1341212,
+   "sha256": "54e114be864eef8a8f357925747417a0e7c50e5fc1dcfecec068f944f9d7b5df",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/results/biodecide/links/decide-google-gemini-decision-1.jsonl",
    "bytes": 8409,
    "sha256": "7711c413342cd06b1d99264bbcf5e3a9afdff5e68bc8f777f37398e2986f7351",
@@ -327,6 +339,12 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/results/biodecide/liquid-d1.3-ultra.jsonl",
+   "bytes": 1294562,
+   "sha256": "6d1df554c8172f0c13fc461d51549919406b8f303c39ac0ca0d668311e8e347d",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/results/biodecide/local/StrandsAgents-strands-decider-12B-gemma4-v2-2611.jsonl",
    "bytes": 1232127,
    "sha256": "b2a5373f13c652d9204aa332fd76bf17287c41dc823bb83c97b0eb8709d9a536",
@@ -360,6 +378,24 @@
    "path": "bench/results/biodecide/local/papers-second-decide-StrandsAgents-strands-decider-E4B-gemma4-v2-2611.jsonl",
    "bytes": 29082,
    "sha256": "b84b84e351f9177a8ca5046b75b69ab780a5dfa66b761bba8d720c81bf60d924",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/nace-ai-drex-max-v2.jsonl",
+   "bytes": 1307854,
+   "sha256": "39dbb633b99c2fc4ea5acf6baa4999a5dc95aa51ea4be1f13c43343651a776d6",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/nvidia-nemotron-3.5-decision-8b.jsonl",
+   "bytes": 1397684,
+   "sha256": "99abe8d47d74302ba9eb433ba0989a2490f713cc84aabb30343cb910a8fea2a5",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/openai-gpt-6-luna-decisions.jsonl",
+   "bytes": 1159515,
+   "sha256": "44f89f7571676f288f8089a0af9fd01aa003fffd57207d1a494a27a4d9c05985",
    "from": "the working tree, as committed"
   },
   {
@@ -576,6 +612,12 @@
    "path": "bench/results/biodecide/typesafe-jev-1.14.jsonl",
    "bytes": 787580,
    "sha256": "f47cf5a829637a343a6ce7486581f75619ad31137dfc275334a4b3c81b5a0082",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/typesafe-jev-1.16.jsonl",
+   "bytes": 1104058,
+   "sha256": "a7bd227155d4a665dcc41d5b21c4441251a75159f7cbe66a2acf95c07370e2f8",
    "from": "the working tree, as committed"
   },
   {

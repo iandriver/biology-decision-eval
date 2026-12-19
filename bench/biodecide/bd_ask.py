@@ -41,6 +41,9 @@ HERE = Path(__file__).resolve().parent
 WORK = HERE.parent / ".work" / "biodecide"
 RESULTS = HERE.parent / "results" / "biodecide"
 OPENROUTER = "https://openrouter.ai/api/"
+#: the paths OpenRouter's listing has named for its Decisions API: "alpha" until late 2026, "v1" since. On 2026-12-18
+#: both took the same request and gave the same answer; requests go to the first
+DECISIONS = ("v1/decisions", "alpha/decisions")
 GOOGLE = "https://generativelanguage.googleapis.com/v1beta/decisions"
 #: dollars per input token for Gemini Decision 1, from Google's announcement of 2026-11-11; output is not billed
 GOOGLE_PRICE = 0.10 / 1e6
@@ -169,7 +172,7 @@ def decide(backend: str, model: str, state, questions: dict, key: str) -> dict:
     own: the state is `input` and must be text, and a yes/no question names its two descriptions differently. Returns
     the provider's JSON or {"error": ...}."""
     if backend != "google":
-        return post(OPENROUTER + "alpha/decisions", {"model": model, "state": state, "questions": questions}, key)
+        return post(OPENROUTER + DECISIONS[0], {"model": model, "state": state, "questions": questions}, key)
     qs = {name: {**q, "criteria": {"true_description": q["criteria"]["true"], "false_description": q["criteria"]["false"]}}
           if q["type"] == "noul" and q.get("criteria") else q for name, q in questions.items()}
     return post(GOOGLE, {"model": model.split("/")[-1], "input": state if isinstance(state, str) else json.dumps(state), "questions": qs},
@@ -622,7 +625,7 @@ def report(a) -> int:
 
 def roster(a) -> int:
     for m in sorted(listing("decisions"), key=lambda m: float((m.get("pricing") or {}).get("prompt") or 0)):
-        if "/api/alpha/decisions" in (m.get("endpoints") or []):
+        if {"/api/" + d for d in DECISIONS} & set(m.get("endpoints") or []):
             print(f"{m['id']:44} ${float(m['pricing'].get('prompt') or 0) * 1e6:6.3f}/M in  ctx {m.get('context_length')}  hf {m.get('hugging_face_id') or '-'}")
     return 0
 

@@ -1,7 +1,7 @@
 # A biology decision eval
 
 2,404 questions of the kind a biologist's agent has to decide on, each with an answer that did not come from a
-model, and the answers ten models gave to them in November and December 2026. Two larger chat models answered part
+model, and the answers seventeen models gave to them in November and December 2026. Two larger chat models answered part
 of the set in December.
 
 A decision model takes a state and a typed question (yes or no, or one of a list) and returns a probability for
@@ -56,23 +56,32 @@ with `--keep-changed`. `rebuild.py --help` says how to use files you already hav
 ## The answers
 
 `bench/results/biodecide/<model>.jsonl` holds one line for each question a model was asked: the question's id, the
-probability it gave every answer, its pick, the cost and the time. No line holds any of a question's text. The
-models: Liquid d1-ultra, Gemini Decision 1, Baseten Mammoth-1, Perplexity's pplx-decider v1.3 and flash v1.2,
-Typesafe Jev 1.13 and 1.14, and a chat model (DeepSeek V4 Flash) for comparison. `local/` holds the two open-weight
-Strands Decider models (12B and E4B). `frontier/` holds two larger chat models on part of the set; a section below
-describes them.
+probability it gave every answer, its pick, the cost and the time. No line holds any of a question's text. Eight
+models answered on 2026-11-13: Liquid d1-ultra, Gemini Decision 1, Baseten Mammoth-1, Perplexity's pplx-decider v1.3
+and flash v1.2, Typesafe Jev 1.13 and 1.14, and a chat model (DeepSeek V4 Flash) for comparison. Seven newer decision
+models answered on 2026-12-18: Gemini Decision 2, Liquid d1.3-ultra, Baseten Bison-1, Typesafe Jev 1.16, Nace AI Drex
+Max v2, OpenAI GPT-6 Luna Decisions and NVIDIA Nemotron 3.5 Decision 8B. `local/` holds the two open-weight Strands
+Decider models (12B and E4B). `frontier/` holds two larger chat models on part of the set; a section below describes
+them.
 
 Correct, percent, by family, with the number of questions in the header:
 
 | model | evidence (502) | context (320) | prior (440) | validity (260) | numeric (162) | same (360) | holdup (360) | all | asked | cost |
 |---|---|---|---|---|---|---|---|---|---|---|
 | always the commonest label | 35 | 50 | 50 | 50 | 52 | 39 | 50 | 45 | - | - |
+| `google-gemini-decision-2` | 72 | 89 | 95 | 95 | 99 | 78 | 64 | 83 | 2404 | $0.100 |
+| `liquid-d1.3-ultra` | 77 | 85 | 92 | 92 | 98 | 71 | 58 | 80 | 2404 | $0.037 |
 | `liquid-d1-ultra` | 77 | 86 | 91 | 90 | 99 | 69 | 59 | 80 | 2404 | $0.037 |
 | `google-gemini-decision-1` | 77 | 87 | 92 | 89 | 93 | 72 | 54 | 79 | 2404 | $0.109 |
 | `baseten-mammoth-1` | 79 | 89 | 86 | 91 | 97 | 71 | 52 | 79 | 2404 | $0.076 |
+| `baseten-bison-1` | 78 | 88 | 87 | 91 | 98 | 66 | 54 | 78 | 2404 | $0.107 |
 | `perplexity-pplx-decider-v1.3-free` | 77 | 88 | 86 | 92 | 98 | 68 | 51 | 78 | 2404 | $0.000 |
+| `typesafe-jev-1.16` | 74 | 88 | 87 | 93 | 98 | 68 | 50 | 77 | 2404 | $0.039 |
+| `nace-ai-drex-max-v2` | 75 | 89 | 85 | 91 | 97 | 63 | 51 | 76 | 2404 | $0.064 |
 | `typesafe-jev-1.14` | 74 | 87 | 90 | 75 | 94 | 66 | 51 | 75 | 2404 | $0.054 |
 | `typesafe-jev-1.13` | 74 | 86 | 88 | 78 | 93 | 66 | 50 | 75 | 2404 | $0.079 |
+| `openai-gpt-6-luna-decisions` | 71 | 87 | 86 | 83 | 75 | 68 | 50 | 74 | 2404 | $0.122 |
+| `nvidia-nemotron-3.5-decision-8b` | 72 | 82 | 82 | 77 | 95 | 64 | 53 | 73 | 2404 | $0.051 |
 | `deepseek-deepseek-v4-flash` | 72 | 88 | 86 | 63 | 69 | 59 | 59 | 72 | 2404 | $0.057 |
 | `perplexity-pplx-decider-flash-v1.2` | 77 | 83 | 74 | 75 | 82 | 60 | 50 | 71 | 2404 | $0.011 |
 | `StrandsAgents-strands-decider-12B-gemma4-v2-2611` | 77 | 86 | 83 | 85 | 98 | 64 | 49 | 76 | 2404 | $0.000 |
@@ -80,7 +89,7 @@ Correct, percent, by family, with the number of questions in the header:
 
     python3 bench/biodecide/bd_ask.py report
 
-prints that table for the eight hosted models, with calibration, the probes and a breakdown by source. It needs
+prints that table for the fifteen hosted models, with calibration, the probes and a breakdown by source. It needs
 nothing fetched: it reads `bench/biodecide/items-index.jsonl`, which lists every question without its text. Add
 `--results bench/results/biodecide/local` for the two open ones.
 
@@ -97,9 +106,10 @@ spending cap or the account's credit stopped it, so the 100 and the 91 below are
 | Claude Sonnet 5.5 | high | 100 | 74 | 81 | $0.0019 |
 | Claude Opus 5.5 | high | 91 | 73 | 73 | $0.0044 |
 
-d1-ultra cost $0.00001 a question. OpenRouter lists reasoning as mandatory for both models, so `low` is the least
-that could be asked. On 91 questions a difference of eight points either way stays open. A line with an `error` is
-a request the provider refused; it is kept and not counted.
+d1-ultra cost $0.00001 a question. Gemini Decision 2, the most accurate decision model here, was right on 402 of the
+491 (81.9%), on 80 of the 100 and on 72 of the 91, at $0.00003 a question. OpenRouter lists reasoning as mandatory
+for both chat models, so `low` is the least that could be asked. On 91 questions a difference of eight points either
+way stays open. A line with an `error` is a request the provider refused; it is kept and not counted.
 
     python3 bench/biodecide/bd_split.py keep
     python3 bench/biodecide/bd_split.py swap --frontier bench/results/biodecide/frontier/anthropic-claude-sonnet-5.5.jsonl
@@ -108,8 +118,9 @@ a request the provider refused; it is kept and not counted.
 `keep` prints how many answers each decision model gives at a confidence or above and how many of those are right:
 d1-ultra gives 47.5% of its answers at 0.9 or more and is right on 95.0% of them. `swap` sets a chat model beside a
 decision model on the questions both answered, split at that confidence. On d1-ultra's 243 answers at 0.9 or more
-Sonnet was right on 221 and d1-ultra on 224, and on the other 248 each was right on 162. `pair` compares any two
-files of answers. None of the three needs anything fetched. `bd_ask.py report` leaves these files out of its table,
+Sonnet was right on 221 and d1-ultra on 224, and on the other 248 each was right on 162. `--keeper` names another
+decision model's file: on Gemini Decision 2's 312 answers at 0.9 or more Sonnet was right on 273 and Gemini Decision 2
+on 287. `pair` compares any two files of answers. None of the three needs anything fetched. `bd_ask.py report` leaves these files out of its table,
 because it reads only the files directly in the results folder.
 
 `bench/biodecide/README.md` describes every script: the builder, the runner, the checks a program can make in
