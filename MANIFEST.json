@@ -1,6 +1,6 @@
 {
  "made_by": "bd_release",
- "commit": "71469373994006b3a8cbc69c6c2628fa69980682",
+ "commit": "b72b4e4a19bc9206afce59ec4f01ff1584f99f18",
  "files": [
   {
    "path": ".gitignore",
@@ -22,14 +22,14 @@
   },
   {
    "path": "README.md",
-   "bytes": 12760,
-   "sha256": "b66f3ba43a8169d5077e073591de18f702b2c990a5e2b55c9a22ef387d7ef429",
+   "bytes": 15956,
+   "sha256": "390e748c1f77970cb88be86adcbac6140e4f21126fde43c2c338374e154f737e",
    "from": "bench/biodecide/release/, with the scores as the folder's scorer prints them"
   },
   {
    "path": "bench/biodecide/README.md",
-   "bytes": 20358,
-   "sha256": "b3e816e3e7749ec74b24b25ffdef40bc0b1c0bbda886799abad245a0e6445bfb",
+   "bytes": 20697,
+   "sha256": "a091d424c2ca22cbb472b45208e3ab987409ff3ce23ae0ceef4649e2802d62ce",
    "from": "the working tree, as committed"
   },
   {
@@ -88,8 +88,8 @@
   },
   {
    "path": "bench/biodecide/bd_agent.py",
-   "bytes": 46649,
-   "sha256": "90da40881319a7c4213feb801b77d278419a589f0b434b6b785a8763932a9a7d",
+   "bytes": 52611,
+   "sha256": "8131689495cb7c0315409f0c887eb18e811bac4ac05523900fedbacb11dcdd78",
    "from": "the working tree, as committed"
   },
   {
@@ -189,9 +189,33 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/results/biodecide/agent_v1/verdicts-google-gemini-decision-2-20261219/verdicts.json",
+   "bytes": 231,
+   "sha256": "4c7d4dcbf263e83a0278a3526b55b261e386dfad2e572b0d9dea204416b5b607",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/agent_v1/verdicts-google-gemini-decision-2-20261219/verdicts.jsonl",
+   "bytes": 11688,
+   "sha256": "2fce4939513202f399e665426d648273d4317ff85e83ea425c2024652d4a4be2",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/results/biodecide/agent_v2/run-20261203/report.md",
    "bytes": 22020,
    "sha256": "bfe876a125fbb251d8d67c50f2e3b04aa182c944cdff5349c3dc00559c0279c2",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/agent_v2/verdicts-google-gemini-decision-2-20261219/verdicts.json",
+   "bytes": 232,
+   "sha256": "39386ee1a476c0066ad9da522ed1bf0422ae7b6449e37e245c87522a9dda2e45",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/agent_v2/verdicts-google-gemini-decision-2-20261219/verdicts.jsonl",
+   "bytes": 32112,
+   "sha256": "471bd594150045d4a82ee1dc12f068c0a5eea494458a10d2c9079525bf6db489",
    "from": "the working tree, as committed"
   },
   {
@@ -234,6 +258,12 @@
    "path": "bench/results/biodecide/extract/decide-google-gemini-decision-1.jsonl",
    "bytes": 6409,
    "sha256": "9ee2293ab1c3ea2271490a4bd2c251033b05348f5ddfdf5ca51dc8e90b8514f0",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/extract/decide-google-gemini-decision-2.jsonl",
+   "bytes": 7087,
+   "sha256": "d12d863e2656598166ac1d4d7fa120538375866e6850dee3c951d9b079b28487",
    "from": "the working tree, as committed"
   },
   {
@@ -294,6 +324,12 @@
    "path": "bench/results/biodecide/links/decide-google-gemini-decision-1.jsonl",
    "bytes": 8409,
    "sha256": "7711c413342cd06b1d99264bbcf5e3a9afdff5e68bc8f777f37398e2986f7351",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/links/decide-google-gemini-decision-2.jsonl",
+   "bytes": 9332,
+   "sha256": "d818b8225179136f04044f87cc02d0969cc07f5d45a71db13c4c24ee1cd05e34",
    "from": "the working tree, as committed"
   },
   {
@@ -405,6 +441,12 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/results/biodecide/override/decide-google-gemini-decision-2.jsonl",
+   "bytes": 21585,
+   "sha256": "6f908956471f7c6810f61d2d0e762c83666b5da268efd6f2e28ff62e9a120537",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/results/biodecide/override/decide-liquid-d1-ultra.jsonl",
    "bytes": 20250,
    "sha256": "794ec0a2f45c6aecddb61e61e4e219ab78a92a2ea3ba833222e4eef88a6d8c46",
@@ -426,6 +468,12 @@
    "path": "bench/results/biodecide/override/overreach/decide-google-gemini-decision-1.jsonl",
    "bytes": 15858,
    "sha256": "a5be1b831303a49a3284060f4aef2f62449ff35b7c1b58ae6790f623260d33c0",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/override/overreach/decide-google-gemini-decision-2.jsonl",
+   "bytes": 17315,
+   "sha256": "b5a847e53596e03ec585a2251501ac898b8fa563562be905d76ff22730e9f140",
    "from": "the working tree, as committed"
   },
   {
@@ -453,6 +501,12 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/results/biodecide/override/told/decide-google-gemini-decision-2.jsonl",
+   "bytes": 46121,
+   "sha256": "e44fa5f8cba929f87b876171bf8559805cec9fc6fb234133d528111f5dd35a03",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/results/biodecide/override/told/decide-liquid-d1-ultra.jsonl",
    "bytes": 43171,
    "sha256": "95ffaac063a6dcc006c59e6bf2edae80a1103128e60645b0d78b970711b9cfe9",
@@ -468,6 +522,12 @@
    "path": "bench/results/biodecide/papers/decide-google-gemini-decision-1.jsonl",
    "bytes": 25411,
    "sha256": "f0698779b90a030ee1f3938f22b6f59f0addff3413a6d0a7771b0e42c975a801",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/decide-google-gemini-decision-2.jsonl",
+   "bytes": 27629,
+   "sha256": "bf15404840521449228e0558925dc7f8759a1362c7287a8e94e0a0dc652f5f7e",
    "from": "the working tree, as committed"
   },
   {
@@ -498,6 +558,12 @@
    "path": "bench/results/biodecide/papers/second/decide-google-gemini-decision-1.jsonl",
    "bytes": 25059,
    "sha256": "46d3f7f75e9a450a7fc3a52a1ba2ae8ce5940b43f70c8e5622d73e4468aaa988",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/papers/second/decide-google-gemini-decision-2.jsonl",
+   "bytes": 27629,
+   "sha256": "33e3d8999eca54b15fb44d3dcb2bdd69a97c54304b0079b85f02a810fb8db881",
    "from": "the working tree, as committed"
   },
   {

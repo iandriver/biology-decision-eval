@@ -191,7 +191,10 @@ Three scripts ask whether a better decision model for these questions can be bui
   on 2026-12-02 (`bench/results/biodecide/agent_v1/run-20261202/`). `--tasks agent_v2` is a harder set of six, run on
   2026-12-03 with two agent models (`--agents`) and a verdict from the arrangement with the arithmetic asked a second
   time without the candidate (`--second-computation`); `run --resume` takes up a run that stopped
-  (`bench/results/biodecide/agent_v2/run-20261203/`).
+  (`bench/results/biodecide/agent_v2/run-20261203/`). `verdicts` asks another decision model about the first proposal
+  of every start of a finished run, alone and behind the program, and reads what the extractor wrote back from the
+  run's files; it asks no agent and repairs nothing. Run on 2026-12-19 for Gemini Decision 2
+  (`verdicts-google-gemini-decision-2-20261219/` beside each run).
 
 A model trained here has seen the eval's wording and thousands of labelled questions of each kind; the hosted models
 have seen neither. The readers trained with a source left out are there to say what carries to a source never seen.

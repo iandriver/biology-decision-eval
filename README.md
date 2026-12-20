@@ -123,6 +123,47 @@ decision model's file: on Gemini Decision 2's 312 answers at 0.9 or more Sonnet 
 on 287. `pair` compares any two files of answers. None of the three needs anything fetched. `bd_ask.py report` leaves these files out of its table,
 because it reads only the files directly in the results folder.
 
+### Gemini Decision 2 as the gate
+
+A decision model can also sit at the end of a check on a claim. A chat model (Claude Haiku 5.5) writes the arithmetic
+or the signed links the claim rests on, and a program works them out. The decision model then says whether the
+evidence supports the claim and whether it contradicts it. In November the gate was d1-ultra or Gemini Decision 1.
+On 2026-12-19 Gemini Decision 2 answered the same two questions about every recorded set of controls, alone and
+behind the program, with what Haiku had already written, so only the decision model differs. Its rows are the
+`decide-google-gemini-decision-2.jsonl` files beside the other two models' in `extract/`, `links/`, `papers/`,
+`papers/second/`, `override/`, `override/overreach/` and `override/told/`.
+
+The largest set is 192 controls written from 64 PubMed abstracts in two rounds: 64 percentages and 128 claims about
+the direction of an effect, half of them right and half wrong.
+
+| on the 192 controls | d1-ultra | Gemini Decision 1 | Gemini Decision 2 |
+|---|---|---|---|
+| verdicts right, the model alone | 133 | 136 | 154 |
+| verdicts right, behind the program | 188 | 186 | 182 |
+| wrong claims passed behind the program, of 96 | 0 | 0 | 0 |
+| right percentages sent back behind the program, of 32 | 2 | 2 | 0 |
+| right direction claims passed behind the program, of 64 | 62 | 61 | 57 |
+
+    python3 bench/biodecide/bd_papers.py report
+    python3 bench/biodecide/bd_papers.py report --round second
+
+print each round with a row for each model. The table adds the two direction rows of each round to its percentage
+row marked `rounding confirmed` in the first round and `as shipped now` in the second. `bd_links.py report` and
+`bd_override.py report` (also with `--set overreach`) print three more sets in the same way, and none of these
+reports asks a model. `bd_extract.py report` and `bd_told.py report` stop in this folder, because they also read the
+controls of an earlier checker qualification that is not here; the rows they would count are in `extract/` and
+`override/told/`. Every set is counted under the rule it was recorded with. The gate in the agent demonstrations
+also holds a claim as unknown when its support is under 0.5. Under that rule Gemini Decision 2 passes 41 of the 64
+right direction claims, d1-ultra 62 and Gemini Decision 1 57; no report prints those three figures.
+
+`bench/results/biodecide/agent_v1/verdicts-google-gemini-decision-2-20261219/` and the folder of the same name under
+`agent_v2/` hold Gemini Decision 2's verdicts on the first proposal of each of the 33 starts of the two agent
+demonstrations. One line of `verdicts.jsonl` is one start: whether the proposal was right, the verdict the
+demonstration's own gate gave (`run`), and under `alone` and `checked` this model's verdict, its two probabilities,
+the cost and the time. Alone and behind the program it sent back all 16 wrong drafts and passed all 17 right
+answers. d1-ultra sent back 14 of the 16. No agent ran with Gemini Decision 2 as its gate, so no repair follows these
+verdicts. All of these requests together cost $0.045.
+
 `bench/biodecide/README.md` describes every script: the builder, the runner, the checks a program can make in
 front of a model, and two small demonstrations of that arrangement inside an agent's loop.
 
@@ -148,8 +189,8 @@ This is an export from a larger, private repository. Left behind:
 - `bd_local.py` and `bd_cloud.py`, which ran the open-weight models on one laptop and on a rented GPU, and
   `bd_bench.py`, which graded the private repository's own jobs. `bench/biodecide/README.md` still mentions them
   and some folders that go with them (`pilot_v1/`, `hard_v1/`, `cloud/`).
-- The transcripts of the agent demonstrations. Their task sets (`agent_v1/`, `agent_v2/`) and each run's report are
-  here.
+- The transcripts of the agent demonstrations, and the requests behind Gemini Decision 2's verdicts on them. Their
+  task sets (`agent_v1/`, `agent_v2/`), each run's report and those verdicts are here.
 - The raw downloads. `python3 -I bench/biodecide/bd_build.py fetch` gets them again, but the PubMed, ChEMBL and
   ClinicalTrials.gov samples are drawn when fetched, so a fresh fetch builds a different sample of the same kind.
   For the recorded sample, use `rebuild.py`.

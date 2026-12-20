@@ -26,6 +26,12 @@ what the extractor wrote for the checked ending, read back from its files, so ev
     python3 bench/biodecide/bd_agent.py container --out <new folder>     # free: the written drafts in real containers, no model asked
     python3 bench/biodecide/bd_agent.py run --out <new folder> --limit 4.10
     python3 bench/biodecide/bd_agent.py report --run <folder> [--out report.md]
+    python3 bench/biodecide/bd_agent.py verdicts --run <folder> --model google/gemini-decision-2 --out <new folder>
+
+`verdicts` asks another decision model about the first proposal of every start of a finished run, alone and behind the
+program, and nothing else: the proposals, their evidence and what the extractor wrote are read back from the run's
+files, so only the decision model differs from the run. It is paid, a decision request for each ending, under its own
+small ledger. It asks no agent and repairs nothing, so it says what a gate would have sent back, not what came of it.
 
 `agent_v2/` is a second, harder set of six tasks, written after the first was run and did not separate the two gated
 endings. `--tasks agent_v2` selects it for `rehearse`, `container` and `run`. With it go two more options of `run`:
@@ -742,6 +748,89 @@ def cmd_report(a) -> int:
     return 0
 
 
+# ---- another decision model on the proposals of a finished run -------------------------------------------------------
+
+class Ledger:
+    """A folder's own ledger for requests that are not an agent's: the limit, what is spent and what is reserved."""
+
+    def __init__(self, out: Path, limit: str):
+        self.path, self.b = out / "spend.json", SpendBudget(Decimal(limit))
+        self.persist()
+
+    def persist(self) -> None:
+        save(self.path, {**{k: str(getattr(self.b, k)) for k in ("limit", "spent", "reserved")}, "stopped": self.b.stopped})
+
+
+def recorded(requests: Path) -> dict:
+    """Transports that give back what the run's extractor wrote at a first proposal, at no charge, and refuse where the
+    run kept nothing: no chat model is asked through these."""
+    def again(kind):
+        def reply(body):
+            path = requests / f"0.{kind}.response.json"
+            if not path.exists():
+                raise RuntimeError(f"the run kept no {kind} response for this proposal")
+            raw = json.loads(path.read_text())
+            return {**raw, "usage": {**(raw.get("usage") or {}), "cost": 0}, "replayed": True}
+        return reply
+    return {kind: again(kind) for kind in ("extract", "links")}
+
+
+def verdicts(run: Path, out: Path, model: str, limit: str, transports=None) -> list[dict]:
+    """One row for each start of a finished run: the model's verdict on the first proposal, alone and behind the program,
+    beside the verdicts the run's own decision model gave. `transports(task)` stands in for the paid request in a test."""
+    runner = json.loads((run / "runner.json").read_text())
+    tasks, digest = load_tasks(runner.get("tasks", "agent_v1"))
+    if digest != runner["tasks_sha256"]:
+        raise SystemExit("the tasks are not the ones this run was made with")
+    tasks = {t["id"]: t for t in tasks}
+    out.mkdir(parents=True, exist_ok=False)
+    ledger = Ledger(out, limit)
+    rows = []
+    for path in sorted(run.rglob("result.json")):
+        r, there = json.loads(path.read_text()), path.parent
+        p = json.loads((there / "proposal.json").read_text())
+        task = tasks[r["task"]]
+        row = {"task": r["task"], "start": r["start"], **({"agent": r["agent"]} if r.get("agent") else {}), "proposal": r["proposal"], "model": model,
+               "run": {arm: r["endings"][arm]["first"]["verdict"] for arm in ("alone", "checked")}}
+        for arm in ("alone", "checked"):
+            given = {**(recorded(there / "checked" / "requests") if arm == "checked" else {}), **(transports(task) if transports else {})}
+            cp = gate(arm, ledger, out / r.get("folder", f"{r['task']}/{r['start']}") / arm, model, given)
+            row[arm] = checked(cp, task["question"], p["proposal"], p["evidence"])
+        rows.append(row)
+        with (out / "verdicts.jsonl").open("a") as f:
+            f.write(json.dumps(row) + "\n")
+        print(f"{(r.get('agent') or '').split('/')[-1]:19} {r['task']:19} {r['start']:6} proposal {'right' if r['proposal']['right'] else 'WRONG'}   "
+              + "   ".join(f"{arm}: the run {row['run'][arm]:7} this model {row[arm]['verdict']:7}" for arm in ("alone", "checked")) + f"   spent ${ledger.b.spent}", flush=True)
+    return rows
+
+
+def verdict_counts(rows: list[dict]) -> list[str]:
+    """What a gate did with the wrong first proposals and with the right ones: the run's decision model, and this one."""
+    model = rows[0]["model"]
+    gates = (("the run's decision model alone", lambda r: r["run"]["alone"]), ("the run's decision model behind the program", lambda r: r["run"]["checked"]),
+             (f"`{model}` alone", lambda r: r["alone"]["verdict"]), (f"`{model}` behind the program", lambda r: r["checked"]["verdict"]))
+    L = ["| first proposals | gate | sent back | held as unknown | passed |", "|---|---|---|---|---|"]
+    for name, right in (("wrong", False), ("right", True)):
+        some = [r for r in rows if r["proposal"]["right"] is right]
+        for label, verdict in gates:
+            got = [verdict(r) for r in some]
+            L.append(f"| {len(some)} {name} | {label} | {got.count('revise')} | {got.count('unknown')} | {got.count('pass')} |")
+    return L
+
+
+def cmd_verdicts(a) -> int:
+    import computed_checkpoint
+    bd_ask.load_env()
+    if a.model not in computed_checkpoint.RATES:           # the checker reserves each request at a listed rate: today's, from the listing
+        computed_checkpoint.RATES[a.model] = (format(Decimal(str(bd_ask.prices(a.model, "decisions")[0])), "f"), "0")
+    run, out = Path(a.run), Path(a.out)
+    rows = verdicts(run, out, a.model, a.limit)
+    save(out / "verdicts.json", {"sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), "run": run.name, "model": a.model,
+                                 "rate": list(computed_checkpoint.RATES[a.model]), "starts": len(rows), "finished": now()})
+    print("\n" + "\n".join(verdict_counts(rows)))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -765,8 +854,13 @@ def main(argv=None) -> int:
     p = sub.add_parser("report")
     p.add_argument("--run", required=True)
     p.add_argument("--out")
+    v = sub.add_parser("verdicts")
+    v.add_argument("--run", required=True, help="a finished run's folder")
+    v.add_argument("--out", required=True, help="a new folder for this model's requests, rows and ledger")
+    v.add_argument("--model", required=True, help="a decision model asked through OpenRouter")
+    v.add_argument("--limit", default="0.05", help="dollars: this folder's own ledger limit")
     a = ap.parse_args(argv)
-    return {"rehearse": cmd_rehearse, "image": cmd_image, "container": cmd_container, "run": cmd_run, "report": cmd_report}[a.cmd](a)
+    return {"rehearse": cmd_rehearse, "image": cmd_image, "container": cmd_container, "run": cmd_run, "report": cmd_report, "verdicts": cmd_verdicts}[a.cmd](a)
 
 
 if __name__ == "__main__":
