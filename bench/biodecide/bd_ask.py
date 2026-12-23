@@ -5,6 +5,7 @@
     python bench/biodecide/bd_ask.py run --model google/gemini-decision-1 --backend google --budget-usd 0.15 --rev
     python bench/biodecide/bd_ask.py run --model deepseek/deepseek-v4-flash --backend chat --budget-usd 0.15
     python bench/biodecide/bd_ask.py run --model <ollama name> --backend ollama               # a local model's next token
+    python bench/biodecide/bd_ask.py run --model <ollama name> --backend ollama-chat --workers 1   # a local chat model's written answer
     python bench/biodecide/bd_ask.py run --model <name> --backend local --host http://127.0.0.1:8000 --workers 1 --out <rows>
     python bench/biodecide/bd_ask.py report
 
@@ -16,6 +17,10 @@ runs without `--budget-usd`; the run stops when what it has been billed reaches 
 `--backend google` asks Google's own endpoint with GEMINI_API_KEY (or GOOGLE_API_KEY) from the repository's `.env`,
 for an account whose OpenRouter data policy refuses the model. It is paced to the free tier's limits unless `--rpm` and
 `--tpm` say otherwise, and its cost is the list price times the tokens Google counted, not a bill.
+
+`--backend ollama-chat` asks a chat model served by Ollama on this machine the question the hosted chat models get, and
+reads the answer it writes. `--reasoning '{"enabled":false}'` turns its thinking off and `'{"enabled":true}'` on; without
+either the model's own setting stands. `--max-tokens` has to cover the thinking as well as the answer.
 
 `--backend local` asks a decision model served on this machine that takes the same request at `/v1/systemone`
 (`strands-decider serve <checkpoint>`). Nothing is billed and nothing leaves the machine.
@@ -47,6 +52,8 @@ DECISIONS = ("v1/decisions", "alpha/decisions")
 GOOGLE = "https://generativelanguage.googleapis.com/v1beta/decisions"
 #: dollars per input token for Gemini Decision 1, from Google's announcement of 2026-11-11; output is not billed
 GOOGLE_PRICE = 0.10 / 1e6
+#: the backends that ask a model on this machine: no key, no bill
+UNBILLED = ("ollama", "ollama-chat", "local")
 #: the free tier allows 200 requests and 50,000 input tokens a minute (Google's rate-limit page, 2026-11-13)
 GOOGLE_RPM, GOOGLE_TPM = 180, 45_000
 #: the error codes with which Google declines to answer for what the input says, as against failing to answer
@@ -192,10 +199,13 @@ def ask_decisions(model: str, state: str, v: dict, key: str) -> dict:
     d = decide("decisions", model, state, {"q": {"type": v["type"], "instructions": v["instructions"], "criteria": v["criteria"]}}, key)
     if "error" in d:
         return d
+    u = d.get("usage") or {}
+    answer = (d.get("answers") or {}).get("q") if isinstance(d.get("answers"), dict) else None
+    if isinstance(answer, dict) and answer.get("type") == "refusal":      # the model declines the question: an answer withheld and billed, kept as a row
+        return {"pick": None, "refused": "refusal", "cost_usd": u.get("cost"), "input_tokens": u.get("input_tokens"), "served": d.get("model")}
     r = read_answer(d, v)
     if "error" in r:
         return r
-    u = d.get("usage") or {}
     return {**r, "cost_usd": u.get("cost"), "input_tokens": u.get("input_tokens"), "served": d.get("model")}
 
 
@@ -259,6 +269,8 @@ def ask_chat(model: str, state: str, v: dict, key: str, max_tokens: int, reasoni
     u = d.get("usage") or {}
     pick = parse_chat(text, v)
     row = {"pick": pick, "cost_usd": u.get("cost"), "input_tokens": u.get("prompt_tokens"), "output_tokens": u.get("completion_tokens"), "served": d.get("model")}
+    if d.get("provider"):
+        row["provider"] = d["provider"]         # an open model is served by several hosts, at different precisions
     if pick is None:
         row["unparsed"] = text[:80]
     return row
@@ -278,6 +290,23 @@ def ask_ollama(model: str, state: str, v: dict, host: str) -> dict:
         return {"pick": None, "unparsed": (d.get("response") or "")[:40], "cost_usd": 0.0}
     pick, conf = top(probs)
     return {"probs": probs, "pick": pick, "confidence": conf, "cost_usd": 0.0}
+
+
+def ask_ollama_chat(model: str, state: str, v: dict, host: str, max_tokens: int, reasoning: dict | None) -> dict:
+    """A chat model served by Ollama on this machine, asked what the hosted chat models are asked. Nothing is billed."""
+    body = {"model": model, "messages": [{"role": "user", "content": chat_prompt(state, v)}], "stream": False,
+            "options": {"num_ctx": 8192, "num_predict": max_tokens}}
+    if reasoning is not None:
+        body["think"] = bool(reasoning.get("enabled", True))
+    d = post(host.rstrip("/") + "/api/chat", body, None, timeout=1800, tries=2)
+    if "error" in d:
+        return d if isinstance(d["error"], str) else {"error": json.dumps(d["error"])[:300]}
+    text = (d.get("message") or {}).get("content") or ""
+    pick = parse_chat(text, v)
+    row = {"pick": pick, "cost_usd": 0.0, "input_tokens": d.get("prompt_eval_count"), "output_tokens": d.get("eval_count"), "served": d.get("model")}
+    if pick is None:
+        row["unparsed"] = text[:80]
+    return row
 
 
 def ask_local(model: str, state: str, v: dict, host: str) -> dict:
@@ -300,7 +329,7 @@ def listing(kind: str) -> list[dict]:
 
 def prices(model: str, backend: str) -> tuple[float, float]:
     """Dollars per token in and out, as OpenRouter lists them (0, 0 for a local model; Google's list price for its own)."""
-    if backend in ("ollama", "local"):
+    if backend in UNBILLED:
         return 0.0, 0.0
     if backend == "google":
         return GOOGLE_PRICE, 0.0
@@ -344,7 +373,7 @@ def run(a) -> int:
     load_env()
     google = a.backend == "google"
     key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")) if google else os.environ.get("OPENROUTER_API_KEY")
-    if a.backend not in ("ollama", "local") and not key:
+    if a.backend not in UNBILLED and not key:
         raise SystemExit(("GEMINI_API_KEY" if google else "OPENROUTER_API_KEY") + " is not set (the repository's .env)")
     pace = Pace(a.rpm if a.rpm is not None else (GOOGLE_RPM if google else None), a.tpm if a.tpm is not None else (GOOGLE_TPM if google else None))
     billed = "at the list price" if google else "billed"
@@ -393,6 +422,8 @@ def run(a) -> int:
             r = ask_chat(a.model, item["state"], v, key, a.max_tokens, reasoning)
         elif a.backend == "local":
             r = ask_local(a.model, item["state"], v, a.host)
+        elif a.backend == "ollama-chat":
+            r = ask_ollama_chat(a.model, item["state"], v, a.host, a.max_tokens, reasoning)
         else:
             r = ask_ollama(a.model, item["state"], v, a.host)
         row = {"item": item["id"], "variant": name, "model": a.model, "backend": a.backend, "label": v["label"], **{k: x for k, x in r.items() if k != "fatal"},
@@ -585,7 +616,7 @@ def report(a) -> int:
                  + f" | {pct(g['all']['acc'])} | {g['all']['n']} | ${scores[m]['cost']:.3f} |")
     refused = [f"`{m}` {scores[m]['probes']['refused']}" for m in names if scores[m]["probes"]["refused"]]
     if refused:
-        L += ["", "Questions a model declined to answer for what the input says, counted as wrong: " + ", ".join(refused) + "."]
+        L += ["", "Questions a model declined to answer, counted as wrong: " + ", ".join(refused) + "."]
     prob = [m for m in names if scores[m]["groups"]["all"]["ece"] is not None]
     if prob:
         L += ["", "Calibration error of the top answer's confidence (10 bins; 0 is perfect), and how often a wrong answer came with confidence 0.8 or more.", "",
@@ -635,7 +666,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--model", required=True)
-    r.add_argument("--backend", choices=["decisions", "google", "chat", "ollama", "local"], default="decisions")
+    r.add_argument("--backend", choices=["decisions", "google", "chat", "ollama", "ollama-chat", "local"], default="decisions")
     r.add_argument("--rpm", type=float, help="requests a minute at most (google: 180 unless given; 0 for no limit)")
     r.add_argument("--tpm", type=float, help="input tokens a minute at most (google: 45,000 unless given; 0 for no limit)")
     r.add_argument("--budget-usd", type=float, default=0.0)
@@ -644,7 +675,7 @@ def main(argv=None) -> int:
     r.add_argument("--per-source", type=int, help="only the first N questions of each source (a smoke run)")
     r.add_argument("--workers", type=int, default=8)
     r.add_argument("--max-tokens", type=int, default=1500)
-    r.add_argument("--reasoning", help='chat only: OpenRouter\'s reasoning setting as JSON, e.g. \'{"effort":"low"}\'')
+    r.add_argument("--reasoning", help='chat: OpenRouter\'s reasoning setting as JSON, e.g. \'{"effort":"low"}\'; ollama-chat: \'{"enabled":false}\' for no thinking')
     r.add_argument("--host", default="http://127.0.0.1:11434", help="ollama's address, or with --backend local the decision server's")
     r.add_argument("--work", default=str(WORK))
     r.add_argument("--out")

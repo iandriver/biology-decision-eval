@@ -543,6 +543,12 @@ def reconcile(out: Path) -> Decimal:
 def cmd_run(a) -> int:
     """A paid run, or with `--resume` the rest of one that stopped: its starts that have a result are kept, an unfinished
     one is set aside and begun again, and the settings are the ones the run was started with."""
+    if not a.resume:
+        if a.limit is None:
+            raise SystemExit("--limit is required for a new run")
+        limit = Decimal(a.limit)
+        if not Decimal("2.10") <= limit <= Decimal("10"):
+            raise SystemExit("--limit: the agent's client reserves $2.08 before every call, so under $2.10 nothing can be asked; over $10 is not a demo")
     import full_agent_pilot as pilot
     from run import load_env
     out = Path(a.out)
@@ -563,11 +569,6 @@ def cmd_run(a) -> int:
     else:
         tasks, digest = load_tasks(a.tasks)
         tasks = [t for t in tasks if not a.only or t["id"] in a.only]
-        if a.limit is None:
-            raise SystemExit("--limit is required for a new run")
-        limit = Decimal(a.limit)
-        if not Decimal("2.10") <= limit <= Decimal("10"):
-            raise SystemExit("--limit: the agent's client reserves $2.08 before every call, so under $2.10 nothing can be asked; over $10 is not a demo")
         agents = a.agents or [pilot.MODEL]
         named = len(agents) > 1
         out.mkdir(parents=True, exist_ok=False)

@@ -41,6 +41,12 @@ OpenRouter account that enforces zero data retention is refused Gemini Decision 
 limits (200 requests and 50,000 tokens a minute), so a pass takes about a quarter of an hour; `--rpm` and `--tpm` raise
 them for a paid key. Google's terms treat the two tiers differently on what it may do with the content sent.
 
+`--backend chat` asks a chat model the same question in prose and reads the pick it writes, so its rows hold no
+probabilities. `--reasoning` passes OpenRouter's reasoning setting as JSON, and a row names the host that served it
+(`provider`). `--backend ollama-chat` asks a chat model served by Ollama on this machine the same question and bills
+nothing. When a decision model declines a question, the row is kept with `refused` and its bill, and `report` counts
+it as wrong.
+
 The build is seeded: the same raw files give the same items (`manifest.json` holds the hash of each raw file and of the
 items). The PubMed, ClinicalTrials.gov and ChEMBL samples are drawn when fetched, so a fresh fetch gives a different
 sample of the same kind. One pass over all questions is about 580,000 input tokens, 860,000 with `--rev`.
@@ -70,7 +76,8 @@ writes it in that order, so a run that a spending cap stops has asked a random p
 model's answers beside a decision model's on the questions both answered, split at the confidence, with what each
 split costs. `pair` compares two files of answers with an exact sign test. The script's docstring holds the reading,
 written before the first request. The rows are in `bench/results/biodecide/frontier/`, and `report` leaves them out of
-its table because it reads only the files directly in the results folder.
+its table because it reads only the files directly in the results folder. Claude Sonnet 5.6 answered the 491 questions
+Sonnet 5.5 had answered, with the same command under its own name (`sample --first 491` writes those questions).
 
 ## Building a better one
 

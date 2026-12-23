@@ -1,8 +1,8 @@
 # A biology decision eval
 
 2,404 questions of the kind a biologist's agent has to decide on, each with an answer that did not come from a
-model, and the answers seventeen models gave to them in November and December 2026. Two larger chat models answered part
-of the set in December.
+model, and the answers twenty-one models gave to them in November and December 2026. Three larger chat models answered
+part of the set in December.
 
 A decision model takes a state and a typed question (yes or no, or one of a list) and returns a probability for
 every answer, with no generated text. This eval asks what the existing ones can already decide in biology. It is an
@@ -60,9 +60,16 @@ probability it gave every answer, its pick, the cost and the time. No line holds
 models answered on 2026-11-13: Liquid d1-ultra, Gemini Decision 1, Baseten Mammoth-1, Perplexity's pplx-decider v1.3
 and flash v1.2, Typesafe Jev 1.13 and 1.14, and a chat model (DeepSeek V4 Flash) for comparison. Seven newer decision
 models answered on 2026-12-18: Gemini Decision 2, Liquid d1.3-ultra, Baseten Bison-1, Typesafe Jev 1.16, Nace AI Drex
-Max v2, OpenAI GPT-6 Luna Decisions and NVIDIA Nemotron 3.5 Decision 8B. `local/` holds the two open-weight Strands
-Decider models (12B and E4B). `frontier/` holds two larger chat models on part of the set; a section below describes
-them.
+Max v2, OpenAI GPT-6 Luna Decisions and NVIDIA Nemotron 3.5 Decision 8B. Four more answered on 2026-12-22 and 12-23
+(UTC): the decision model Levanto Sage 2 and three chat models, DeepSeek V4.1 Flash and Thinking Machines' Inkling 2
+Small and Inkling 2 Mini. `local/` holds the two open-weight Strands Decider models (12B and E4B). `frontier/` holds
+three larger chat models on part of the set; a section below describes them.
+
+A chat model writes its pick, so its lines hold no probabilities. The two DeepSeek models and Inkling 2 Mini ran with
+reasoning off. Inkling 2 Small refuses that setting and ran at low effort. Several hosts serve the open-weight chat
+models, at different precisions, and each chat line of the December 22 runs names its host under `provider`. Sage 2
+declined 152 of the 982 choice questions. A declined question is a line with `refused`, was billed, and counts as
+wrong.
 
 Correct, percent, by family, with the number of questions in the header:
 
@@ -70,6 +77,7 @@ Correct, percent, by family, with the number of questions in the header:
 |---|---|---|---|---|---|---|---|---|---|---|
 | always the commonest label | 35 | 50 | 50 | 50 | 52 | 39 | 50 | 45 | - | - |
 | `google-gemini-decision-2` | 72 | 89 | 95 | 95 | 99 | 78 | 64 | 83 | 2404 | $0.100 |
+| `thinkingmachines-inkling-2-small` | 71 | 88 | 93 | 98 | 99 | 74 | 62 | 81 | 2404 | $0.531 |
 | `liquid-d1.3-ultra` | 77 | 85 | 92 | 92 | 98 | 71 | 58 | 80 | 2404 | $0.037 |
 | `liquid-d1-ultra` | 77 | 86 | 91 | 90 | 99 | 69 | 59 | 80 | 2404 | $0.037 |
 | `google-gemini-decision-1` | 77 | 87 | 92 | 89 | 93 | 72 | 54 | 79 | 2404 | $0.109 |
@@ -77,51 +85,71 @@ Correct, percent, by family, with the number of questions in the header:
 | `baseten-bison-1` | 78 | 88 | 87 | 91 | 98 | 66 | 54 | 78 | 2404 | $0.107 |
 | `perplexity-pplx-decider-v1.3-free` | 77 | 88 | 86 | 92 | 98 | 68 | 51 | 78 | 2404 | $0.000 |
 | `typesafe-jev-1.16` | 74 | 88 | 87 | 93 | 98 | 68 | 50 | 77 | 2404 | $0.039 |
+| `deepseek-deepseek-v4.1-flash-1214` | 72 | 88 | 91 | 81 | 65 | 71 | 67 | 77 | 2404 | $0.030 |
 | `nace-ai-drex-max-v2` | 75 | 89 | 85 | 91 | 97 | 63 | 51 | 76 | 2404 | $0.064 |
 | `typesafe-jev-1.14` | 74 | 87 | 90 | 75 | 94 | 66 | 51 | 75 | 2404 | $0.054 |
 | `typesafe-jev-1.13` | 74 | 86 | 88 | 78 | 93 | 66 | 50 | 75 | 2404 | $0.079 |
+| `levanto-sage2` | 71 | 88 | 82 | 90 | 86 | 64 | 50 | 74 | 2404 | $0.116 |
 | `openai-gpt-6-luna-decisions` | 71 | 87 | 86 | 83 | 75 | 68 | 50 | 74 | 2404 | $0.122 |
 | `nvidia-nemotron-3.5-decision-8b` | 72 | 82 | 82 | 77 | 95 | 64 | 53 | 73 | 2404 | $0.051 |
 | `deepseek-deepseek-v4-flash` | 72 | 88 | 86 | 63 | 69 | 59 | 59 | 72 | 2404 | $0.057 |
 | `perplexity-pplx-decider-flash-v1.2` | 77 | 83 | 74 | 75 | 82 | 60 | 50 | 71 | 2404 | $0.011 |
+| `thinkingmachines-inkling-2-mini` | 71 | 88 | 71 | 78 | 69 | 62 | 49 | 69 | 2404 | $0.098 |
 | `StrandsAgents-strands-decider-12B-gemma4-v2-2611` | 77 | 86 | 83 | 85 | 98 | 64 | 49 | 76 | 2404 | $0.000 |
 | `StrandsAgents-strands-decider-E4B-gemma4-v2-2611` | 72 | 85 | 73 | 81 | 81 | 64 | 50 | 71 | 2404 | $0.000 |
 
     python3 bench/biodecide/bd_ask.py report
 
-prints that table for the fifteen hosted models, with calibration, the probes and a breakdown by source. It needs
+prints that table for the nineteen hosted models, with calibration, the probes and a breakdown by source. It needs
 nothing fetched: it reads `bench/biodecide/items-index.jsonl`, which lists every question without its text. Add
 `--results bench/results/biodecide/local` for the two open ones.
 
-### Two larger chat models, on part of the set
+### Three larger chat models, on part of the set
 
-`bench/results/biodecide/frontier/` holds the answers of Claude Sonnet 5.5 and Claude Opus 5.5, asked on 2026-12-18
-through OpenRouter with the prompt the other chat model was given. The questions are a random part of the set: half
-of each source, ordered by the SHA-256 of each id. Each run answered the first questions of that order until a
-spending cap or the account's credit stopped it, so the 100 and the 91 below are the first of the 491.
+`bench/results/biodecide/frontier/` holds the answers of Claude Sonnet 5.5 and Claude Opus 5.5, asked on 2026-12-18,
+and of Claude Sonnet 5.6, asked on 2026-12-23 (UTC). All three ran through OpenRouter with the prompt the other chat
+models were given. The questions are a random part of the set: half of each source, ordered by the SHA-256 of each
+id. Each run answered the first questions of that order until a spending cap or the account's credit stopped it, so
+the 100 and the 91 below are the first of the 491. Sonnet 5.6 got the 491 that Sonnet 5.5 had answered.
 
 | model | reasoning | questions | right | d1-ultra right on the same | cost a question |
 |---|---|---|---|---|---|
 | Claude Sonnet 5.5 | low | 491 | 383 (78.0%) | 386 (78.6%) | $0.0015 |
 | Claude Sonnet 5.5 | high | 100 | 74 | 81 | $0.0019 |
 | Claude Opus 5.5 | high | 91 | 73 | 73 | $0.0044 |
+| Claude Sonnet 5.6 | low | 491 | 415 (84.5%) | 386 (78.6%) | $0.0014 |
 
 d1-ultra cost $0.00001 a question. Gemini Decision 2, the most accurate decision model here, was right on 402 of the
 491 (81.9%), on 80 of the 100 and on 72 of the 91, at $0.00003 a question. OpenRouter lists reasoning as mandatory
-for both chat models, so `low` is the least that could be asked. On 91 questions a difference of eight points either
-way stays open. A line with an `error` is a request the provider refused; it is kept and not counted.
+for all three chat models, so `low` is the least that could be asked. On 91 questions a difference of eight points
+either way stays open. A line with an `error` is a request the provider refused; it is kept and not counted.
+
+Sonnet 5.6 is 5.9 points ahead of d1-ultra on the 491 (95% interval 2.5 to 9.3) and 2.6 ahead of Gemini Decision 2
+(0.2 behind to 5.5 ahead). The 46 questions that ask whether two names are one gene carry most of that lead. On them
+Sonnet 5.6 was right on 45, Sonnet 5.5 on 28, d1-ultra on 22 and Gemini Decision 2 on 33. On the other 445 the four
+were right on 370, 355, 364 and 369. I split the questions that way after seeing the lead, so it needs a second
+sample. No command here prints the split; those questions are the ones whose id starts with `alias-`.
+
+`frontier/thinkingmachines-inkling-2-mini-low.jsonl` holds Inkling 2 Mini again, with reasoning at low effort, on the
+first 500 questions of the same order. It was right on 380 of them, against 352 with reasoning off.
 
     python3 bench/biodecide/bd_split.py keep
     python3 bench/biodecide/bd_split.py swap --frontier bench/results/biodecide/frontier/anthropic-claude-sonnet-5.5.jsonl
+    python3 bench/biodecide/bd_split.py swap --frontier bench/results/biodecide/frontier/anthropic-claude-sonnet-5.6.jsonl
     python3 bench/biodecide/bd_split.py pair --a bench/results/biodecide/liquid-d1-ultra.jsonl --b bench/results/biodecide/frontier/anthropic-claude-opus-5.5.jsonl
 
 `keep` prints how many answers each decision model gives at a confidence or above and how many of those are right:
-d1-ultra gives 47.5% of its answers at 0.9 or more and is right on 95.0% of them. `swap` sets a chat model beside a
-decision model on the questions both answered, split at that confidence. On d1-ultra's 243 answers at 0.9 or more
-Sonnet was right on 221 and d1-ultra on 224, and on the other 248 each was right on 162. `--keeper` names another
-decision model's file: on Gemini Decision 2's 312 answers at 0.9 or more Sonnet was right on 273 and Gemini Decision 2
-on 287. `pair` compares any two files of answers. None of the three needs anything fetched. `bd_ask.py report` leaves these files out of its table,
-because it reads only the files directly in the results folder.
+d1-ultra gives 47.5% of its answers at 0.9 or more and is right on 95.0% of them. It lists the models that gave
+every question a probability, so Sage 2 is not in it. `swap` sets a chat model beside a decision model on the
+questions both answered, split at that confidence. On d1-ultra's 243 answers at 0.9 or more Sonnet 5.5 was right on
+221 and d1-ultra on 224, and on the other 248 each was right on 162. `--keeper` names another decision model's file:
+on Gemini Decision 2's 312 answers at 0.9 or more Sonnet 5.5 was right on 273 and Gemini Decision 2 on 287. With
+Sonnet 5.6 the same split reads differently. On d1-ultra's 243 answers at 0.9 or more Sonnet 5.6 was
+right on 228 and d1-ultra on 224, and on the other 248 Sonnet 5.6 was right on 187 and d1-ultra on 162. Keeping
+d1-ultra's 243 answers and sending Sonnet 5.6 the rest gives 411 right for $0.456, against 415 for $0.704 with
+Sonnet 5.6 on every question. `pair` compares any two files of answers. None of the three needs anything fetched.
+`bd_ask.py report` leaves these files out of its table, because it reads only the files directly in the results
+folder.
 
 ### Gemini Decision 2 as the gate
 

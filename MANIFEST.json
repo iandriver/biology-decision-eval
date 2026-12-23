@@ -1,6 +1,6 @@
 {
  "made_by": "bd_release",
- "commit": "b72b4e4a19bc9206afce59ec4f01ff1584f99f18",
+ "commit": "0dcef919dc6f9620c80c23f066b5c09122ae248c",
  "files": [
   {
    "path": ".gitignore",
@@ -22,14 +22,14 @@
   },
   {
    "path": "README.md",
-   "bytes": 15956,
-   "sha256": "390e748c1f77970cb88be86adcbac6140e4f21126fde43c2c338374e154f737e",
+   "bytes": 18539,
+   "sha256": "6432d1266299a92102dab6b0892673814e90fc15dbaa17a1f8a894b31c6a5f1e",
    "from": "bench/biodecide/release/, with the scores as the folder's scorer prints them"
   },
   {
    "path": "bench/biodecide/README.md",
-   "bytes": 20697,
-   "sha256": "a091d424c2ca22cbb472b45208e3ab987409ff3ce23ae0ceef4649e2802d62ce",
+   "bytes": 21331,
+   "sha256": "7017c87c2eacbff27baed9de2db77a10021b947550f5cc8351bac756767ac676",
    "from": "the working tree, as committed"
   },
   {
@@ -88,14 +88,14 @@
   },
   {
    "path": "bench/biodecide/bd_agent.py",
-   "bytes": 52611,
-   "sha256": "8131689495cb7c0315409f0c887eb18e811bac4ac05523900fedbacb11dcdd78",
+   "bytes": 52632,
+   "sha256": "9e9ff41f089d43cb34e62bcd4bc558aa484b3dec23e6c37ddbbb319e0d096b68",
    "from": "the working tree, as committed"
   },
   {
    "path": "bench/biodecide/bd_ask.py",
-   "bytes": 35920,
-   "sha256": "a75919be0ddedad80e24137a60d72301348335393bbcb19229385cac6507ee27",
+   "bytes": 38211,
+   "sha256": "dd7c552de6c2f4a306594f785e3d64061caa31d2d5f62aa67e3290c47624eaa2",
    "from": "the working tree, as committed"
   },
   {
@@ -249,6 +249,12 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/results/biodecide/deepseek-deepseek-v4.1-flash-1214.jsonl",
+   "bytes": 770204,
+   "sha256": "fc61113e1246a16935dc387be3a1a54898d71408987d77fa5babcc297833228f",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/results/biodecide/evidence-misses-reading.jsonl",
    "bytes": 14623,
    "sha256": "f9483dfa90b27f9369dac487646868aa58985ae5a9ed9cdaa8b4c0dbd34f0650",
@@ -309,6 +315,18 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/results/biodecide/frontier/anthropic-claude-sonnet-5.6.jsonl",
+   "bytes": 154772,
+   "sha256": "d71a9dbb41b58e0978b09499676c43215a40dd9577d225ec0554033a033e236d",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/frontier/thinkingmachines-inkling-2-mini-low.jsonl",
+   "bytes": 160815,
+   "sha256": "21f946c2993f680da8f42dc978b0ad05dd87360faeda6d6814676abd0cd2dc4d",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/results/biodecide/google-gemini-decision-1.jsonl",
    "bytes": 1250323,
    "sha256": "4bd2cd56182c6f9a1f991bdac508fa23f9bbafb28327fdafab1e41965aa0312f",
@@ -318,6 +336,12 @@
    "path": "bench/results/biodecide/google-gemini-decision-2.jsonl",
    "bytes": 1341212,
    "sha256": "54e114be864eef8a8f357925747417a0e7c50e5fc1dcfecec068f944f9d7b5df",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/levanto-sage2.jsonl",
+   "bytes": 1233803,
+   "sha256": "ae3f4451bab1242fbe409556a366956a3e39e9dafe3318e96642deabca32c4af",
    "from": "the working tree, as committed"
   },
   {
@@ -666,6 +690,18 @@
    "path": "bench/results/biodecide/reader/probe-nli-zero.json",
    "bytes": 32026,
    "sha256": "efd7ffecad81bc9badf6f1ac9644ae83d67ccaae19d73043ca0cd6cce8599df7",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/thinkingmachines-inkling-2-mini.jsonl",
+   "bytes": 768103,
+   "sha256": "9b586305d0dbfff20e6e1ad7456763044be306d356e39f28c1940279118fb5df",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/thinkingmachines-inkling-2-small.jsonl",
+   "bytes": 783050,
+   "sha256": "d4ec427ced91d0a1c7f9ff3133b49b1c9e962ce56c5b5793a0e63972a6877dfe",
    "from": "the working tree, as committed"
   },
   {
