@@ -43,7 +43,8 @@ them for a paid key. Google's terms treat the two tiers differently on what it m
 
 `--backend chat` asks a chat model the same question in prose and reads the pick it writes, so its rows hold no
 probabilities. `--reasoning` passes OpenRouter's reasoning setting as JSON, and a row names the host that served it
-(`provider`). `--backend ollama-chat` asks a chat model served by Ollama on this machine the same question and bills
+(`provider`). `--provider` passes OpenRouter's host preferences as JSON, for example `'{"quantizations":["fp4"]}'` to
+allow only hosts that serve the weights at 4 bits. `--backend ollama-chat` asks a chat model served by Ollama on this machine the same question and bills
 nothing. When a decision model declines a question, the row is kept with `refused` and its bill, and `report` counts
 it as wrong.
 

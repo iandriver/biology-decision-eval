@@ -1,8 +1,8 @@
 # A biology decision eval
 
 2,404 questions of the kind a biologist's agent has to decide on, each with an answer that did not come from a
-model, and the answers twenty-one models gave to them in November and December 2026. Three larger chat models answered
-part of the set in December.
+model, and the answers twenty-two models gave to them in November and December 2026. Three larger chat models answered
+part of the set in December, and one open chat model answered part of it again from a file on a laptop.
 
 A decision model takes a state and a typed question (yes or no, or one of a list) and returns a probability for
 every answer, with no generated text. This eval asks what the existing ones can already decide in biology. It is an
@@ -62,14 +62,15 @@ and flash v1.2, Typesafe Jev 1.13 and 1.14, and a chat model (DeepSeek V4 Flash)
 models answered on 2026-12-18: Gemini Decision 2, Liquid d1.3-ultra, Baseten Bison-1, Typesafe Jev 1.16, Nace AI Drex
 Max v2, OpenAI GPT-6 Luna Decisions and NVIDIA Nemotron 3.5 Decision 8B. Four more answered on 2026-12-22 and 12-23
 (UTC): the decision model Levanto Sage 2 and three chat models, DeepSeek V4.1 Flash and Thinking Machines' Inkling 2
-Small and Inkling 2 Mini. `local/` holds the two open-weight Strands Decider models (12B and E4B). `frontier/` holds
-three larger chat models on part of the set; a section below describes them.
+Small and Inkling 2 Mini. Meta's open-weight chat model Muse Glimmer 1.5 answered on 2026-12-24. `local/` holds the
+two open-weight Strands Decider models (12B and E4B) and, on part of the set, Muse Glimmer 1.5 from a file on one
+laptop. `frontier/` holds three larger chat models on part of the set. A section below describes each.
 
 A chat model writes its pick, so its lines hold no probabilities. The two DeepSeek models and Inkling 2 Mini ran with
-reasoning off. Inkling 2 Small refuses that setting and ran at low effort. Several hosts serve the open-weight chat
-models, at different precisions, and each chat line of the December 22 runs names its host under `provider`. Sage 2
-declined 152 of the 982 choice questions. A declined question is a line with `refused`, was billed, and counts as
-wrong.
+reasoning off. Inkling 2 Small refuses that setting and ran at low effort. OpenRouter lists reasoning as mandatory
+for Muse Glimmer 1.5, which also ran at low effort. Several hosts serve the open-weight chat models, at different
+precisions, and each hosted chat line from 2026-12-22 on names its host under `provider`. Sage 2 declined 152 of the
+982 choice questions. A declined question is a line with `refused`, was billed, and counts as wrong.
 
 Correct, percent, by family, with the number of questions in the header:
 
@@ -81,6 +82,7 @@ Correct, percent, by family, with the number of questions in the header:
 | `liquid-d1.3-ultra` | 77 | 85 | 92 | 92 | 98 | 71 | 58 | 80 | 2404 | $0.037 |
 | `liquid-d1-ultra` | 77 | 86 | 91 | 90 | 99 | 69 | 59 | 80 | 2404 | $0.037 |
 | `google-gemini-decision-1` | 77 | 87 | 92 | 89 | 93 | 72 | 54 | 79 | 2404 | $0.109 |
+| `meta-muse-glimmer-1.5` | 70 | 89 | 90 | 96 | 99 | 67 | 61 | 79 | 2404 | $0.658 |
 | `baseten-mammoth-1` | 79 | 89 | 86 | 91 | 97 | 71 | 52 | 79 | 2404 | $0.076 |
 | `baseten-bison-1` | 78 | 88 | 87 | 91 | 98 | 66 | 54 | 78 | 2404 | $0.107 |
 | `perplexity-pplx-decider-v1.3-free` | 77 | 88 | 86 | 92 | 98 | 68 | 51 | 78 | 2404 | $0.000 |
@@ -100,9 +102,11 @@ Correct, percent, by family, with the number of questions in the header:
 
     python3 bench/biodecide/bd_ask.py report
 
-prints that table for the nineteen hosted models, with calibration, the probes and a breakdown by source. It needs
+prints that table for the twenty hosted models, with calibration, the probes and a breakdown by source. It needs
 nothing fetched: it reads `bench/biodecide/items-index.jsonl`, which lists every question without its text. Add
-`--results bench/results/biodecide/local` for the two open ones.
+`--results bench/results/biodecide/local` for the two open ones. That report also has a row for each of Muse Glimmer
+1.5's two local files, which hold 491 and 100 questions. `asked` gives the number, and a row's percentages are of the
+questions it was asked.
 
 ### Three larger chat models, on part of the set
 
@@ -150,6 +154,42 @@ d1-ultra's 243 answers and sending Sonnet 5.6 the rest gives 411 right for $0.45
 Sonnet 5.6 on every question. `pair` compares any two files of answers. None of the three needs anything fetched.
 `bd_ask.py report` leaves these files out of its table, because it reads only the files directly in the results
 folder.
+
+### An open chat model, hosted and on a laptop
+
+Muse Glimmer 1.5 is Meta's open-weight chat model of 30 billion parameters. Its 4-bit file is 15.7 GB and runs on a
+Mac with 48 GB of memory. `bench/results/biodecide/meta-muse-glimmer-1.5.jsonl` holds its answers to the whole set,
+given on 2026-12-24 by hosts on OpenRouter that list the weights at 4 bits: PrimeIntellect on 1,259 questions,
+DeepInfra on 1,138 and Io Net on 7. They were right on 1,905 of the 2,404 (79.2%), against 1,916 for d1-ultra and
+1,986 for Gemini Decision 2. The 2,404 answers cost $0.658, against $0.026 and $0.069 for theirs. The score table
+gives $0.037 and $0.100 for those two because it also counts the 982 choice questions they were asked again with the
+options in the opposite order.
+
+`bench/results/biodecide/local/muse-glimmer-1.5-30b-q4_K-text.jsonl` holds the answers of the 4-bit file itself,
+served by Ollama on one Mac on 2026-12-25, to the 491 questions the Sonnet models answered.
+`muse-glimmer-1.5-30b-q4_K-text-again100.jsonl` holds the first 100 of those questions, asked a second time. Both
+ran at low effort, one request at a time. Their lines name no `provider` and cost nothing.
+
+| on the 491 questions | where it ran | right | dollars | median seconds a question |
+|---|---|---|---|---|
+| Gemini Decision 2 | hosted | 402 (81.9%) | 0.014 | 0.3 |
+| d1-ultra | hosted | 386 (78.6%) | 0.005 | 0.7 |
+| Muse Glimmer 1.5, the 4-bit file | one Mac | 380 (77.4%) | 0 | 8.3 |
+| Muse Glimmer 1.5, 4-bit copies | hosted | 377 (76.8%) | 0.137 | 1.2 |
+| Strands Decider E4B | the same Mac | 345 (70.3%) | 0 | 0.1 |
+
+The file is 0.6 points ahead of the hosted copies (95% interval 1.9 behind to 3.1 ahead) and 1.2 behind d1-ultra
+(5.0 behind to 2.6 ahead). The file and the hosted copies gave the same pick on 451 of the 491. The file's two runs
+of the 100 gave the same pick on 95 and were right on 81 and 78. The 491 questions took 73 minutes.
+
+    python3 bench/biodecide/bd_split.py pair --a bench/results/biodecide/meta-muse-glimmer-1.5.jsonl --b bench/results/biodecide/local/muse-glimmer-1.5-30b-q4_K-text.jsonl
+    python3 bench/biodecide/bd_split.py pair --a bench/results/biodecide/liquid-d1-ultra.jsonl --b bench/results/biodecide/local/muse-glimmer-1.5-30b-q4_K-text.jsonl
+    python3 bench/biodecide/bd_split.py pair --a bench/results/biodecide/local/muse-glimmer-1.5-30b-q4_K-text.jsonl --b bench/results/biodecide/local/muse-glimmer-1.5-30b-q4_K-text-again100.jsonl
+
+`pair` prints the counts, the cost, the time and the interval of the first two comparisons, and the 81 and 78 of
+the third. No command here prints how often two files gave the same pick: compare the `pick` of the lines that have
+the same `item`. The local run's command was `bd_ask.py run --backend ollama-chat --reasoning '{"effort":"low"}'
+--max-tokens 1500 --workers 1`, and `bench/biodecide/README.md` describes that backend.
 
 ### Gemini Decision 2 as the gate
 
@@ -214,7 +254,7 @@ This is an export from a larger, private repository. Left behind:
 - The checkpoint runner. Commands that put a decision model behind it need it and will not run from here: `decide`
   in `bd_links.py`, `bd_papers.py`, `bd_override.py` and `bd_told.py`, and all of `bd_agent.py`. What they recorded
   is here.
-- `bd_local.py` and `bd_cloud.py`, which ran the open-weight models on one laptop and on a rented GPU, and
+- `bd_local.py` and `bd_cloud.py`, which ran the Strands Decider models on one laptop and on a rented GPU, and
   `bd_bench.py`, which graded the private repository's own jobs. `bench/biodecide/README.md` still mentions them
   and some folders that go with them (`pilot_v1/`, `hard_v1/`, `cloud/`).
 - The transcripts of the agent demonstrations, and the requests behind Gemini Decision 2's verdicts on them. Their

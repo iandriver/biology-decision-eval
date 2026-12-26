@@ -1,6 +1,6 @@
 {
  "made_by": "bd_release",
- "commit": "0dcef919dc6f9620c80c23f066b5c09122ae248c",
+ "commit": "1f1528977978e8a9625d5c05e3de4780d15db4b3",
  "files": [
   {
    "path": ".gitignore",
@@ -22,14 +22,14 @@
   },
   {
    "path": "README.md",
-   "bytes": 18539,
-   "sha256": "6432d1266299a92102dab6b0892673814e90fc15dbaa17a1f8a894b31c6a5f1e",
+   "bytes": 22026,
+   "sha256": "5a5e515f3df1052dc2afe311f7e4a35bbe0623c5ea3b45fafcf3ee0c1587221f",
    "from": "bench/biodecide/release/, with the scores as the folder's scorer prints them"
   },
   {
    "path": "bench/biodecide/README.md",
-   "bytes": 21331,
-   "sha256": "7017c87c2eacbff27baed9de2db77a10021b947550f5cc8351bac756767ac676",
+   "bytes": 21486,
+   "sha256": "8023370430e401b393197899e32f4ddb927260936996ee53e685c4774162c6a4",
    "from": "the working tree, as committed"
   },
   {
@@ -94,8 +94,8 @@
   },
   {
    "path": "bench/biodecide/bd_ask.py",
-   "bytes": 38211,
-   "sha256": "dd7c552de6c2f4a306594f785e3d64061caa31d2d5f62aa67e3290c47624eaa2",
+   "bytes": 38784,
+   "sha256": "79607f00b92fb437a9a68a06f2c4243df4e23768de7842feeb80a039b09480c7",
    "from": "the working tree, as committed"
   },
   {
@@ -417,6 +417,18 @@
    "from": "the working tree, as committed"
   },
   {
+   "path": "bench/results/biodecide/local/muse-glimmer-1.5-30b-q4_K-text-again100.jsonl",
+   "bytes": 29449,
+   "sha256": "4b3bbe54add0c0be80614cd79c20e3141450f9b4830c84baa400d886af591a56",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/local/muse-glimmer-1.5-30b-q4_K-text.jsonl",
+   "bytes": 144626,
+   "sha256": "4c109521d7cdbb2e87431f55be599a5c66ccd540619eaa9d6799179e86b9962b",
+   "from": "the working tree, as committed"
+  },
+  {
    "path": "bench/results/biodecide/local/papers-first-decide-StrandsAgents-strands-decider-12B-gemma4-v2-2611.jsonl",
    "bytes": 29100,
    "sha256": "1aa4b036d232bcf19d7d638fbfffc613898aa02be4c4af29096f9ca1d1f22575",
@@ -438,6 +450,12 @@
    "path": "bench/results/biodecide/local/papers-second-decide-StrandsAgents-strands-decider-E4B-gemma4-v2-2611.jsonl",
    "bytes": 29082,
    "sha256": "b84b84e351f9177a8ca5046b75b69ab780a5dfa66b761bba8d720c81bf60d924",
+   "from": "the working tree, as committed"
+  },
+  {
+   "path": "bench/results/biodecide/meta-muse-glimmer-1.5.jsonl",
+   "bytes": 729184,
+   "sha256": "2bfefcdd6bf883f5ef07a79060e913fc84e07eb54d4d4c4a5159020df327f0eb",
    "from": "the working tree, as committed"
   },
   {

@@ -255,10 +255,12 @@ class Pace:
             self.sleep(pause)
 
 
-def ask_chat(model: str, state: str, v: dict, key: str, max_tokens: int, reasoning: dict | None) -> dict:
+def ask_chat(model: str, state: str, v: dict, key: str, max_tokens: int, reasoning: dict | None, provider: dict | None = None) -> dict:
     body = {"model": model, "messages": [{"role": "user", "content": chat_prompt(state, v)}], "max_tokens": max_tokens, "usage": {"include": True}}
     if reasoning:
         body["reasoning"] = reasoning
+    if provider:
+        body["provider"] = provider             # which hosts may answer, e.g. only those serving the weights at 4 bits
     d = post(OPENROUTER + "v1/chat/completions", body, key, timeout=300)
     if "error" in d:
         return d if isinstance(d["error"], str) else {"error": json.dumps(d["error"])[:300]}
@@ -296,8 +298,8 @@ def ask_ollama_chat(model: str, state: str, v: dict, host: str, max_tokens: int,
     """A chat model served by Ollama on this machine, asked what the hosted chat models are asked. Nothing is billed."""
     body = {"model": model, "messages": [{"role": "user", "content": chat_prompt(state, v)}], "stream": False,
             "options": {"num_ctx": 8192, "num_predict": max_tokens}}
-    if reasoning is not None:
-        body["think"] = bool(reasoning.get("enabled", True))
+    if reasoning is not None:               # an effort by name where the model takes one, else thinking on or off
+        body["think"] = reasoning["effort"] if reasoning.get("effort") else bool(reasoning.get("enabled", True))
     d = post(host.rstrip("/") + "/api/chat", body, None, timeout=1800, tries=2)
     if "error" in d:
         return d if isinstance(d["error"], str) else {"error": json.dumps(d["error"])[:300]}
@@ -396,6 +398,7 @@ def run(a) -> int:
     lock = threading.Lock()
     state = {"spent": 0.0, "stop": None, "made": 0, "errors": 0, "streak": 0}
     reasoning = json.loads(a.reasoning) if a.reasoning else None
+    provider = json.loads(a.provider) if a.provider else None
     print(f"{a.model} ({a.backend}): {len(todo)} to ask, {len(done)} already there; ${p_in * 1e6:.3f}/M in, ${p_out * 1e6:.3f}/M out; cap ${a.budget_usd:.2f}", flush=True)
 
     def one(job) -> None:
@@ -419,7 +422,7 @@ def run(a) -> int:
             r = ask_google(a.model, item["state"], v, key)
             slot[1] = r.get("input_tokens") or slot[1]
         elif a.backend == "chat":
-            r = ask_chat(a.model, item["state"], v, key, a.max_tokens, reasoning)
+            r = ask_chat(a.model, item["state"], v, key, a.max_tokens, reasoning, provider)
         elif a.backend == "local":
             r = ask_local(a.model, item["state"], v, a.host)
         elif a.backend == "ollama-chat":
@@ -675,7 +678,8 @@ def main(argv=None) -> int:
     r.add_argument("--per-source", type=int, help="only the first N questions of each source (a smoke run)")
     r.add_argument("--workers", type=int, default=8)
     r.add_argument("--max-tokens", type=int, default=1500)
-    r.add_argument("--reasoning", help='chat: OpenRouter\'s reasoning setting as JSON, e.g. \'{"effort":"low"}\'; ollama-chat: \'{"enabled":false}\' for no thinking')
+    r.add_argument("--reasoning", help='chat: OpenRouter\'s reasoning setting as JSON, e.g. \'{"effort":"low"}\'; ollama-chat: the same effort by name, or \'{"enabled":false}\' for no thinking')
+    r.add_argument("--provider", help='chat: OpenRouter\'s provider preferences as JSON, e.g. \'{"quantizations":["fp4"]}\' for hosts that serve the weights at 4 bits')
     r.add_argument("--host", default="http://127.0.0.1:11434", help="ollama's address, or with --backend local the decision server's")
     r.add_argument("--work", default=str(WORK))
     r.add_argument("--out")
